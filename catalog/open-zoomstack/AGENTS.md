@@ -29,6 +29,7 @@ Contour lines above 1,000 m, with their total length in km:
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET enable_progress_bar = false;
 SELECT height, count(*) AS lines, round(sum(ST_Length(geometry)) / 1000, 1) AS km
 FROM read_parquet('https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/contours/contours.parquet')
 WHERE height >= 1000
