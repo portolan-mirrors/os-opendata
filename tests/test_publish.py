@@ -235,7 +235,9 @@ else:
             "[profile a-profile]\nregion = eu-west-1\n",
         )
         os.environ["AWS_CONFIG_FILE"] = str(conf)
-        os.environ.pop("AWS_PROFILE", None)
+        # A job's exported AWS settings would override the fixture profile.
+        for var in ("AWS_PROFILE", "AWS_REGION", "AWS_DEFAULT_REGION"):
+            os.environ.pop(var, None)
 
         named = aws_session({"profile": "a-profile", "region": "us-west-2"})
         check(named.profile_name == "a-profile", "profile reaches the session")

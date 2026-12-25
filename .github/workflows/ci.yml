@@ -42,3 +42,8 @@ jobs:
         env:
           CI_LIGHT: "1"
         run: python3 tests/run_all.py
+
+      # The renderer rejects an invalid style outright (for example "zoom"
+      # inside a match), so every published style is validated.
+      - name: Validate the MapLibre styles
+        run: npx --yes -p @maplibre/maplibre-gl-style-spec@26.11.0 gl-style-validate catalog/*/styles/*.json

@@ -31,10 +31,6 @@ def _match(col: str, pairs: list[tuple], fallback: str) -> list:
     return expr + [fallback]
 
 
-def _width(base: float) -> list:
-    return ["interpolate", ["exponential", 1.6], ["zoom"], 5, base * 0.3, 10, base, 15, base * 4]
-
-
 def _style(name: str, desc: str, sources: dict, layers: list) -> dict:
     return {"version": 8, "name": name, "metadata": {"portolan:description": desc},
             "sources": sources, "layers": layers}
@@ -61,9 +57,13 @@ def _roads(col: str, pairs, name, desc):
         {"id": "road-link", "type": "line", "source": cid, "source-layer": "road_link",
          "layout": {"line-cap": "round", "line-join": "round"},
          "paint": {"line-color": _match(col, pairs, "#cccccc"),
-                   "line-width": ["match", ["get", "road_classification"],
-                                  "Motorway", _width(2.4), "A Road", _width(1.8),
-                                  "B Road", _width(1.3), _width(0.8)]}},
+                   # "zoom" may only drive a top-level interpolate, so the
+                   # class match sits inside each stop.
+                   "line-width": ["interpolate", ["exponential", 1.6], ["zoom"],
+                                  *[v for z, k in ((5, 0.3), (10, 1), (15, 4))
+                                    for v in (z, ["match", ["get", "road_classification"],
+                                                  "Motorway", 2.4 * k, "A Road", 1.8 * k,
+                                                  "B Road", 1.3 * k, 0.8 * k])]]}},
         {"id": "motorway-junction", "type": "circle", "source": cid,
          "source-layer": "motorway_junction",
          "paint": {"circle-radius": 3, "circle-color": "#ffffff",

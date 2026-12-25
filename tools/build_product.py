@@ -10,8 +10,9 @@ against the API md5) and writes, under `<out>/<collection>/`:
 
 - vector products: one Hilbert-sorted GeoParquet per GeoPackage layer, in the
   source CRS (EPSG:27700), and one PMTiles archive holding every layer;
-- OS Terrain 50: one float32 COG in EPSG:27700 plus two RGBA overview COGs
-  in Web Mercator (colour relief and hillshade) that the styles draw.
+- OS Terrain 50: one float32 COG in EPSG:27700 plus two overview COGs in
+  Web Mercator that the styles draw: an RGBA colour relief and a
+  single-band 8-bit greyscale hillshade.
 
 It then writes `tools/reports/<collection>.json`: version, source file,
 per-layer row counts, columns, extents, checksums and the category profiles

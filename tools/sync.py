@@ -236,7 +236,11 @@ def sync_product(pid: str, rec: dict, work: Path, dry_run: bool, port: int) -> N
     # The offline gates, before anything is written to the bucket: a new
     # category without a colour, a missing items.parquet or a rashid error
     # stops this product, not the published catalog.
-    run([sys.executable, ROOT / "tests" / "run_all.py"], env={**os.environ, "CI_LIGHT": "1"})
+    # The gates are offline: they get none of the job's AWS settings (the
+    # credentials action exports AWS_REGION, which the publisher tests'
+    # profile fixtures must not see).
+    gate_env = {k: v for k, v in os.environ.items() if not k.startswith("AWS_")}
+    run([sys.executable, ROOT / "tests" / "run_all.py"], env={**gate_env, "CI_LIGHT": "1"})
     if not dry_run:
         # The publish dir holds this product only: each product's files are
         # deleted once it is done, so the upload sends nothing else.
