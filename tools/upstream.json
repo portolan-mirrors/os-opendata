@@ -1,0 +1,96 @@
+{
+ "OpenZoomstack": {
+  "version": "2026-12",
+  "file": "OS_Open_Zoomstack.zip",
+  "size": 4317333511,
+  "md5": "85728f7a0d1c59944ba68e36a91dd33a",
+  "url": "https://api.os.uk/downloads/v1/products/OpenZoomstack/downloads?area=GB&format=GeoPackage&redirect",
+  "published": "2026-12-01T11:05:21Z",
+  "extra": {
+   "fileName": "OS_Open_Zoomstack.mbtiles",
+   "size": 2860400640,
+   "md5": "a6f6c9306f2f8f0f3678b3fea98c3d37",
+   "url": "https://api.os.uk/downloads/v1/products/OpenZoomstack/downloads?area=GB&format=Vector+Tiles&subformat=%28MBTiles%29&redirect"
+  }
+ },
+ "OpenRoads": {
+  "version": "2026-10",
+  "file": "oproad_gpkg_gb.zip",
+  "size": 1010630367,
+  "md5": "0c7a04d0698268aeda5a717444f646d8",
+  "url": "https://api.os.uk/downloads/v1/products/OpenRoads/downloads?area=GB&format=GeoPackage&redirect",
+  "published": "2026-10-26T09:58:46Z"
+ },
+ "BoundaryLine": {
+  "version": "2026-10",
+  "file": "bdline_gpkg_gb.zip",
+  "size": 807667201,
+  "md5": "31a612581f5f0877dff4641405df7c9b",
+  "url": "https://api.os.uk/downloads/v1/products/BoundaryLine/downloads?area=GB&format=GeoPackage&redirect",
+  "published": "2026-10-01T09:47:18Z"
+ },
+ "OpenUPRN": {
+  "version": "2026-12",
+  "file": "osopenuprn_202612_csv.zip",
+  "size": 620560706,
+  "md5": "3289e7fdc073c99eaf8681d63e17e8c7",
+  "url": "https://api.os.uk/downloads/v1/products/OpenUPRN/downloads?area=GB&format=CSV&redirect",
+  "published": "2026-12-10T11:20:07Z"
+ },
+ "Terrain50": {
+  "version": "2026-07",
+  "file": "terr50_gagg_gb.zip",
+  "size": 161706566,
+  "md5": "feba9008db55cdcb5c5e5b7896e3428b",
+  "url": "https://api.os.uk/downloads/v1/products/Terrain50/downloads?area=GB&format=ASCII+Grid+and+GML+%28Grid%29&redirect",
+  "published": "2026-07-01T09:43:33Z"
+ },
+ "OpenRivers": {
+  "version": "2026-10",
+  "file": "oprvrs_gpkg_gb.zip",
+  "size": 52461242,
+  "md5": "dd777b3f966fb814ae2352d9c2076cd4",
+  "url": "https://api.os.uk/downloads/v1/products/OpenRivers/downloads?area=GB&format=GeoPackage&redirect",
+  "published": "2026-10-27T13:43:29Z"
+ },
+ "OpenUSRN": {
+  "version": "2026-12",
+  "file": "osopenusrn_202612_gpkg.zip",
+  "size": 297316654,
+  "md5": "fea54c72068a4fca659442b02130dee6",
+  "url": "https://api.os.uk/downloads/v1/products/OpenUSRN/downloads?area=GB&format=GeoPackage&redirect",
+  "published": "2026-12-01T11:27:22Z"
+ },
+ "CodePointOpen": {
+  "version": "2026-11",
+  "file": "codepo_gpkg_gb.zip",
+  "size": 55394382,
+  "md5": "2981e0b8108e30f0e6aae49e9c72620f",
+  "url": "https://api.os.uk/downloads/v1/products/CodePointOpen/downloads?area=GB&format=GeoPackage&redirect",
+  "published": "2026-11-06T10:45:32Z"
+ },
+ "OpenNames": {
+  "version": "2026-10",
+  "file": "opname_gpkg_gb.zip",
+  "size": 209544222,
+  "md5": "07d2f41ee34c6bef25802412650b01c7",
+  "url": "https://api.os.uk/downloads/v1/products/OpenNames/downloads?area=GB&format=GeoPackage&redirect",
+  "published": "2026-10-20T11:15:39Z"
+ },
+ "BuiltUpAreas": {
+  "version": "2026-04",
+  "file": "OS_Open_Built_Up_Areas_GeoPackage.zip",
+  "size": 43627925,
+  "md5": "d3620702aa841625b3b557c676e295a5",
+  "url": "https://api.os.uk/downloads/v1/products/BuiltUpAreas/downloads?area=GB&format=GeoPackage&redirect",
+  "published": "2026-07-22T07:18:17Z"
+ },
+ "OpenGreenspace": {
+  "version": "2026-10",
+  "file": "opgrsp_gpkg_gb.zip",
+  "size": 58957224,
+  "md5": "3d0c0c5e92c5dbf1d23d71b18530c962",
+  "url": "https://api.os.uk/downloads/v1/products/OpenGreenspace/downloads?area=GB&format=GeoPackage&redirect",
+  "published": "2026-11-04T12:19:58Z"
+ }
+}
