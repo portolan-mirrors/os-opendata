@@ -236,16 +236,33 @@ def _norm(v) -> str:
     return re.sub(r"\s*,\s*", ",", str(v)).strip().lower()
 
 
-def code_label(code: str, measured: dict) -> str:
-    """The code as the data spells it, with OS's spelling where the two differ
+def code_members(code: str) -> list[str]:
+    """OS lists some codes as a group in one entry (Boundary-Line's `CPC NCP`:
+    Parish); split those. Ordinary values with spaces (`Named Road`) stay whole."""
+    if re.fullmatch(r"[A-Z]{2,4}( [A-Z]{2,4})+", code):
+        return code.split()
+    return [code]
+
+
+def code_label(code: str, measured: dict, has_null: bool, profiled: bool) -> str:
+    """Each code as the data spells it, with OS's spelling where the two differ
     (OS's pages write `Public Park or Garden`; the data has `Public Park Or Garden`).
-    A code with no rows says so, when the column was profiled."""
-    got = measured.get(_norm(code))
-    if got is None:
-        return f"`{code}` (no rows in this release)" if measured else f"`{code}`"
-    if got == code:
-        return f"`{code}`"
-    return f"`{got}` (OS writes `{code}`)"
+    A code with no rows says so, when the column was profiled. OS's `NULL` code
+    is SQL NULL."""
+    out = []
+    for m in code_members(code):
+        if m.upper() == "NULL":
+            out.append("`NULL` (SQL NULL)" if has_null or not profiled
+                       else "`NULL` (SQL NULL; no rows in this table)")
+            continue
+        got = measured.get(_norm(m))
+        if got is None:
+            out.append(f"`{m}` (no rows in this table)" if profiled else f"`{m}`")
+        elif got == m:
+            out.append(f"`{m}`")
+        else:
+            out.append(f"`{got}` (OS writes `{m}`)")
+    return ", ".join(out)
 
 
 def lower_first(text: str) -> str:
@@ -268,9 +285,11 @@ def describe(pid: str, layer: str, col: str, rtype: str, profile=None) -> str:
         codes = entry.get("codes") or {}
         if codes:
             measured = {_norm(v): str(v) for v, _n in (profile or []) if v is not None}
-            text += " Values: " + "; ".join(f"{code_label(k, measured)}: {v}"
-                                            for k, v in codes.items())
-            known = {_norm(k) for k in codes}
+            has_null = any(v is None for v, _n in (profile or []))
+            text += " Values: " + "; ".join(
+                f"{code_label(k, measured, has_null, profile is not None)}: {v}"
+                for k, v in codes.items())
+            known = {_norm(m) for k in codes for m in code_members(k)}
             extra = [(v, n) for v, n in (profile or [])
                      if v is not None and _norm(v) not in known]
             if extra:
@@ -328,6 +347,20 @@ def layer_doc(pid: str, layer: str) -> str:
         entry = prod["feature_descriptions"][name]
         quote, url = entry["quote"], entry["url"]
     return f' OS: "{quote.strip()}" ([source]({url}))'
+
+
+def merged_profiles(layers: dict, names: list[str]) -> dict:
+    """One layer entry whose profiles sum every named layer's, for a README
+    schema table that several layers share."""
+    merged: dict = {}
+    for n in names:
+        for col, prof in layers[n].get("profiles", {}).items():
+            counts = merged.setdefault(col, {})
+            for v, c in prof:
+                counts[v] = counts.get(v, 0) + c
+    profiles = {col: sorted(([v, c] for v, c in counts.items()), key=lambda x: (-x[1], str(x[0])))
+                for col, counts in merged.items()}
+    return {**layers[names[0]], "profiles": profiles}
 
 
 def table_columns(pid: str, layer: str, rep_layer: dict) -> list[dict]:
@@ -761,7 +794,7 @@ def collection_readme(pid: str, spec: dict, coll: dict, rep: dict) -> str:
             groups.setdefault(key, []).append(name)
         parts = []
         for key, names in groups.items():
-            cols = table_columns(pid, names[0], rep["layers"][names[0]])
+            cols = table_columns(pid, names[0], merged_profiles(rep["layers"], names))
             parts.append(f"### {', '.join(f'`{n}`' for n in names)}\n\n" + columns_md(cols))
         schema = "## Columns\n\n" + "\n\n".join(parts) + "\n"
     styles = "\n".join(
@@ -769,9 +802,14 @@ def collection_readme(pid: str, spec: dict, coll: dict, rep: dict) -> str:
         f"{coll['assets']['style-' + st['id']]['description']} |" for st in STYLES[cid])
     known = "\n".join(f"- {k}" for k in known_issues(cid))
     rel = ", ".join(f"[{PRODUCTS_BY_CID[o]['title']}](../{o}/README.md)" for o in t["related"])
-    attrib_source = ("from OS's `licence.txt` in the download" if rep["licence_txt"].strip()
-                     else "OS's general statement with the release year (the download has no "
-                          "`licence.txt`)")
+    if not rep["licence_txt"].strip():
+        attrib_source = ("OS's general statement with the release year (the download has no "
+                         "`licence.txt`)")
+    elif any(ln.strip().startswith("\u00a9") for ln in rep["licence_txt"].splitlines()):
+        attrib_source = ("from OS's `licence.txt` in the download, with OS's \"Contains OS "
+                         "data\" prefix")
+    else:
+        attrib_source = "from OS's `licence.txt` in the download"
     return f"""# {coll['title']}
 
 {nav_line(url)}

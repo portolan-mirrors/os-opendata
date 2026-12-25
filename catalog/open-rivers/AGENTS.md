@@ -23,12 +23,12 @@ WHERE s.id IS NULL OR e.id IS NULL;
 
 ## Quirks that produce silently wrong answers
 
-- **The Welsh name is often first.** `watercourse_name` can be Welsh with the English in `watercourse_name_alternative`, but not always (the Dee is `River Dee` / `Afon Dyfrdwy`): the Severn is `watercourse_name = 'Afon Hafren'`, `watercourse_name_alternative = 'River Severn'` (and 3 short links named Afon Hafren carry no alternative). Match either column.
+- **The Welsh name is often first.** `watercourse_name` can be Welsh with the English in `watercourse_name_alternative`: the Severn is `watercourse_name = 'Afon Hafren'`, `watercourse_name_alternative = 'River Severn'` (and 3 short links named Afon Hafren carry no alternative). The order is not fixed: the Dee is `River Dee` / `Afon Dyfrdwy`. Match either column.
 - **Names repeat.** "River Avon" is several different rivers; `sum(length)` grouped by name adds them together (565.9 km in 2026-10). Trace connectivity through the nodes to separate them.
 - `hydro_node_category` is NULL for 54,632 nodes in 2026-10; 54,575 of them join exactly two links, so they are pass-through points between segments rather than sources, junctions or outlets.
 - `fictitious` is the string `'0'` on every link in 2026-10, not a boolean.
 - `length` is OS's segment length in metres; it agrees with `ST_Length(geometry)` to within 0.7 m.
-- OS: "OS Open Rivers does not show the width of a river." Lakes appear as `form = 'lake'` centre lines, not polygons.
+- OS: "OS Open Rivers does not show the width of a river." Lakes are lines too: 24,265 links in 2026-10 have `form = 'lake'`.
 
 ## Recipes
 

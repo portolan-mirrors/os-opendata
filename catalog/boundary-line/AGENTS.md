@@ -27,6 +27,7 @@ UPRNs in one Westminster constituency (Holborn and St. Pancras), a point-in-poly
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET enable_progress_bar = false;
 WITH c AS (
   SELECT Name, geometry AS g, bbox AS b
   FROM read_parquet('https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/westminster_const/westminster_const.parquet')

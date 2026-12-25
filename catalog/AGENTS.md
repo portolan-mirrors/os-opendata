@@ -41,6 +41,7 @@ DuckDB with the spatial extension reads every GeoParquet over HTTPS. Multi-layer
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET enable_progress_bar = false;
 WITH d AS (
   SELECT geometry AS g, bbox AS b
   FROM read_parquet('https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/district_borough_unitary/district_borough_unitary.parquet')

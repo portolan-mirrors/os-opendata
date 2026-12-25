@@ -1,0 +1,218 @@
+{
+ "schema": "catalog-grader-report/1",
+ "catalog": "/scratch/tmp/claude-1000/s/688906003831/scratchpad/gradetree/catalog",
+ "repo": "/home/ubuntu/os-opendata",
+ "grade": "D",
+ "complete": true,
+ "incomplete_reasons": [],
+ "ceiling": {
+  "grade": "none",
+  "reason": "rashid ran: 0 errors, 1 warning (PTL-CAT-001), 11 info."
+ },
+ "invented_claims": 2,
+ "areas": {
+  "machine-contract": {
+   "grade": "B",
+   "summary": "rashid passes with one documented warning (PTL-CAT-001); every table:columns entry has a description and OS code lists are quoted."
+  },
+  "honesty": {
+   "grade": "D",
+   "summary": "Two invented claims: an unsourced explanation of Terrain 50's low values and an overstated promise that the Names description lists every value."
+  },
+  "documentation": {
+   "grade": "A",
+   "summary": "Every collection has a generated README (prose, version, schema, quickstart, limitations, provenance) and a hand-written AGENTS.md with joins, CRS, quirks and recipes."
+  },
+  "access": {
+   "grade": "A",
+   "summary": "37 of 39 blocks ran; the two failures are runner progress-bar artefacts, and the same queries return the stated 87,476 when run directly. Cross-collection joins are shown."
+  },
+  "visuals": {
+   "grade": "A",
+   "summary": "Eleven thumbnails viewed, all pass; 2-3 data-driven styles per vector collection, one default each, legends match the data."
+  },
+  "organization": {
+   "grade": "A",
+   "summary": "One collection per OS product, layers as items, short lowercase ids and descriptive titles."
+  },
+  "maintenance": {
+   "grade": "A",
+   "summary": "Each object has updated from the build; via links name OS pages and API records; contact email and navigation links at every level; docs generated."
+  },
+  "concision": {
+   "grade": "A",
+   "summary": "No near-duplicate docs (README similarity at most 0.68, AGENTS none flagged); quirks are specific to each product."
+  }
+ },
+ "a_requirements": {
+  "met": true,
+  "requirements": {
+   "git": {
+    "met": true,
+    "evidence": "Repository builds the catalog; vcs and issues links match the remote (facts.repo.vcs_link_matches_remote)."
+   },
+   "ci": {
+    "met": true,
+    "evidence": "ci.yml runs rashid on pull requests; docs-check.yml runs the documented queries on a schedule."
+   },
+   "logo": {
+    "met": true,
+    "evidence": "icon.png 64x64, decodes, not blank; viewed: a grid square with contours and a road."
+   },
+   "registry": {
+    "met": true,
+    "evidence": "Waived: registry submission review."
+   }
+  }
+ },
+ "a_plus": {
+  "awarded": false,
+  "requirements": {
+   "rashid-clean": {
+    "met": false,
+    "evidence": "One warning, PTL-CAT-001."
+   },
+   "candid": {
+    "met": false,
+    "evidence": "OS limitations, accuracy (Terrain 4 m RMSE) and inappropriate uses (Open Roads not for navigation) are quoted, but suggested uses grounded in named applications are absent."
+   },
+   "narrative": {
+    "met": true,
+    "evidence": "READMEs describe what each product represents in OS's words."
+   },
+   "experience": {
+    "met": true,
+    "evidence": "Thumbnails pass; styles show different attributes; UPRN-in-district join runs."
+   }
+  }
+ },
+ "computation": [
+  "ceiling: none (rashid 0 errors)",
+  "lowest area: D (honesty)",
+  "raise: 6 of the other 7 areas are A, raise one step to C",
+  "honesty cap: 2 invented claims cap at D -> D",
+  "grade limit: none -> D",
+  "A requirements: not applicable at D",
+  "A+: not applicable -> D"
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "area": "honesty",
+   "severity": "invented",
+   "kind": "unsupported",
+   "where": {
+    "node": "terrain-50",
+    "file": "docs/terrain-50/AGENTS.md",
+    "line": 19
+   },
+   "quote": "The grid's minimum is -134.9 m (statistics in the COG); a few low values are real, below-datum land or local artefacts at tile edges.",
+   "fact": "/nodes/5",
+   "evidence": "No OS source explains the low values. A scan of the COG finds 1,120 cells below -10 m, and the lowest (-134.9 m at 451175, 296375) is inland, not at a tidal tile edge. Calling them real or tile-edge artefacts is unsupported.",
+   "fix": "State the measured cells and that OS does not explain them, without guessing a cause."
+  },
+  {
+   "id": "F2",
+   "area": "honesty",
+   "severity": "invented",
+   "kind": "contradicted",
+   "where": {
+    "node": "open-names",
+    "file": "docs/open-names/AGENTS.md",
+    "line": 22
+   },
+   "quote": "Copy values from the column description, which uses the data's spelling.",
+   "fact": "/nodes/9/table_columns",
+   "evidence": "The local_type description lists only OS's codes. The populated value 'Further Education,Primary Education,Secondary Education' (24 rows in the build report profile) is absent, and codes with no rows keep OS's comma spacing unmarked, so a filter built from the description misses rows.",
+   "fix": "Mark codes with no rows, list populated values OS does not document, and show how to match the parts of a combined value."
+  },
+  {
+   "id": "F3",
+   "area": "access",
+   "severity": "minor",
+   "kind": "broken",
+   "where": {
+    "node": ".",
+    "file": "docs/root/AGENTS.md",
+    "line": 42
+   },
+   "quote": "INSTALL spatial; LOAD spatial;",
+   "fact": "/queries",
+   "evidence": "Two UPRN point-in-polygon joins (root AGENTS.md and boundary-line AGENTS.md) returned 'query runner returned no result'. Run directly, the root query returns 87,476 in 5 s, the value the text states; DuckDB's progress bar interleaves with the runner's JSON on queries over about 2 s.",
+   "fix": "Add SET enable_progress_bar = false to the two long queries."
+  },
+  {
+   "id": "F4",
+   "area": "honesty",
+   "severity": "minor",
+   "kind": "drift-prone",
+   "where": {
+    "node": "boundary-line",
+    "file": "docs/boundary-line/AGENTS.md",
+    "line": 7
+   },
+   "quote": "`district_borough_unitary` has 350 rows and 350 distinct `Census_Code` values in version 2026-10",
+   "fact": "/nodes/3",
+   "evidence": "Hand-written counts across the collection guides are dated by OS version and mostly paired with a query, but they will drift when the sync rebuilds a product.",
+   "fix": "Keep the version qualifier on each count and pair each with the query that reproduces it."
+  },
+  {
+   "id": "F5",
+   "area": "machine-contract",
+   "severity": "minor",
+   "kind": "other",
+   "where": {
+    "node": "open-zoomstack",
+    "file": "/scratch/tmp/claude-1000/s/688906003831/scratchpad/gradetree/catalog/open-zoomstack/collection.json",
+    "line": null
+   },
+   "quote": null,
+   "fact": "/rashid",
+   "evidence": "rashid reports one warning, PTL-CAT-001: 21 children with no subcatalog (one item per OS GeoPackage table), documented as accepted in docs/conformance.md.",
+   "fix": "Accept as documented; regrouping OS's layers would invent structure."
+  },
+  {
+   "id": "F6",
+   "area": "documentation",
+   "severity": "minor",
+   "kind": "weak",
+   "where": {
+    "node": "open-rivers",
+    "file": "docs/open-rivers/AGENTS.md",
+    "line": null
+   },
+   "quote": "Lakes appear as `form = 'lake'` centre lines, not polygons.",
+   "fact": null,
+   "evidence": "The data has form = 'lake' on 24,265 links; nothing cited says they are centre lines.",
+   "fix": "State the measured count and drop 'centre lines'."
+  }
+ ],
+ "checked": {
+  "collections_read": [
+   ".",
+   "open-zoomstack",
+   "open-roads",
+   "boundary-line",
+   "open-uprn",
+   "terrain-50",
+   "open-rivers",
+   "open-usrn",
+   "code-point-open",
+   "open-names",
+   "open-built-up-areas",
+   "open-greenspace"
+  ],
+  "claims_checked": 64,
+  "unverified": [
+   {
+    "quote": "gdallocationinfo -valonly -geoloc /vsicurl/https://data.source.coop/portolan-mirrors/os-opendata/terrain-50/terrain-50.tif 216675 771275",
+    "where": {
+     "node": "terrain-50",
+     "file": "docs/terrain-50/AGENTS.md",
+     "line": 9
+    },
+    "reason": "Shell blocks are not run by the collector; run by hand it prints 1345.09997558594 as stated."
+   }
+  ]
+ }
+}

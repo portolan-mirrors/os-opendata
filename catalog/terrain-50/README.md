@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/terrain-50/collection.json) · [Source repository](https://github.com/portolan-mirrors/os-opendata) · [Report a problem](https://github.com/portolan-mirrors/os-opendata/issues) · [Hosting page](https://source.coop/portolan-mirrors/os-opendata)
 
-License: [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Attribution, from OS's `licence.txt` in the download: **Contains OS data © Crown copyright and database right 2026.**
+License: [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Attribution, from OS's `licence.txt` in the download, with OS's "Contains OS data" prefix: **Contains OS data © Crown copyright and database right 2026.**
 
 [Ordnance Survey](https://www.ordnancesurvey.co.uk/products/open-data) OS Terrain 50, version 2026-07: a 50 m digital terrain model of Great Britain, as one cloud-optimised GeoTIFF. Mirrored from the [OS Downloads API](https://api.os.uk/downloads/v1/products/Terrain50) as one COG, values unchanged, under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Read the [agent guide](AGENTS.md) before you query.
 

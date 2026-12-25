@@ -77,8 +77,8 @@
       "roles": [
         "collection-mirror"
       ],
-      "file:size": 12851,
-      "file:checksum": "122092e050a576be5d7cc6e1ab02f2934f206c31afc5d653b011a66ebc200eb8a70b"
+      "file:size": 12850,
+      "file:checksum": "12202abae26649208ae9f4bbbc7cb606691a6e3c9e1c013081f902c4068be775ec3b"
     },
     "pmtiles": {
       "href": "./open-roads.pmtiles",

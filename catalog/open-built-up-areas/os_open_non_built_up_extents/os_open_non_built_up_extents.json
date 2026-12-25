@@ -69,7 +69,7 @@
       {
         "name": "name1_language",
         "type": "string",
-        "description": "The language type associated with the name. The valid values are defined in the LanguageValue code list. Values: `cym`: ISO 639-2 code for Welsh language.; `eng` (no rows in this release): ISO 639-2 code for English language.; `gla`: ISO 639-2 code for Gaelic; Scottish Gaelic language. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/os-open-built-up-areas/os-open-built-up-areas-technical-specification/structured-data-types/nametype))"
+        "description": "The language type associated with the name. The valid values are defined in the LanguageValue code list. Values: `cym`: ISO 639-2 code for Welsh language.; `eng` (no rows in this table): ISO 639-2 code for English language.; `gla`: ISO 639-2 code for Gaelic; Scottish Gaelic language. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/os-open-built-up-areas/os-open-built-up-areas-technical-specification/structured-data-types/nametype))"
       },
       {
         "name": "name2_text",
@@ -79,7 +79,7 @@
       {
         "name": "name2_language",
         "type": "string",
-        "description": "The language type associated with the name. The valid values are defined in the LanguageValue code list. Values: `cym` (no rows in this release): ISO 639-2 code for Welsh language.; `eng`: ISO 639-2 code for English language.; `gla` (no rows in this release): ISO 639-2 code for Gaelic; Scottish Gaelic language. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/os-open-built-up-areas/os-open-built-up-areas-technical-specification/structured-data-types/nametype))"
+        "description": "The language type associated with the name. The valid values are defined in the LanguageValue code list. Values: `cym` (no rows in this table): ISO 639-2 code for Welsh language.; `eng`: ISO 639-2 code for English language.; `gla` (no rows in this table): ISO 639-2 code for Gaelic; Scottish Gaelic language. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/os-open-built-up-areas/os-open-built-up-areas-technical-specification/structured-data-types/nametype))"
       },
       {
         "name": "areahectares",

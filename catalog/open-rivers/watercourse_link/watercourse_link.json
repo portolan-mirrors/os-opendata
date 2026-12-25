@@ -64,7 +64,7 @@
       {
         "name": "flow_direction",
         "type": "string",
-        "description": "Direction of water flow in the segment relative to digitisation of segment geometry. Values: `both directions` (no rows in this release): In both directions.; `in direction`: In the direction of the link.; `in opposite direction`: In the opposite direction of the link. ([OS definition](https://docs.os.uk/os-downloads/products/water-portfolio/os-open-rivers/os-open-rivers-technical-specification/feature-types/watercourselink))"
+        "description": "Direction of water flow in the segment relative to digitisation of segment geometry. Values: `both directions` (no rows in this table): In both directions.; `in direction`: In the direction of the link.; `in opposite direction`: In the opposite direction of the link. ([OS definition](https://docs.os.uk/os-downloads/products/water-portfolio/os-open-rivers/os-open-rivers-technical-specification/feature-types/watercourselink))"
       },
       {
         "name": "length",

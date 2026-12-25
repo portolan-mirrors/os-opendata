@@ -64,7 +64,7 @@
       {
         "name": "Area_Code",
         "type": "string",
-        "description": "A code describing the level. Values: `CED` (no rows in this release): County Electoral Division; `CPC NCP` (no rows in this release): Parish; `CTY GLA` (no rows in this release): County; `DIS LBO MTD UTA` (no rows in this release): District Borough Unitary Region; `DIW LBW MTW UTW` (no rows in this release): District Borough Unitary Ward; `ER`: English Region; `LAC` (no rows in this release): Greater London Authority Assembly Constituency; `SPC` (no rows in this release): Scottish Parliament Constituency; `SPE` (no rows in this release): Scottish Parliament Electoral Region; `UTE` (no rows in this release): Unitary Authority Electoral Division; `WMC` (no rows in this release): Westminster Constituency; `WPC` (no rows in this release): Welsh Parliament Constituency; `WPE` (no rows in this release): Welsh Parliament Electoral Region ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb))"
+        "description": "A code describing the level. Values: `CED` (no rows in this table): County Electoral Division; `CPC` (no rows in this table), `NCP` (no rows in this table): Parish; `CTY` (no rows in this table), `GLA` (no rows in this table): County; `DIS` (no rows in this table), `LBO` (no rows in this table), `MTD` (no rows in this table), `UTA` (no rows in this table): District Borough Unitary Region; `DIW` (no rows in this table), `LBW` (no rows in this table), `MTW` (no rows in this table), `UTW` (no rows in this table): District Borough Unitary Ward; `ER`: English Region; `LAC` (no rows in this table): Greater London Authority Assembly Constituency; `SPC` (no rows in this table): Scottish Parliament Constituency; `SPE` (no rows in this table): Scottish Parliament Electoral Region; `UTE` (no rows in this table): Unitary Authority Electoral Division; `WMC` (no rows in this table): Westminster Constituency; `WPC` (no rows in this table): Welsh Parliament Constituency; `WPE` (no rows in this table): Welsh Parliament Electoral Region ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb))"
       },
       {
         "name": "Area_Description",
@@ -114,7 +114,7 @@
       {
         "name": "Area_Type_Code",
         "type": "string",
-        "description": "Code depicting whether the boundary is part of a Civil Administration Area, a Civil Voting Area. Values: `AA` (no rows in this release): Civil Administration Area; `SR`: Statistical Reporting Area; `VA` (no rows in this release): Civil Voting Area ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb))"
+        "description": "Code depicting whether the boundary is part of a Civil Administration Area, a Civil Voting Area. Values: `AA` (no rows in this table): Civil Administration Area; `SR`: Statistical Reporting Area; `VA` (no rows in this table): Civil Voting Area ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb))"
       },
       {
         "name": "Area_Type_Description",

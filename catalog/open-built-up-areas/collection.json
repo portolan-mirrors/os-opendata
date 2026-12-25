@@ -77,8 +77,8 @@
       "roles": [
         "collection-mirror"
       ],
-      "file:size": 11979,
-      "file:checksum": "1220b0566599a42cce640f3df2b093f78a3c0d406bbb8f26bc996785ef557843d7c5"
+      "file:size": 11977,
+      "file:checksum": "1220156fafbf510fa2485248d4a4e62f25909a6dd5604bd663b3f0bbf87d1e60d31e"
     },
     "pmtiles": {
       "href": "./open-built-up-areas.pmtiles",
