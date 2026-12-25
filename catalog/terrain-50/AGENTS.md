@@ -16,7 +16,7 @@ Coordinates are eastings and northings in metres. To query with longitude and la
 ## Quirks that produce silently wrong answers
 
 - **Sea is not nodata.** -9999 marks only cells outside every OS tile. Sea cells inside a tile hold the heights OS gives them, mostly 0, so a mean over a coastal window includes sea. Mask with a coastline (for example [boundary-line](../boundary-line/AGENTS.md) `high_water` or `country_region`) when that matters.
-- **Some inland cells are far below sea level.** 1,120 cells are below -10 m in version 2026-07; the lowest, -134.9 m, is inland at easting 451175, northing 296375, and -134.0 m occurs near 456125, 315275. OS does not explain these values, so check such cells against another source before you use them. The query prints -134.899993896484:
+- **Some inland cells are far below sea level.** The grid's minimum, -134.9 m in version 2026-07 (statistics in the COG), is inland at easting 451175, northing 296375. OS does not explain values like this, so check low cells against another source before you use them. The query prints -134.899993896484:
 
 ```bash
 gdallocationinfo -valonly -geoloc /vsicurl/https://data.source.coop/portolan-mirrors/os-opendata/terrain-50/terrain-50.tif 451175 296375
