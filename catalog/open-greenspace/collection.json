@@ -122,12 +122,12 @@
       "href": "./thumbnail.png",
       "type": "image/png",
       "title": "OS Open Greenspace: default style over a light basemap",
-      "description": "Render of the default style at the collection's full extent.",
+      "description": "Render of the default style over England, Wales and southern Scotland, the part of the collection that fills a 3:2 card.",
       "roles": [
         "thumbnail"
       ],
-      "file:size": 207468,
-      "file:checksum": "122066c60cf3a2356d16ea166e515d29ab4432d77e5a7ca80e1a3948c442070eaba4"
+      "file:size": 241584,
+      "file:checksum": "1220e202351802c4a1dcfe4a0f12aa18395fad3a173045bd246d355dff915352f5a9"
     },
     "source": {
       "href": "https://api.os.uk/downloads/v1/products/OpenGreenspace/downloads?area=GB&format=GeoPackage&redirect",

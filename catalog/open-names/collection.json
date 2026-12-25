@@ -125,12 +125,12 @@
       "href": "./thumbnail.png",
       "type": "image/png",
       "title": "OS Open Names: default style over a light basemap",
-      "description": "Render of the default style at the collection's full extent.",
+      "description": "Render of the default style over England, Wales and southern Scotland, the part of the collection that fills a 3:2 card.",
       "roles": [
         "thumbnail"
       ],
-      "file:size": 245460,
-      "file:checksum": "1220657a0bded2a5d0e3d16ad644111c21177b21eabcfd3befc9407590465d037b9c"
+      "file:size": 360196,
+      "file:checksum": "1220c340b7a97583556acbcf7cecf287bb13534cc43daca6baf21808ccb68984225c"
     },
     "source": {
       "href": "https://api.os.uk/downloads/v1/products/OpenNames/downloads?area=GB&format=GeoPackage&redirect",

@@ -134,12 +134,12 @@
       "href": "./thumbnail.png",
       "type": "image/png",
       "title": "OS Open Built Up Areas: default style over a light basemap",
-      "description": "Render of the default style at the collection's full extent.",
+      "description": "Render of the default style over England, Wales and southern Scotland, the part of the collection that fills a 3:2 card.",
       "roles": [
         "thumbnail"
       ],
-      "file:size": 256248,
-      "file:checksum": "1220f2696ee9b2686a1df61fe10461773869b93eb6ab2354b5d87edffd6f0e280a91"
+      "file:size": 369351,
+      "file:checksum": "1220c043bdb338c4f2515639962fa348846e8ca4bcc13d52e749d6aeddb49688ce2b"
     },
     "source": {
       "href": "https://api.os.uk/downloads/v1/products/BuiltUpAreas/downloads?area=GB&format=GeoPackage&redirect",

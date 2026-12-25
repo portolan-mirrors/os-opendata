@@ -134,12 +134,12 @@
       "href": "./thumbnail.png",
       "type": "image/png",
       "title": "OS Open Roads: default style over a light basemap",
-      "description": "Render of the default style at the collection's full extent.",
+      "description": "Render of the default style over England, Wales and southern Scotland, the part of the collection that fills a 3:2 card.",
       "roles": [
         "thumbnail"
       ],
-      "file:size": 284096,
-      "file:checksum": "1220ab02123e74f3b447ffa5664fb6dc9c26b8ba42b7793366860f2eea2fede294ab"
+      "file:size": 337331,
+      "file:checksum": "1220b4c0a77dbb6992fa919c705a5797182eb384b1cfa47acb851ab6d424c6779920"
     },
     "source": {
       "href": "https://api.os.uk/downloads/v1/products/OpenRoads/downloads?area=GB&format=GeoPackage&redirect",

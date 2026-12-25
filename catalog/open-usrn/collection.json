@@ -113,12 +113,12 @@
       "href": "./thumbnail.png",
       "type": "image/png",
       "title": "OS Open USRN: default style over a light basemap",
-      "description": "Render of the default style at the collection's full extent.",
+      "description": "Render of the default style over England, Wales and southern Scotland, the part of the collection that fills a 3:2 card.",
       "roles": [
         "thumbnail"
       ],
-      "file:size": 314711,
-      "file:checksum": "12205b035a4b92b77554ea559ab81288bbab6dae9020282f231a0ed6a1078ddb93d2"
+      "file:size": 388112,
+      "file:checksum": "1220e742f5054b3c90df114e00da7852fe58034e63be952cf8673915ab1e0c89af26"
     },
     "source": {
       "href": "https://api.os.uk/downloads/v1/products/OpenUSRN/downloads?area=GB&format=GeoPackage&redirect",

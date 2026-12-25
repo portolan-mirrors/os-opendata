@@ -125,12 +125,12 @@
       "href": "./thumbnail.png",
       "type": "image/png",
       "title": "Code-Point Open: default style over a light basemap",
-      "description": "Render of the default style at the collection's full extent.",
+      "description": "Render of the default style over England, Wales and southern Scotland, the part of the collection that fills a 3:2 card.",
       "roles": [
         "thumbnail"
       ],
-      "file:size": 215476,
-      "file:checksum": "12200cb656e340416a2c6e043a4ae1a1c8f7aba0a2c319ed03cbf6117b084ae20c87"
+      "file:size": 308856,
+      "file:checksum": "12200f9a27007829e98c31726a25b24e8149539f4aa8c5df24ae3ecec49f79c0c7de"
     },
     "source": {
       "href": "https://api.os.uk/downloads/v1/products/CodePointOpen/downloads?area=GB&format=GeoPackage&redirect",

@@ -151,12 +151,12 @@
       "href": "./thumbnail.png",
       "type": "image/png",
       "title": "Boundary-Line: default style over a light basemap",
-      "description": "Render of the default style at the collection's full extent.",
+      "description": "Render of the default style over England, Wales and southern Scotland, the part of the collection that fills a 3:2 card.",
       "roles": [
         "thumbnail"
       ],
-      "file:size": 251548,
-      "file:checksum": "12201733c38bc570d2fbbc8e05a67c68f703020c39421a8b1292317b9c9f2752a2d7"
+      "file:size": 277542,
+      "file:checksum": "1220ff21e7186776eaf6e3104a73b5634a5722931ca596f71daa3d987c74dcecc586"
     },
     "source": {
       "href": "https://api.os.uk/downloads/v1/products/BoundaryLine/downloads?area=GB&format=GeoPackage&redirect",

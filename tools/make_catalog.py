@@ -643,7 +643,8 @@ def build_collection(pid: str, spec: dict, rep: dict, data_dir: Path | None) -> 
                      "only the sea.")
         else:
             ttitle = f"{title}: default style over a light basemap"
-            tdesc = "Render of the default style at the collection's full extent."
+            tdesc = ("Render of the default style over England, Wales and southern "
+                     "Scotland, the part of the collection that fills a 3:2 card.")
         assets["thumbnail"] = {
             "href": "./thumbnail.png", "type": "image/png",
             "title": ttitle,
