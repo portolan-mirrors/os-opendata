@@ -160,13 +160,11 @@ jobs:
           if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
           python3 tools/sync.py "${args[@]}"
 
-      - name: Gate the regenerated catalog
-        if: always() && (steps.sync.outputs.changed == 'true' || steps.sync.outputs.changed == 'dry-run')
-        env:
-          CI_LIGHT: "1"
-        run: |
-          python3 tests/run_all.py
-          python3 tests/test_queries.py
+      # tools/sync.py ran the offline gates before each upload. The
+      # documented queries need the published files, so they run now.
+      - name: Run the documented queries against the bucket
+        if: always() && steps.sync.outputs.changed == 'true'
+        run: python3 tests/test_queries.py
 
       - name: Save the metadata for the commit job
         if: always() && steps.sync.outputs.changed == 'true'
@@ -187,11 +185,18 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
 
       - uses: actions/download-artifact@v4
         with:
           name: synced-metadata
 
+      # The artifact holds catalog/, the reports and upstream.json as the run
+      # left them, on top of the commit the run started from. Commit there,
+      # then rebase onto main, so edits merged during a long run are kept and
+      # the push is a fast-forward. A rebase conflict fails the job, and the
+      # report job opens an issue.
       - name: Commit the synced metadata
         run: |
           git config user.name "github-actions[bot]"
@@ -199,7 +204,11 @@ jobs:
           git add catalog tools/upstream.json tools/reports
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "chore(sync): record the OS OpenData releases as of $(date -u +%F)"
-          git push
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
 
   report:
     needs: [probe, rebuild, commit]

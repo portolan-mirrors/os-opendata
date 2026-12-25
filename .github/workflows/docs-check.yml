@@ -2,8 +2,8 @@ name: Docs check
 
 # Run every documented query and claim check in catalog/**/*.md against the
 # published bucket, run rashid on the published catalog, and check that the
-# bucket matches main. Weekly, because the source is a fixed 2023 release, and
-# on demand. A failure opens (or comments on) one issue.
+# bucket matches main. Weekly, since a daily sync can change the data, and on
+# demand. A failure opens (or comments on) one issue.
 
 on:
   schedule:

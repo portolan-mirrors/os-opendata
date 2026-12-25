@@ -33,14 +33,18 @@ OS: "The terms and conditions on which the OS OpenData Download products are mad
 contained within the Open Government Licence" ([OS Downloads terms](https://docs.os.uk/os-downloads/resources/site-resources/terms-and-conditions)),
 and "The OS copyright attribution statement required under the Open Government Licence can be found
 in the licence file downloaded with the data". Each collection's `attribution` field copies that
-statement from the product's `licence.txt` verbatim, for example:
+statement from the product's `licence.txt`. Most products carry one line, for example Open Rivers':
 
-> Contains OS data © Crown copyright and database right 2026
+> Contains OS data © Crown Copyright and database rights 2026.
 
-Code-Point Open adds two lines, because it "contains additional third party rights":
+Code-Point Open and Open Names add two, because they include third-party data:
 
 > Contains Royal Mail data © Royal Mail copyright and database right 2026.
-> Contains National Statistics data © Crown copyright and database right 2026.
+> Contains National Statistics data © Crown copyright and database right 2026
+
+Terrain 50's `licence.txt` has only "© Crown copyright and database right 2026."; its attribution
+prefixes "Contains OS data", the wording of OS's general statement. The styles carry the same
+attribution as their collection.
 
 ## How this mirror stays current
 

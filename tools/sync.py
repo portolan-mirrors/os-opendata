@@ -26,12 +26,15 @@ rebuild (only the changed products, or those named with --product)
        against the size the old build report recorded first. An archive
        already present with that size (a retried run) is kept; one of another
        size stops the run, since an archive is never replaced.
-    4. Carry the archive list into the new build report, regenerate the
-       catalog (tools/make_catalog.py writes items.parquet into the publish
-       dir), render the thumbnail if a chiitiler server is up, then upload the
-       collection's new data and publish the metadata.
-    5. Record the product's new probe in tools/upstream.json, and delete the
-       product's work files before the next one (Zoomstack needs about 20 GB).
+    4. Carry the archive list into the new build report, render the
+       thumbnail if a chiitiler server is up (a failed render keeps the old
+       image), regenerate the catalog (tools/make_catalog.py writes
+       items.parquet into the publish dir), and record the product's new
+       probe in tools/upstream.json.
+    5. Run the offline gates (tests/run_all.py with CI_LIGHT=1). Only then
+       upload the collection's new data and publish the metadata.
+    6. Delete the product's work files before the next one, whether it
+       published or failed (Zoomstack needs about 20 GB).
 
     A product that fails is restored in catalog/ and tools/, so the next run
     sees it as changed again; the others carry on, and the run then exits 1 so
@@ -41,8 +44,9 @@ rebuild (only the changed products, or those named with --product)
     python3 tools/sync.py --probe-only
     python3 tools/sync.py --work ../os-opendata-work/sync [--product ID ...] [--dry-run]
 
---dry-run builds and regenerates locally but writes nothing to the bucket and
-leaves upstream.json alone.
+--dry-run builds, regenerates and gates locally (upstream.json included, so the
+gates see a consistent tree) but writes nothing to the bucket; the workflow
+commits nothing after a dry run.
 """
 from __future__ import annotations
 
@@ -198,8 +202,6 @@ def sync_product(pid: str, rec: dict, work: Path, dry_run: bool, port: int) -> N
     run([sys.executable, ROOT / "tools" / "build_product.py", "--product", pid,
          "--downloads", downloads, "--work", build_work, "--out", publish,
          "--upstream", probe_file])
-    shutil.rmtree(downloads / pid, ignore_errors=True)
-
     new_path = REPORTS / f"{cid}.json"
     new = json.loads(new_path.read_text())
     old = SNAPSHOT_REPORTS.get(cid)
@@ -215,22 +217,40 @@ def sync_product(pid: str, rec: dict, work: Path, dry_run: bool, port: int) -> N
     new_path.write_text(json.dumps(new, indent=1, sort_keys=True, default=str) + "\n")
 
     if chiitiler_up(port) or cid == "terrain-50":
-        run([sys.executable, ROOT / "tools" / "thumbnail.py", "--data-dir", publish,
-             "--port", port, "--only", cid])
+        # A render that fails its blank check, or a basemap error, keeps the
+        # previous thumbnail; it never holds back a new release.
+        got = subprocess.run([str(c) for c in (sys.executable, ROOT / "tools" / "thumbnail.py",
+                                               "--data-dir", publish, "--port", port,
+                                               "--only", cid)])
+        if got.returncode != 0:
+            print("  thumbnail not replaced: the previous image stays")
     else:
         print("  no chiitiler: the previous thumbnail stays")
     run([sys.executable, ROOT / "tools" / "make_catalog.py", "--data-dir", publish,
          "--only", cid])
+    # Record the release before the gates, which hold each report to
+    # upstream.json. A failure from here on restores both.
+    state = json.loads(UPSTREAM.read_text())
+    state[pid] = rec
+    UPSTREAM.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")
+    # The offline gates, before anything is written to the bucket: a new
+    # category without a colour, a missing items.parquet or a rashid error
+    # stops this product, not the published catalog.
+    run([sys.executable, ROOT / "tests" / "run_all.py"], env={**os.environ, "CI_LIGHT": "1"})
     if not dry_run:
         # The publish dir holds this product only: each product's files are
-        # deleted once it published, so the upload sends nothing else.
+        # deleted once it is done, so the upload sends nothing else.
         run([sys.executable, ROOT / "tools" / "upload_data.py", "--confirm", "--force",
              "--data-dir", publish])
         run([sys.executable, ROOT / "tools" / "publish.py", "--confirm"])
-        state = json.loads(UPSTREAM.read_text())
-        state[pid] = rec
-        UPSTREAM.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")
-    shutil.rmtree(publish / cid, ignore_errors=True)
+
+
+def cleanup(work: Path, pid: str) -> None:
+    """Free the product's disk before the next one, whether it published or failed."""
+    cid = PRODUCTS[pid]["collection"]
+    for d in (work / "downloads" / pid, work / "build" / pid, work / "publish" / cid,
+              work / "publish" / ".staging" / cid):
+        shutil.rmtree(d, ignore_errors=True)
 
 
 SNAPSHOT_REPORTS: dict[str, dict] = {}
@@ -275,8 +295,9 @@ def main() -> int:
             print(f"!! {pid} failed: {exc}; its files are restored", flush=True)
             restore(snap, cid)
             failed.append(pid)
-            shutil.rmtree(work / "publish" / cid, ignore_errors=True)
             continue
+        finally:
+            cleanup(work, pid)
         output(changed="dry-run" if a.dry_run else "true")
     if failed:
         print("failed: " + " ".join(failed))

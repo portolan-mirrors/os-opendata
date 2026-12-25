@@ -70,5 +70,74 @@ rec = sync.archive(rep, dry_run=True)
 check(rec["version"] == rep["version"] and all("/versions/" in f["path"] for f in rec["files"]),
       "a dry-run archive records the versions/ paths and copies nothing")
 
+# The per-product loop: one product publishes, the next fails part-way.
+import os  # noqa: E402
+import tempfile  # noqa: E402
+
+with tempfile.TemporaryDirectory() as td:
+    t = Path(td)
+    cat, reps = t / "catalog", t / "reports"
+    (cat / "open-rivers").mkdir(parents=True)
+    (cat / "open-roads" / "road_link").mkdir(parents=True)
+    reps.mkdir()
+    (cat / "catalog.json").write_text("root-v1")
+    (cat / "README.md").write_text("readme-v1")
+    (cat / "open-rivers" / "collection.json").write_text("rivers-v1")
+    (cat / "open-roads" / "collection.json").write_text("roads-v1")
+    (cat / "open-roads" / "road_link" / "road_link.json").write_text("item-v1")
+    (reps / "open-rivers.json").write_text('{"version": "1"}')
+    (reps / "open-roads.json").write_text('{"version": "1"}')
+    up = t / "upstream.json"
+    up.write_text(json.dumps({"OpenRivers": {"v": 1}, "OpenRoads": {"v": 1}}))
+    out = t / "out.txt"
+    saved = (sync.CATALOG, sync.REPORTS, sync.UPSTREAM, sync.sync_product, sync.osapi.probe,
+             sync.cleanup, list(sys.argv), os.environ.get("GITHUB_OUTPUT"))
+    sync.CATALOG, sync.REPORTS, sync.UPSTREAM = cat, reps, up
+
+    def fake_sync(pid, rec, work, dry_run, port):
+        state = json.loads(up.read_text())
+        state[pid] = rec
+        up.write_text(json.dumps(state))
+        cid = PRODUCTS[pid]["collection"]
+        (cat / cid / "collection.json").write_text(f"{cid}-v2")
+        (cat / "catalog.json").write_text(f"root-{cid}")
+        (reps / f"{cid}.json").write_text('{"version": "2"}')
+        if pid == "OpenRoads":
+            (cat / cid / "road_link" / "road_link.json").unlink()
+            (cat / cid / "new.json").write_text("new")
+            raise RuntimeError("gate failed")
+
+    sync.sync_product = fake_sync
+    sync.osapi.probe = lambda: {"OpenRivers": {"v": 2}, "OpenRoads": {"v": 2}}
+    sync.cleanup = lambda work, pid: None
+    sys.argv = ["sync.py", "--work", str(t / "work"), "--product", "OpenRivers",
+                "--product", "OpenRoads"]
+    os.environ["GITHUB_OUTPUT"] = str(out)
+    try:
+        code = sync.main()
+    finally:
+        (sync.CATALOG, sync.REPORTS, sync.UPSTREAM, sync.sync_product, sync.osapi.probe,
+         sync.cleanup, sys.argv, gho) = saved
+        if gho is None:
+            os.environ.pop("GITHUB_OUTPUT", None)
+        else:
+            os.environ["GITHUB_OUTPUT"] = gho
+    check(code == 1, "a failed product makes the run exit 1")
+    check(out.read_text().splitlines()[-1] == "changed=true",
+          "changed=true survives a later product's failure")
+    state = json.loads(up.read_text())
+    check(state == {"OpenRivers": {"v": 2}, "OpenRoads": {"v": 1}},
+          "upstream.json keeps the published product and restores the failed one")
+    check((cat / "open-rivers" / "collection.json").read_text() == "open-rivers-v2",
+          "the published product's metadata stays")
+    check((cat / "catalog.json").read_text() == "root-open-rivers",
+          "the root is restored to its state after the published product")
+    check((cat / "open-roads" / "collection.json").read_text() == "roads-v1"
+          and (cat / "open-roads" / "road_link" / "road_link.json").read_text() == "item-v1"
+          and not (cat / "open-roads" / "new.json").exists()
+          and json.loads((reps / "open-roads.json").read_text()) == {"version": "1"},
+          "the failed product's files are restored exactly: edits undone, deletions "
+          "back, additions removed")
+
 if failures:
     raise SystemExit(1)
