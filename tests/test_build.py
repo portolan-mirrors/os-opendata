@@ -93,6 +93,13 @@ with tempfile.TemporaryDirectory() as td:
     has_z = con.execute(f"SELECT ST_HasZ(geometry) FROM read_parquet('{out}')").fetchone()[0]
     ok(has_z is False, "force_2d drops the placeholder Z")
 
+    ok(bp.gpkg_counts(gpkg) == {"pts": 3, "lines": 1}, "gpkg_counts counts each table's rows")
+    csv = tmp / "u.csv"
+    csv.write_text("UPRN,X\n1,2\n3,4")
+    ok(bp.csv_rows(csv) == 2, "csv_rows counts data lines without a trailing newline")
+    csv.write_text("UPRN,X\n1,2\n3,4\n")
+    ok(bp.csv_rows(csv) == 2, "csv_rows counts data lines with a trailing newline")
+
     z = tmp / "src.zip"
     with zipfile.ZipFile(z, "w") as zf:
         zf.writestr("doc/licence.txt", "Contains OS data \xa9 Crown copyright".encode("cp1252"))

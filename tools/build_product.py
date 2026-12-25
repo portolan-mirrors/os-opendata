@@ -100,10 +100,25 @@ def licence_text(zpath: Path) -> str:
 
 
 def gpkg_counts(gpkg: Path) -> dict[str, int]:
-    """Feature count per layer, read with ogrinfo (exact, not the cached count)."""
-    out = subprocess.run(["ogrinfo", "-ro", "-so", "-json", "-nomd", "-al", str(gpkg)],
-                         check=True, capture_output=True, text=True).stdout
-    return {lyr["name"]: lyr["featureCount"] for lyr in json.loads(out)["layers"]}
+    """Rows per feature table, counted with SQL (not gpkg_ogr_contents' cached count)."""
+    import sqlite3
+    con = sqlite3.connect(f"file:{gpkg}?mode=ro", uri=True)
+    try:
+        tables = [r[0] for r in con.execute(
+            "SELECT table_name FROM gpkg_contents WHERE data_type = 'features'")]
+        return {t: con.execute(f'SELECT count(*) FROM "{t}"').fetchone()[0] for t in tables}
+    finally:
+        con.close()
+
+
+def csv_rows(path: Path) -> int:
+    """Data lines in a CSV with one header line, counted independently of the parser."""
+    with open(path, "rb") as f:
+        lines = sum(chunk.count(b"\n") for chunk in iter(lambda: f.read(1 << 24), b""))
+        f.seek(-1, os.SEEK_END)
+        if f.read(1) != b"\n":
+            lines += 1  # no newline after the last row
+    return lines - 1
 
 
 def duck():
@@ -229,6 +244,12 @@ def tile(spec: dict, layer_files: dict[str, Path], work: Path, out: Path) -> Non
     filters, attrs = {}, set()
     for layer, path in layer_files.items():
         cfg = spec["layers"][layer]
+        cols = {r[0] for r in duck().execute(
+            "SELECT name FROM parquet_schema(?)", [str(path)]).fetchall()}
+        absent = [c for c in cfg.get("attrs", []) if c not in cols]
+        if absent:
+            raise SystemExit(f"{layer}: tile columns {absent} are not in the layer; "
+                             "fix its attrs in tools/products.py")
         name = spec["collection"] if is_single(spec) else layer
         seq = work / f"{name}.geojsonseq"
         with open(seq, "wb") as f:
@@ -286,7 +307,7 @@ def build_vector(pid: str, spec: dict, src_zip: Path, work: Path, stage: Path, c
             " FROM read_csv(?, header = true, columns = {'UPRN': 'BIGINT',"
             " 'X_COORDINATE': 'DOUBLE', 'Y_COORDINATE': 'DOUBLE', 'LATITUDE': 'DOUBLE',"
             " 'LONGITUDE': 'DOUBLE'})) TO '" + str(st) + "' (FORMAT parquet)", [str(csv)])
-        expected[layer] = con.execute("SELECT count(*) FROM read_parquet(?)", [str(st)]).fetchone()[0]
+        expected[layer] = csv_rows(csv)
         csv.unlink()
         gpio_from_wkt(st, target)
         files[layer] = target

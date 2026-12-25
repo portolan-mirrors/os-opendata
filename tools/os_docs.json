@@ -2581,8 +2581,8 @@
    ],
    "licence": [
     {
-     "note": "researcher note, not a quote",
-     "quote": "No product-specific licence statement found on the OS Open Roads overview/technical specification pages; the docs.os.uk Terms and Conditions page states OS OpenData Download products are under OGL v3 (see general).",
+     "note": "No product-specific licence statement found on the OS Open Roads overview/technical specification pages; the docs.os.uk Terms and Conditions page states OS OpenData Download products are under OGL v3 (see general). (researcher note, not a quote)",
+     "quote": null,
      "url": null
     },
     {

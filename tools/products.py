@@ -18,6 +18,16 @@ Each entry says what the build reads and writes:
 
 DOCS = "https://docs.os.uk/os-downloads/products"
 
+# Boundary-Line layers whose columns differ from the administrative areas'.
+BL_ATTRS = {
+    "boundary_line_ceremonial_counties": ["Name", "Area_Description"],
+    "boundary_line_historic_counties": ["Name", "Area_Description"],
+    "historic_european_region": ["Name", "Area_Description"],
+    "community_ward": ["Name", "Area_Description", "Community"],
+    "polling_districts_england": ["PD_ID", "Ward", "Parish", "Distric_Bo", "County"],
+    "high_water": ["Feature_Code", "Feature_Description"],
+}
+
 PRODUCTS = {
     "OpenZoomstack": {
         "collection": "open-zoomstack",
@@ -54,7 +64,8 @@ PRODUCTS = {
             "road_node": {"attrs": ["id", "form_of_road_node"], "minzoom": 13},
             "motorway_junction": {"attrs": ["id", "junction_number"], "minzoom": 8},
         },
-        "tippecanoe": ["-z14", "--drop-densest-as-needed"],
+        # -r1: points appear in full from their minzoom; only oversized tiles thin.
+        "tippecanoe": ["-z14", "-r1", "--drop-densest-as-needed"],
     },
     "BoundaryLine": {
         "collection": "boundary-line",
@@ -63,7 +74,10 @@ PRODUCTS = {
         "kind": "gpkg",
         "cadence": "Boundary-Line is updated and released twice a year, in May and October.",
         "cadence_source": f"{DOCS}/areas-and-zones-portfolio/boundary-line/additional-product-details",
-        "layers": {name: {"attrs": ["Name", "Area_Code", "Area_Description", "Census_Code"],
+        # The tile columns per layer, in the GeoPackage's capitalisation.
+        # tools/build_product.py stops when one is not in the layer.
+        "layers": {name: {"attrs": BL_ATTRS.get(name, ["Name", "Area_Code", "Area_Description",
+                                                       "Census_Code"]),
                           "minzoom": 0}
                    for name in (
             "country_region", "english_region", "scotland_and_wales_region", "county",
@@ -106,7 +120,7 @@ PRODUCTS = {
                                  "minzoom": 0},
             "hydro_node": {"attrs": ["id", "hydro_node_category"], "minzoom": 10},
         },
-        "tippecanoe": ["-z13", "--drop-densest-as-needed"],
+        "tippecanoe": ["-z13", "-r1", "--drop-densest-as-needed"],
     },
     "OpenUSRN": {
         "collection": "open-usrn",
@@ -155,12 +169,14 @@ PRODUCTS = {
         "layers": {
             "os_open_built_up_areas": {"attrs": ["gsscode", "name1_text", "name1_language",
                                                  "areahectares"], "minzoom": 0},
+            # The extents are detail inside an area: from zoom 8, so the
+            # national zooms carry only the areas.
             "os_open_built_up_extents": {"attrs": ["relatedtogsscode", "name1_text",
-                                                   "areahectares"], "minzoom": 0},
+                                                   "areahectares"], "minzoom": 8},
             "os_open_non_built_up_extents": {"attrs": ["relatedtogsscode", "name1_text",
-                                                       "areahectares"], "minzoom": 0},
+                                                       "areahectares"], "minzoom": 8},
         },
-        "tippecanoe": ["-z12", "--coalesce-smallest-as-needed"],
+        "tippecanoe": ["-z12", "--drop-densest-as-needed"],
     },
     "OpenGreenspace": {
         "collection": "open-greenspace",
@@ -174,7 +190,7 @@ PRODUCTS = {
             "access_point": {"attrs": ["id", "access_type", "ref_to_greenspace_site"],
                              "minzoom": 12},
         },
-        "tippecanoe": ["-z14", "--coalesce-smallest-as-needed"],
+        "tippecanoe": ["-z14", "-r1", "--coalesce-smallest-as-needed"],
     },
 }
 
@@ -183,7 +199,7 @@ PRODUCTS = {
 PROFILE = {
     "open-roads": {"road_link": ["road_classification", "road_function", "form_of_way"]},
     "boundary-line": {"district_borough_unitary": ["Area_Description"],
-                      "parish": ["Area_Description"]},
+                      "parish": ["Area_Description"], "country_region": ["Name"]},
     "open-rivers": {"watercourse_link": ["form"], "hydro_node": ["hydro_node_category"]},
     "open-usrn": {"openUSRN": ["street_type"]},
     "code-point-open": {"codepoint": ["positional_quality_indicator", "country_code"]},
