@@ -23,6 +23,7 @@ OS: "The ID is generated for each release and will change between versions of th
 
 ## Quirks that produce silently wrong answers
 
+- **The data's spelling differs from OS's pages.** OS's specification writes `Public Park or Garden`, `Allotments or Community Growing Spaces` and `Motor Vehicle and Pedestrian`; the data has `Public Park Or Garden` (22,176 sites in 2026-10), `Allotments Or Community Growing Spaces` (13,799) and `Motor Vehicle And Pedestrian` (71,475 access points). String comparison is case-sensitive, so copy values from the column descriptions, which use the data's spelling.
 - **Sites overlap.** OS: "Where sites overlap, or where a whole site is contained within a larger site, they are published as separate polygons that overlap one another". Summing `ST_Area` over sites double-counts the overlaps; union first when you want land area.
 - **Few names.** OS: "only a limited number of records will contain Distinctive Name attribution". In 2026-10, 45,560 of 166,448 sites have `distinctive_name_1`.
 - Area is in square metres because the CRS is British National Grid; no reprojection is needed for `ST_Area`.

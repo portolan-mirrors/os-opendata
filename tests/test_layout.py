@@ -76,6 +76,26 @@ if sorted(children) != sorted(expected) or len(set(children)) != len(children):
 
 data_dir = os.environ.get("QUERY_DATA_DIR")
 
+OS_DOCS = json.loads((ROOT / "tools" / "os_docs.json").read_text())
+
+
+def check_codes(where: str, pid: str, layer: str, columns: list, rep_layer: dict) -> None:
+    """A documented code that occurs in the data is printed as the data spells it."""
+    docs = OS_DOCS["columns"].get(pid, {}).get(layer, {})
+    for c in columns:
+        codes = (docs.get(c["name"].lower()) or {}).get("codes") or {}
+        prof = rep_layer.get("profiles", {}).get(c["name"])
+        if codes and prof is None:
+            fail(f"{where}: {c['name']} has an OS code list but the build did not profile it")
+            continue
+        norm = {" ".join(str(v).replace(",", ", ").split()).lower(): str(v)
+                for v, _n in prof or [] if v is not None}
+        for code in codes:
+            got = norm.get(" ".join(code.replace(",", ", ").split()).lower())
+            if got is not None and f"`{got}`" not in c["description"]:
+                fail(f"{where}: {c['name']} lists {code!r}; the data spells it {got!r}")
+
+
 for pid, spec in PRODUCTS.items():
     cid = spec["collection"]
     path = ROOT / "catalog" / cid / "collection.json"
@@ -84,6 +104,10 @@ for pid, spec in PRODUCTS.items():
         continue
     coll = json.loads(path.read_text())
     rep = json.loads((ROOT / "tools" / "reports" / f"{cid}.json").read_text())
+    for ln in rep["licence_txt"].splitlines():
+        if ln.strip().startswith(("Contains", "This product contains")) \
+                and ln.strip().rstrip(".") not in coll.get("attribution", ""):
+            fail(f"{cid}: attribution drops the licence.txt line {ln.strip()!r}")
     assets = coll["assets"]
     items = [link for link in coll["links"] if link["rel"] == "item"]
     data = [k for k, a in assets.items() if "data" in a.get("roles", [])]
@@ -98,6 +122,8 @@ for pid, spec in PRODUCTS.items():
             for c in coll.get("table:columns", []):
                 if not c.get("description"):
                     fail(f"{cid}: column {c['name']} has no description")
+            (lname, lrep), = rep["layers"].items()
+            check_codes(cid, pid, lname, coll.get("table:columns", []), lrep)
     else:
         mirror = [a for a in assets.values() if "collection-mirror" in a.get("roles", [])
                   and a["href"] == "./items.parquet"]
@@ -116,6 +142,8 @@ for pid, spec in PRODUCTS.items():
             for c in props.get("table:columns", []):
                 if not c.get("description"):
                     fail(f"{cid}/{name}: column {c['name']} has no description")
+            check_codes(f"{cid}/{name}", pid, name, props.get("table:columns", []),
+                        rep["layers"][name])
             if list(item["assets"]) != ["data"]:
                 fail(f"{cid}/{name}: item assets {list(item['assets'])}, expected data")
         if data_dir and mirror:

@@ -19,6 +19,7 @@ In 2026-10 that gives Village 15,155, Hamlet 12,900, Suburban Area 10,876, Other
 
 ## Quirks that produce silently wrong answers
 
+- **Combined `local_type` values have no space after the comma.** OS's code list writes `Further Education, Secondary Education`; the data has `Further Education,Secondary Education` (441 rows in 2026-10). Copy values from the column description, which uses the data's spelling.
 - **`name1` is not always the English name.** In Wales and Scotland the first name can be Welsh or Gaelic, with the English one in `name2`, and the order is not fixed: of the 5,599 rows with two names in 2026-10, `name1_lang` is `cym` on 2,096 and `gla` on 470, and English comes first on 3,033. Swansea is `name1 = 'Abertawe'`, `name2 = 'Swansea'`; Newport (Wales) is `Casnewydd`. Search both columns:
 
 ```sql

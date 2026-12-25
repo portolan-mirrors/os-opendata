@@ -111,12 +111,12 @@
       "href": "./styles/hydro-nodes.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Hydro nodes by category",
-      "description": "Hydro nodes (from zoom 10) coloured by hydro_node_category over grey watercourse links. Nodes with no category are drawn grey.",
+      "description": "Hydro nodes (from zoom 10) coloured by hydro_node_category over light blue watercourse links. Nodes with no category are drawn grey.",
       "roles": [
         "style"
       ],
-      "file:size": 1176,
-      "file:checksum": "1220b738ce48af702728d7338f19a229b752bc2ff0e4cca9b06fffb1c81709c2d9c1"
+      "file:size": 1182,
+      "file:checksum": "122046f46a59cdf607e22b5be44a8e5f991b92858ea6e196eb7b1c0980aab5d3071d"
     },
     "thumbnail": {
       "href": "./thumbnail.png",

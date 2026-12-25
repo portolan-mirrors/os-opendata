@@ -64,7 +64,7 @@ More recipes, joins and quirks are in [AGENTS.md](AGENTS.md). Related collection
 | Style | Title | What it shows |
 |---|---|---|
 | `watercourse-form` (default) | Watercourses by form | Watercourse links coloured by form (inlandRiver, tidalRiver, lake, canal). Lines carry no legend in the data browser. |
-| `hydro-nodes` | Hydro nodes by category | Hydro nodes (from zoom 10) coloured by hydro_node_category over grey watercourse links. Nodes with no category are drawn grey. |
+| `hydro-nodes` | Hydro nodes by category | Hydro nodes (from zoom 10) coloured by hydro_node_category over light blue watercourse links. Nodes with no category are drawn grey. |
 
 ## Known limitations
 

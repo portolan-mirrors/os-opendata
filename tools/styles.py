@@ -97,7 +97,8 @@ def _bline_westminster():
     return _style(
         "Westminster constituencies over regions",
         "Westminster parliamentary constituency outlines (westminster_const) over English "
-        "regions and the countries of Scotland and Wales, filled by Area_Description. "
+        "regions, filled by Area_Description, and the countries of Scotland and Wales, filled "
+        "by Name. "
         "The fill gives a legend; the constituency outlines do not.",
         _src(cid, 12), [
             {"id": "english-region-fill", "type": "fill", "source": cid,
@@ -137,7 +138,7 @@ def _rivers_form():
 def _rivers_nodes():
     cid = "open-rivers"
     return _style("Hydro nodes by category",
-                  "Hydro nodes (from zoom 10) coloured by hydro_node_category over grey "
+                  "Hydro nodes (from zoom 10) coloured by hydro_node_category over light blue "
                   "watercourse links. Nodes with no category are drawn grey.",
                   _src(cid, 13), [
                       {"id": "watercourse", "type": "line", "source": cid,

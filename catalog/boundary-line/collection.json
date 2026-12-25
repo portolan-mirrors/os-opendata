@@ -79,8 +79,8 @@
       "roles": [
         "collection-mirror"
       ],
-      "file:size": 16776,
-      "file:checksum": "1220eb87f9d5275215e1734c33ea470eec3aa93a2436dbb8bf36e005c073e1841bfb"
+      "file:size": 16899,
+      "file:checksum": "122063ec7682c12e9a3de7e6049b4a94c43cdb9ba2fd372bdd3ca71aded90fc71a75"
     },
     "pmtiles": {
       "href": "./boundary-line.pmtiles",
@@ -140,12 +140,12 @@
       "href": "./styles/westminster.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Westminster constituencies",
-      "description": "Westminster parliamentary constituency outlines (westminster_const) over English regions and the countries of Scotland and Wales, filled by Area_Description. The fill gives a legend; the constituency outlines do not.",
+      "description": "Westminster parliamentary constituency outlines (westminster_const) over English regions, filled by Area_Description, and the countries of Scotland and Wales, filled by Name. The fill gives a legend; the constituency outlines do not.",
       "roles": [
         "style"
       ],
-      "file:size": 2022,
-      "file:checksum": "12201b5f01a0246390a82c8a587c3660cc68f8cc2e2a70e74e0c371c166f45a462f5"
+      "file:size": 2039,
+      "file:checksum": "1220d2b47f1f7f9ab0b8f14ea064e5c58a57466399ff0677bc1d0cd42e1d41314e52"
     },
     "thumbnail": {
       "href": "./thumbnail.png",

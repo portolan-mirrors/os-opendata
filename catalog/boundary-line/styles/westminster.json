@@ -2,7 +2,7 @@
   "version": 8,
   "name": "Westminster constituencies over regions",
   "metadata": {
-    "portolan:description": "Westminster parliamentary constituency outlines (westminster_const) over English regions and the countries of Scotland and Wales, filled by Area_Description. The fill gives a legend; the constituency outlines do not."
+    "portolan:description": "Westminster parliamentary constituency outlines (westminster_const) over English regions, filled by Area_Description, and the countries of Scotland and Wales, filled by Name. The fill gives a legend; the constituency outlines do not."
   },
   "sources": {
     "boundary-line": {

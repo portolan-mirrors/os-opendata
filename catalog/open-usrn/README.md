@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/open-usrn/collection.json) · [Source repository](https://github.com/portolan-mirrors/os-opendata) · [Report a problem](https://github.com/portolan-mirrors/os-opendata/issues) · [Hosting page](https://source.coop/portolan-mirrors/os-opendata)
 
-License: [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Attribution, from OS's `licence.txt` in the download: **Contains OS data © Crown Copyright and database rights 2026.**
+License: [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Attribution, from OS's `licence.txt` in the download: **Contains OS data © Crown Copyright and database rights 2026. Where you use data relating to Scotland you must also include the following acknowledgement: This product contains data created and maintained by Scottish Local Government.**
 
 [Ordnance Survey](https://www.ordnancesurvey.co.uk/products/open-data) OS Open USRN, version 2026-12: every Unique Street Reference Number (USRN) in Great Britain with a simplified line geometry. Mirrored from the [OS Downloads API](https://api.os.uk/downloads/v1/products/OpenUSRN) as GeoParquet with PMTiles, values unchanged, under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Read the [agent guide](AGENTS.md) before you query.
 

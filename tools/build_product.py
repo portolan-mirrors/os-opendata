@@ -167,6 +167,18 @@ def gpio_from_wkt(stage: Path, out: Path) -> None:
     stage.unlink()
 
 
+OS_DOCS = json.loads((ROOT / "tools" / "os_docs.json").read_text())
+
+
+def profile_columns(pid: str, cid: str, layer: str, columns: list[str]) -> list[str]:
+    """The styled columns, plus every column OS documents a code list for, so
+    the catalog can print each code as the data spells it."""
+    docs = OS_DOCS["columns"].get(pid, {}).get(layer, {})
+    coded = [c for c in columns if (docs.get(c.lower()) or {}).get("codes")]
+    styled = PROFILE.get(cid, {}).get(layer, [])
+    return styled + [c for c in coded if c not in styled]
+
+
 def profile_layer(con, path: Path, cols: list[str]) -> dict:
     prof = {}
     for col in cols:
@@ -333,7 +345,8 @@ def build_vector(pid: str, spec: dict, src_zip: Path, work: Path, stage: Path, c
         if d["rows"] != expected[layer]:
             raise SystemExit(f"{pid}/{layer}: {d['rows']} rows in GeoParquet, "
                              f"{expected[layer]} in the source")
-        d["profiles"] = profile_layer(con, path, PROFILE.get(cid, {}).get(layer, []))
+        d["profiles"] = profile_layer(
+            con, path, profile_columns(pid, cid, layer, [c["name"] for c in d["columns"]]))
         d["file"] = file_entry(path, stage.parent)
         report_layers[layer] = d
 

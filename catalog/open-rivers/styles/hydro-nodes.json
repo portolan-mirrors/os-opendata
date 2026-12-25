@@ -2,7 +2,7 @@
   "version": 8,
   "name": "Hydro nodes by category",
   "metadata": {
-    "portolan:description": "Hydro nodes (from zoom 10) coloured by hydro_node_category over grey watercourse links. Nodes with no category are drawn grey."
+    "portolan:description": "Hydro nodes (from zoom 10) coloured by hydro_node_category over light blue watercourse links. Nodes with no category are drawn grey."
   },
   "sources": {
     "open-rivers": {

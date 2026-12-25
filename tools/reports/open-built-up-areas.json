@@ -71,6 +71,16 @@
       "gla",
       47
      ]
+    ],
+    "name2_language": [
+     [
+      null,
+      8497
+     ],
+     [
+      "eng",
+      219
+     ]
     ]
    },
    "rows": 8716
@@ -130,7 +140,32 @@
    "geometry_types": [
     "MULTIPOLYGON"
    ],
-   "profiles": {},
+   "profiles": {
+    "name1_language": [
+     [
+      null,
+      8497
+     ],
+     [
+      "cym",
+      172
+     ],
+     [
+      "gla",
+      47
+     ]
+    ],
+    "name2_language": [
+     [
+      null,
+      8497
+     ],
+     [
+      "eng",
+      219
+     ]
+    ]
+   },
    "rows": 8716
   },
   "os_open_non_built_up_extents": {
@@ -188,7 +223,32 @@
    "geometry_types": [
     "MULTIPOLYGON"
    ],
-   "profiles": {},
+   "profiles": {
+    "name1_language": [
+     [
+      null,
+      8044
+     ],
+     [
+      "cym",
+      168
+     ],
+     [
+      "gla",
+      46
+     ]
+    ],
+    "name2_language": [
+     [
+      null,
+      8044
+     ],
+     [
+      "eng",
+      214
+     ]
+    ]
+   },
    "rows": 8258
   }
  },

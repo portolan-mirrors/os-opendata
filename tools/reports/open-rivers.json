@@ -123,6 +123,20 @@
     "LINESTRING"
    ],
    "profiles": {
+    "flow_direction": [
+     [
+      "in direction",
+      193667
+     ],
+     [
+      null,
+      52
+     ],
+     [
+      "in opposite direction",
+      3
+     ]
+    ],
     "form": [
      [
       "inlandRiver",

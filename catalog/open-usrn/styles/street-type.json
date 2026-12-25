@@ -10,7 +10,7 @@
       "url": "pmtiles://../open-usrn.pmtiles",
       "minzoom": 0,
       "maxzoom": 14,
-      "attribution": "Contains OS data © Crown Copyright and database rights 2026."
+      "attribution": "Contains OS data © Crown Copyright and database rights 2026. Where you use data relating to Scotland you must also include the following acknowledgement: This product contains data created and maintained by Scottish Local Government."
     }
   },
   "layers": [

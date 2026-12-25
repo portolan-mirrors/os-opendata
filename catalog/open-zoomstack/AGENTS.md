@@ -8,7 +8,7 @@ OS describes Open Zoomstack as "A comprehensive basemap of Great Britain showing
 
 ## Layers and columns
 
-Rows per layer in version 2026-12 range from 29 (`boundaries`) and 39 (`national_parks`) to 15,267,189 (`local_buildings`). Most layers have only `id` and `type`; `roads_*` add `name`, `number` and `level`, `names` has `name1`, `name1language`, `name2` and `name2language`, `contours` has `height` (10 m to 1,340 m), and `local_buildings` has `uuid`. OS publishes no code lists for `type`; the values are measured in the build report and in each item's README table. Roads by type in the local layer:
+Rows per layer in version 2026-12 range from 29 (`boundaries`) and 39 (`national_parks`) to 15,267,189 (`local_buildings`). Every layer has `id`. `district_buildings`, `etl`, `foreshore`, `land` and `national_parks` have nothing else; `airports` has `name`; `boundaries`, `greenspace`, `rail`, `sites`, `surfacewater`, `urban_areas`, `waterlines` and `woodland` have `type`; `railway_stations` has `type` and `name`; `roads_*` have `type`, `name`, `number` and `level`; `names` has `type`, `name1`, `name1language`, `name2` and `name2language`; `contours` has `type` and `height` (10 m to 1,340 m); and `local_buildings` has `uuid`. OS publishes no code lists for `type`. The build report in the source repository (`tools/reports/open-zoomstack.json`) counts its values for `greenspace`, `surfacewater`, `woodland` and the three road layers; for any other layer, list them with `SELECT type, count(*) ... GROUP BY 1`. Roads by type in the local layer:
 
 ```sql
 SELECT type, count(*) AS links

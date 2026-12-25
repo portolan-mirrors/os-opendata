@@ -2,9 +2,9 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/collection.json) · [Source repository](https://github.com/portolan-mirrors/os-opendata) · [Report a problem](https://github.com/portolan-mirrors/os-opendata/issues) · [Hosting page](https://source.coop/portolan-mirrors/os-opendata)
 
-License: [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Attribution, from OS's `licence.txt` in the download: **Contains OS data © Crown copyright and database right 2026.**
+License: [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Attribution, OS's general statement with the release year (the download has no `licence.txt`): **Contains OS data © Crown copyright and database right 2026.**
 
-[Ordnance Survey](https://www.ordnancesurvey.co.uk/products/open-data) OS Open Zoomstack, version 2026-12: oS's single basemap of Great Britain, from national level down to street detail, as GeoParquet layers and the vector tiles OS ships. Mirrored from the [OS Downloads API](https://api.os.uk/downloads/v1/products/OpenZoomstack) as one GeoParquet item per GeoPackage layer, with PMTiles, values unchanged, under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Read the [agent guide](AGENTS.md) before you query.
+[Ordnance Survey](https://www.ordnancesurvey.co.uk/products/open-data) OS Open Zoomstack, version 2026-12: OS's single basemap of Great Britain, from national level down to street detail, as GeoParquet layers and the vector tiles OS ships. Mirrored from the [OS Downloads API](https://api.os.uk/downloads/v1/products/OpenZoomstack) as one GeoParquet item per GeoPackage layer, with PMTiles, values unchanged, under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Read the [agent guide](AGENTS.md) before you query.
 
 ## What the data describes
 

@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -139,10 +140,20 @@ def attribution(report: dict) -> str:
     OS's general statement, "Contains OS data © Crown copyright and database
     right (year)" (OS product support FAQ), is used there by prefixing
     "Contains OS data", and in full, with the release year, for a product
-    whose zip has no licence.txt (Open Zoomstack).
+    whose zip has no licence.txt (Open Zoomstack). A conditional
+    acknowledgement ("This product contains ...") is kept with the sentence
+    that introduces it.
     """
-    lines = [ln.strip() for ln in report["licence_txt"].splitlines()
-             if ln.strip().startswith(("Contains", "\u00a9"))]
+    raw = [ln.strip() for ln in report["licence_txt"].splitlines()]
+    lines = []
+    for i, ln in enumerate(raw):
+        if ln.startswith(("Contains", "\u00a9")):
+            lines.append(ln)
+        elif ln.startswith("This product contains"):
+            # A conditional acknowledgement (Open USRN's for Scotland): keep
+            # OS's sentence that introduces it with it.
+            lead = raw[i - 1] if i and raw[i - 1].startswith("Where you use") else ""
+            lines.append(f"{lead} {ln}".strip())
     if not lines:
         # Zoomstack's zip holds only the GeoPackage. OS's general statement,
         # with the year of the release.
@@ -221,7 +232,28 @@ DERIVED_COLS = {
 }
 
 
-def describe(pid: str, layer: str, col: str, rtype: str) -> str:
+def _norm(v) -> str:
+    return re.sub(r"\s*,\s*", ",", str(v)).strip().lower()
+
+
+def code_label(code: str, measured: dict) -> str:
+    """The code as the data spells it, with OS's spelling where the two differ
+    (OS's pages write `Public Park or Garden`; the data has `Public Park Or Garden`)."""
+    got = measured.get(_norm(code))
+    if got is None or got == code:
+        return f"`{code}`"
+    return f"`{got}` (OS writes `{code}`)"
+
+
+def lower_first(text: str) -> str:
+    """Lower-case a sentence's first letter for use mid-sentence, unless it
+    starts an acronym ("OS's ...")."""
+    if len(text) > 1 and text[1].isupper():
+        return text
+    return text[0].lower() + text[1:]
+
+
+def describe(pid: str, layer: str, col: str, rtype: str, profile=None) -> str:
     if col == "geometry":
         return ("Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS "
                 "supplies it.")
@@ -232,8 +264,13 @@ def describe(pid: str, layer: str, col: str, rtype: str) -> str:
         text = entry["definition"].strip()
         codes = entry.get("codes") or {}
         if codes:
-            text += " Values: " + "; ".join(f"`{k}`: {v}" for k, v in codes.items())
-        return text + f" ([OS definition]({entry['url']}))"
+            measured = {_norm(v): str(v) for v, _n in (profile or []) if v is not None}
+            text += " Values: " + "; ".join(f"{code_label(k, measured)}: {v}"
+                                            for k, v in codes.items())
+        text += f" ([OS definition]({entry['url']}))"
+        if entry.get("caveat"):
+            text += f" Mirror note: {entry['caveat']}"
+        return text
     if (pid, layer, col) in DERIVED_COLS:
         return DERIVED_COLS[(pid, layer, col)]
     if pid == "OpenZoomstack" and col in ZOOMSTACK_COLS:
@@ -286,7 +323,8 @@ def layer_doc(pid: str, layer: str) -> str:
 
 def table_columns(pid: str, layer: str, rep_layer: dict) -> list[dict]:
     return [{"name": c["name"], "type": col_type(c["type"]),
-             "description": describe(pid, layer, c["name"], c["type"])}
+             "description": describe(pid, layer, c["name"], c["type"],
+                                     rep_layer.get("profiles", {}).get(c["name"]))}
             for c in rep_layer["columns"]]
 
 
@@ -644,7 +682,7 @@ def description(pid: str, spec: dict, rep: dict) -> str:
             "GeoParquet with PMTiles" if is_single(spec) else
             "one GeoParquet item per GeoPackage layer, with PMTiles")
     return (f"[Ordnance Survey]({OS_OPENDATA}) {spec['title']}, version {rep['version']}: "
-            f"{t['summary'][0].lower() + t['summary'][1:]} Mirrored from the [OS Downloads API]"
+            f"{lower_first(t['summary'])} Mirrored from the [OS Downloads API]"
             f"({API}/{pid}) as {form}, values unchanged, under the [{OGL_TITLE}]({OGL}). "
             "Read the [agent guide](AGENTS.md) before you query.")
 
@@ -722,11 +760,14 @@ def collection_readme(pid: str, spec: dict, coll: dict, rep: dict) -> str:
         f"{coll['assets']['style-' + st['id']]['description']} |" for st in STYLES[cid])
     known = "\n".join(f"- {k}" for k in known_issues(cid))
     rel = ", ".join(f"[{PRODUCTS_BY_CID[o]['title']}](../{o}/README.md)" for o in t["related"])
+    attrib_source = ("from OS's `licence.txt` in the download" if rep["licence_txt"].strip()
+                     else "OS's general statement with the release year (the download has no "
+                          "`licence.txt`)")
     return f"""# {coll['title']}
 
 {nav_line(url)}
 
-License: [{OGL_TITLE}]({OGL}). Attribution, from OS's `licence.txt` in the download: **{coll['attribution']}**
+License: [{OGL_TITLE}]({OGL}). Attribution, {attrib_source}: **{coll['attribution']}**
 
 {coll['description']}
 
@@ -829,7 +870,7 @@ def root(colls: list[dict]) -> None:
 
 {nav_line(url)}
 
-License: [{OGL_TITLE}]({OGL}). OS: "The terms and conditions on which the OS OpenData Download products are made available are contained within the Open Government Licence" ([terms]({OS_TERMS})). Attribution: **Contains OS data © Crown copyright and database right**, with the year of the release. {extra_rights} carry Royal Mail and National Statistics lines as well. Each collection's `attribution` is the statement from OS's `licence.txt` for that product.
+License: [{OGL_TITLE}]({OGL}). OS: "The terms and conditions on which the OS OpenData Download products are made available are contained within the Open Government Licence" ([terms]({OS_TERMS})). Attribution: **Contains OS data © Crown copyright and database right**, with the year of the release. {extra_rights} carry Royal Mail and National Statistics lines as well. Each collection's `attribution` is the statement from OS's `licence.txt` for that product; Open Zoomstack's download has none, so its attribution is OS's general statement with the release year.
 
 {desc}
 

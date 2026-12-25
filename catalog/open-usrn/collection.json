@@ -43,7 +43,7 @@
       "email": "nissim@radiant.earth"
     }
   ],
-  "attribution": "Contains OS data © Crown Copyright and database rights 2026.",
+  "attribution": "Contains OS data © Crown Copyright and database rights 2026. Where you use data relating to Scotland you must also include the following acknowledgement: This product contains data created and maintained by Scottish Local Government.",
   "extent": {
     "spatial": {
       "bbox": [
@@ -106,8 +106,8 @@
         "style",
         "default"
       ],
-      "file:size": 1176,
-      "file:checksum": "1220431210b9e66d3a5b19598589b23c17b2025639aab515dd258725a08e0da82e7e"
+      "file:size": 1349,
+      "file:checksum": "1220e894e66713264452578a3ffefba48df3f6f65e1088aef792b52fb387577da32b"
     },
     "thumbnail": {
       "href": "./thumbnail.png",

@@ -64,7 +64,7 @@
       {
         "name": "access_type",
         "type": "string",
-        "description": "Describes the nature of the access permitted at the Access Point. Values: `Motor Vehicle`: Access Point permits access to motor vehicles.; `Motor Vehicle and Pedestrian`: Access Point permits access to motor vehicles and pedestrians.; `Pedestrian`: Access Point permits access to pedestrians. ([OS definition](https://docs.os.uk/os-downloads/products/land-and-terrain-portfolio/os-open-greenspace/os-open-greenspace-technical-specification/feature-types/accesspoint))"
+        "description": "Describes the nature of the access permitted at the Access Point. Values: `Motor Vehicle`: Access Point permits access to motor vehicles.; `Motor Vehicle And Pedestrian` (OS writes `Motor Vehicle and Pedestrian`): Access Point permits access to motor vehicles and pedestrians.; `Pedestrian`: Access Point permits access to pedestrians. ([OS definition](https://docs.os.uk/os-downloads/products/land-and-terrain-portfolio/os-open-greenspace/os-open-greenspace-technical-specification/feature-types/accesspoint))"
       },
       {
         "name": "ref_to_greenspace_site",

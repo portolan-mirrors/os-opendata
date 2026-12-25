@@ -10,7 +10,7 @@
   ],
   "id": "open-zoomstack",
   "title": "OS Open Zoomstack",
-  "description": "[Ordnance Survey](https://www.ordnancesurvey.co.uk/products/open-data) OS Open Zoomstack, version 2026-12: oS's single basemap of Great Britain, from national level down to street detail, as GeoParquet layers and the vector tiles OS ships. Mirrored from the [OS Downloads API](https://api.os.uk/downloads/v1/products/OpenZoomstack) as one GeoParquet item per GeoPackage layer, with PMTiles, values unchanged, under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Read the [agent guide](AGENTS.md) before you query.",
+  "description": "[Ordnance Survey](https://www.ordnancesurvey.co.uk/products/open-data) OS Open Zoomstack, version 2026-12: OS's single basemap of Great Britain, from national level down to street detail, as GeoParquet layers and the vector tiles OS ships. Mirrored from the [OS Downloads API](https://api.os.uk/downloads/v1/products/OpenZoomstack) as one GeoParquet item per GeoPackage layer, with PMTiles, values unchanged, under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Read the [agent guide](AGENTS.md) before you query.",
   "license": "OGL-UK-3.0",
   "keywords": [
     "Ordnance Survey",

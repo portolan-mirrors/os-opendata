@@ -119,7 +119,8 @@
     "hectares": {
      "definition": "Set to the Census / GSS Code for the boundary, for example, E10000014.",
      "note": "OS page gives this definition text verbatim for Hectares (appears copied from Census code); recorded as-is.",
-     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb"
+     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb",
+     "caveat": "OS's page gives this column the definition of `Census_Code`. The column holds each row's area in hectares: in version 2026-10 it is within 0.15 ha of `ST_Area(geometry) / 10000` on every row of every layer."
     },
     "name": {
      "definition": "Name of the administrative area.",
@@ -206,7 +207,8 @@
     "hectares": {
      "definition": "Set to the Census / GSS Code for the boundary, for example, E10000014.",
      "note": "OS page gives this definition text verbatim for Hectares (appears copied from Census code); recorded as-is.",
-     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb"
+     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb",
+     "caveat": "OS's page gives this column the definition of `Census_Code`. The column holds each row's area in hectares: in version 2026-10 it is within 0.15 ha of `ST_Area(geometry) / 10000` on every row of every layer."
     },
     "name": {
      "definition": "Name of the administrative area.",
@@ -293,7 +295,8 @@
     "hectares": {
      "definition": "Set to the Census / GSS Code for the boundary, for example, E10000014.",
      "note": "OS page gives this definition text verbatim for Hectares (appears copied from Census code); recorded as-is.",
-     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb"
+     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb",
+     "caveat": "OS's page gives this column the definition of `Census_Code`. The column holds each row's area in hectares: in version 2026-10 it is within 0.15 ha of `ST_Area(geometry) / 10000` on every row of every layer."
     },
     "name": {
      "definition": "Name of the administrative area.",
@@ -380,7 +383,8 @@
     "hectares": {
      "definition": "Set to the Census / GSS Code for the boundary, for example, E10000014.",
      "note": "OS page gives this definition text verbatim for Hectares (appears copied from Census code); recorded as-is.",
-     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb"
+     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb",
+     "caveat": "OS's page gives this column the definition of `Census_Code`. The column holds each row's area in hectares: in version 2026-10 it is within 0.15 ha of `ST_Area(geometry) / 10000` on every row of every layer."
     },
     "name": {
      "definition": "Name of the administrative area.",
@@ -467,7 +471,8 @@
     "hectares": {
      "definition": "Set to the Census / GSS Code for the boundary, for example, E10000014.",
      "note": "OS page gives this definition text verbatim for Hectares (appears copied from Census code); recorded as-is.",
-     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb"
+     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb",
+     "caveat": "OS's page gives this column the definition of `Census_Code`. The column holds each row's area in hectares: in version 2026-10 it is within 0.15 ha of `ST_Area(geometry) / 10000` on every row of every layer."
     },
     "name": {
      "definition": "Name of the administrative area.",
@@ -554,7 +559,8 @@
     "hectares": {
      "definition": "Set to the Census / GSS Code for the boundary, for example, E10000014.",
      "note": "OS page gives this definition text verbatim for Hectares (appears copied from Census code); recorded as-is.",
-     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb"
+     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb",
+     "caveat": "OS's page gives this column the definition of `Census_Code`. The column holds each row's area in hectares: in version 2026-10 it is within 0.15 ha of `ST_Area(geometry) / 10000` on every row of every layer."
     },
     "name": {
      "definition": "Name of the administrative area.",
@@ -641,7 +647,8 @@
     "hectares": {
      "definition": "Set to the Census / GSS Code for the boundary, for example, E10000014.",
      "note": "OS page gives this definition text verbatim for Hectares (appears copied from Census code); recorded as-is.",
-     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb"
+     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb",
+     "caveat": "OS's page gives this column the definition of `Census_Code`. The column holds each row's area in hectares: in version 2026-10 it is within 0.15 ha of `ST_Area(geometry) / 10000` on every row of every layer."
     },
     "name": {
      "definition": "Name of the administrative area.",
@@ -768,7 +775,8 @@
     "hectares": {
      "definition": "Set to the Census / GSS Code for the boundary, for example, E10000014.",
      "note": "OS page gives this definition text verbatim for Hectares (appears copied from Census code); recorded as-is.",
-     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb"
+     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb",
+     "caveat": "OS's page gives this column the definition of `Census_Code`. The column holds each row's area in hectares: in version 2026-10 it is within 0.15 ha of `ST_Area(geometry) / 10000` on every row of every layer."
     },
     "name": {
      "definition": "Name of the administrative area.",
@@ -877,7 +885,8 @@
     "hectares": {
      "definition": "Set to the Census / GSS Code for the boundary, for example, E10000014.",
      "note": "OS page gives this definition text verbatim for Hectares (appears copied from Census code); recorded as-is.",
-     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb"
+     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb",
+     "caveat": "OS's page gives this column the definition of `Census_Code`. The column holds each row's area in hectares: in version 2026-10 it is within 0.15 ha of `ST_Area(geometry) / 10000` on every row of every layer."
     },
     "name": {
      "definition": "Name of the administrative area.",
@@ -964,7 +973,8 @@
     "hectares": {
      "definition": "Set to the Census / GSS Code for the boundary, for example, E10000014.",
      "note": "OS page gives this definition text verbatim for Hectares (appears copied from Census code); recorded as-is.",
-     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb"
+     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb",
+     "caveat": "OS's page gives this column the definition of `Census_Code`. The column holds each row's area in hectares: in version 2026-10 it is within 0.15 ha of `ST_Area(geometry) / 10000` on every row of every layer."
     },
     "name": {
      "definition": "Name of the administrative area.",
@@ -1051,7 +1061,8 @@
     "hectares": {
      "definition": "Set to the Census / GSS Code for the boundary, for example, E10000014.",
      "note": "OS page gives this definition text verbatim for Hectares (appears copied from Census code); recorded as-is.",
-     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb"
+     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb",
+     "caveat": "OS's page gives this column the definition of `Census_Code`. The column holds each row's area in hectares: in version 2026-10 it is within 0.15 ha of `ST_Area(geometry) / 10000` on every row of every layer."
     },
     "name": {
      "definition": "Name of the administrative area.",
@@ -1138,7 +1149,8 @@
     "hectares": {
      "definition": "Set to the Census / GSS Code for the boundary, for example, E10000014.",
      "note": "OS page gives this definition text verbatim for Hectares (appears copied from Census code); recorded as-is.",
-     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb"
+     "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb",
+     "caveat": "OS's page gives this column the definition of `Census_Code`. The column holds each row's area in hectares: in version 2026-10 it is within 0.15 ha of `ST_Area(geometry) / 10000` on every row of every layer."
     },
     "name": {
      "definition": "Name of the administrative area.",

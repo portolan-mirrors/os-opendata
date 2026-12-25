@@ -241,6 +241,16 @@
       "Motorway",
       7178
      ]
+    ],
+    "road_structure": [
+     [
+      null,
+      3980200
+     ],
+     [
+      "Road In Tunnel",
+      525
+     ]
     ]
    },
    "rows": 3980725
@@ -280,7 +290,26 @@
    "geometry_types": [
     "POINT"
    ],
-   "profiles": {},
+   "profiles": {
+    "form_of_road_node": [
+     [
+      "junction",
+      2080970
+     ],
+     [
+      "road end",
+      1046449
+     ],
+     [
+      "pseudo node",
+      172491
+     ],
+     [
+      "roundabout",
+      64655
+     ]
+    ]
+   },
    "rows": 3364565
   }
  },

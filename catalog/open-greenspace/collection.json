@@ -77,8 +77,8 @@
       "roles": [
         "collection-mirror"
       ],
-      "file:size": 11079,
-      "file:checksum": "1220212d0c4f9610c62531fa4ebdfcd9916931ca57769cabdf9cedd28a9c62fa98e4"
+      "file:size": 11110,
+      "file:checksum": "122003de6935516fa4b07c5a21889dc1f5df771409ff5092efb865a9a66b9d3592db"
     },
     "pmtiles": {
       "href": "./open-greenspace.pmtiles",

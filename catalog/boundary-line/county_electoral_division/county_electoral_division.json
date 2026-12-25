@@ -104,7 +104,7 @@
       {
         "name": "Hectares",
         "type": "float64",
-        "description": "Set to the Census / GSS Code for the boundary, for example, E10000014. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb))"
+        "description": "Set to the Census / GSS Code for the boundary, for example, E10000014. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb)) Mirror note: OS's page gives this column the definition of `Census_Code`. The column holds each row's area in hectares: in version 2026-10 it is within 0.15 ha of `ST_Area(geometry) / 10000` on every row of every layer."
       },
       {
         "name": "Non_Inland_Area",

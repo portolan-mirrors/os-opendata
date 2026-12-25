@@ -212,6 +212,18 @@
     "MULTIPOLYGON"
    ],
    "profiles": {
+    "Area_Code": [
+     [
+      "CY",
+      2699
+     ]
+    ],
+    "Area_Type_Code": [
+     [
+      "AA",
+      2699
+     ]
+    ],
     "Name": [
      [
       "Scotland",
@@ -316,7 +328,24 @@
    "geometry_types": [
     "MULTIPOLYGON"
    ],
-   "profiles": {},
+   "profiles": {
+    "Area_Code": [
+     [
+      "CTY",
+      21
+     ],
+     [
+      "GLA",
+      1
+     ]
+    ],
+    "Area_Type_Code": [
+     [
+      "AA",
+      22
+     ]
+    ]
+   },
    "rows": 22
   },
   "county_electoral_division": {
@@ -406,7 +435,20 @@
    "geometry_types": [
     "MULTIPOLYGON"
    ],
-   "profiles": {},
+   "profiles": {
+    "Area_Code": [
+     [
+      "CED",
+      1398
+     ]
+    ],
+    "Area_Type_Code": [
+     [
+      "VA",
+      1398
+     ]
+    ]
+   },
    "rows": 1398
   },
   "district_borough_unitary": {
@@ -497,6 +539,24 @@
     "MULTIPOLYGON"
    ],
    "profiles": {
+    "Area_Code": [
+     [
+      "DIS",
+      164
+     ],
+     [
+      "UTA",
+      117
+     ],
+     [
+      "MTD",
+      36
+     ],
+     [
+      "LBO",
+      33
+     ]
+    ],
     "Area_Description": [
      [
       "District",
@@ -513,6 +573,12 @@
      [
       "London Borough",
       33
+     ]
+    ],
+    "Area_Type_Code": [
+     [
+      "AA",
+      350
      ]
     ]
    },
@@ -605,7 +671,32 @@
    "geometry_types": [
     "MULTIPOLYGON"
    ],
-   "profiles": {},
+   "profiles": {
+    "Area_Code": [
+     [
+      "DIW",
+      3296
+     ],
+     [
+      "UTW",
+      1754
+     ],
+     [
+      "MTW",
+      879
+     ],
+     [
+      "LBW",
+      704
+     ]
+    ],
+    "Area_Type_Code": [
+     [
+      "VA",
+      6633
+     ]
+    ]
+   },
    "rows": 6633
   },
   "english_region": {
@@ -695,7 +786,20 @@
    "geometry_types": [
     "MULTIPOLYGON"
    ],
-   "profiles": {},
+   "profiles": {
+    "Area_Code": [
+     [
+      "ER",
+      9
+     ]
+    ],
+    "Area_Type_Code": [
+     [
+      "SR",
+      9
+     ]
+    ]
+   },
    "rows": 9
   },
   "greater_london_const": {
@@ -785,7 +889,20 @@
    "geometry_types": [
     "MULTIPOLYGON"
    ],
-   "profiles": {},
+   "profiles": {
+    "Area_Code": [
+     [
+      "LAC",
+      14
+     ]
+    ],
+    "Area_Type_Code": [
+     [
+      "VA",
+      14
+     ]
+    ]
+   },
    "rows": 14
   },
   "high_water": {
@@ -964,6 +1081,16 @@
     "MULTIPOLYGON"
    ],
    "profiles": {
+    "Area_Code": [
+     [
+      "CPC",
+      11356
+     ],
+     [
+      "NCP",
+      2903
+     ]
+    ],
     "Area_Description": [
      [
       "Civil Parish or Community",
@@ -971,6 +1098,16 @@
      ],
      [
       "Non-Civil Parish or Community",
+      2903
+     ]
+    ],
+    "Area_Type_Code": [
+     [
+      "AA",
+      11356
+     ],
+     [
+      "FA",
       2903
      ]
     ]
@@ -1114,7 +1251,24 @@
    "geometry_types": [
     "MULTIPOLYGON"
    ],
-   "profiles": {},
+   "profiles": {
+    "Area_Code": [
+     [
+      "SPC",
+      73
+     ],
+     [
+      "WPC",
+      16
+     ]
+    ],
+    "Area_Type_Code": [
+     [
+      "VA",
+      89
+     ]
+    ]
+   },
    "rows": 89
   },
   "scotland_and_wales_region": {
@@ -1204,7 +1358,20 @@
    "geometry_types": [
     "MULTIPOLYGON"
    ],
-   "profiles": {},
+   "profiles": {
+    "Area_Code": [
+     [
+      "SPE",
+      2547
+     ]
+    ],
+    "Area_Type_Code": [
+     [
+      "VA",
+      2547
+     ]
+    ]
+   },
    "rows": 2547
   },
   "unitary_electoral_division": {
@@ -1294,7 +1461,20 @@
    "geometry_types": [
     "MULTIPOLYGON"
    ],
-   "profiles": {},
+   "profiles": {
+    "Area_Code": [
+     [
+      "UTE",
+      1322
+     ]
+    ],
+    "Area_Type_Code": [
+     [
+      "VA",
+      1322
+     ]
+    ]
+   },
    "rows": 1322
   },
   "westminster_const": {
@@ -1384,7 +1564,20 @@
    "geometry_types": [
     "MULTIPOLYGON"
    ],
-   "profiles": {},
+   "profiles": {
+    "Area_Code": [
+     [
+      "WMC",
+      632
+     ]
+    ],
+    "Area_Type_Code": [
+     [
+      "VA",
+      632
+     ]
+    ]
+   },
    "rows": 632
   }
  },
