@@ -77,8 +77,8 @@
       "roles": [
         "collection-mirror"
       ],
-      "file:size": 10960,
-      "file:checksum": "12201d5dd0e2f06577ca97023e33cbb95ff229e89128515905813368a20befc81216"
+      "file:size": 10976,
+      "file:checksum": "12203c5602183f14f4fac15f7e44f096aaa23a418061fe946801fd819c1f710b0e46"
     },
     "pmtiles": {
       "href": "./open-rivers.pmtiles",

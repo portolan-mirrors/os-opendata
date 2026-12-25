@@ -94,6 +94,10 @@ def check_codes(where: str, pid: str, layer: str, columns: list, rep_layer: dict
             got = norm.get(" ".join(code.replace(",", ", ").split()).lower())
             if got is not None and f"`{got}`" not in c["description"]:
                 fail(f"{where}: {c['name']} lists {code!r}; the data spells it {got!r}")
+        # Every populated value is findable in the description, documented or not.
+        for got in norm.values() if codes else ():
+            if f"`{got}`" not in c["description"]:
+                fail(f"{where}: {c['name']} value {got!r} occurs but is not in the description")
 
 
 for pid, spec in PRODUCTS.items():

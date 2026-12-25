@@ -109,7 +109,7 @@
       {
         "name": "road_structure",
         "type": "string",
-        "description": "Identifies if this section of road passes through or over a physical structure, such as a tunnel or bridge. Values: `Road In Tunnel`: A road that passes underground or under water.; `Road On Bridge`: A road that passes over a river, railway, road, or ravine on a structure. Note: This value is currently not populated. ([OS definition](https://docs.os.uk/os-downloads/products/transport-network-portfolio/os-open-roads/os-open-roads-technical-specification/feature-types/roadlink))"
+        "description": "Identifies if this section of road passes through or over a physical structure, such as a tunnel or bridge. Values: `Road In Tunnel`: A road that passes underground or under water.; `Road On Bridge` (no rows in this release): A road that passes over a river, railway, road, or ravine on a structure. Note: This value is currently not populated. ([OS definition](https://docs.os.uk/os-downloads/products/transport-network-portfolio/os-open-roads/os-open-roads-technical-specification/feature-types/roadlink))"
       },
       {
         "name": "length",

@@ -79,8 +79,8 @@
       "roles": [
         "collection-mirror"
       ],
-      "file:size": 16899,
-      "file:checksum": "122063ec7682c12e9a3de7e6049b4a94c43cdb9ba2fd372bdd3ca71aded90fc71a75"
+      "file:size": 17312,
+      "file:checksum": "122023ceea71d953041c82bf23bb6c64200c1b5a1acd1aee519725d8bcfb1e110b1c"
     },
     "pmtiles": {
       "href": "./boundary-line.pmtiles",

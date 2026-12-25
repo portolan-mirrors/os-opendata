@@ -238,9 +238,12 @@ def _norm(v) -> str:
 
 def code_label(code: str, measured: dict) -> str:
     """The code as the data spells it, with OS's spelling where the two differ
-    (OS's pages write `Public Park or Garden`; the data has `Public Park Or Garden`)."""
+    (OS's pages write `Public Park or Garden`; the data has `Public Park Or Garden`).
+    A code with no rows says so, when the column was profiled."""
     got = measured.get(_norm(code))
-    if got is None or got == code:
+    if got is None:
+        return f"`{code}` (no rows in this release)" if measured else f"`{code}`"
+    if got == code:
         return f"`{code}`"
     return f"`{got}` (OS writes `{code}`)"
 
@@ -267,6 +270,12 @@ def describe(pid: str, layer: str, col: str, rtype: str, profile=None) -> str:
             measured = {_norm(v): str(v) for v, _n in (profile or []) if v is not None}
             text += " Values: " + "; ".join(f"{code_label(k, measured)}: {v}"
                                             for k, v in codes.items())
+            known = {_norm(k) for k in codes}
+            extra = [(v, n) for v, n in (profile or [])
+                     if v is not None and _norm(v) not in known]
+            if extra:
+                text = text.rstrip(".") + (". Also in the data, not in OS's list: "
+                         + "; ".join(f"`{v}` ({n:,} rows)" for v, n in extra))
         text += f" ([OS definition]({entry['url']}))"
         if entry.get("caveat"):
             text += f" Mirror note: {entry['caveat']}"

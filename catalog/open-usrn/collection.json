@@ -248,7 +248,7 @@
     {
       "name": "street_type",
       "type": "string",
-      "description": "The type of Street assigned by the Roads or Highway Authority. Values: `Designated Street Name`: Officially named street.; `Numbered Street`: Officially numbered street.; `Officially Described Street`: Officially described street.; `Street for addressing purposes only`: A street which has been created for addressing purposes of the Local Land and Property Gazetteer (LLPG) in English or Welsh Street Naming Authorities.; `Unofficial Street Name`: Unofficial local name for a street. ([OS definition](https://docs.os.uk/os-downloads/products/transport-network-portfolio/os-open-usrn/os-open-usrn-technical-specification/feature-type/os-open-usrn))"
+      "description": "The type of Street assigned by the Roads or Highway Authority. Values: `Designated Street Name`: Officially named street.; `Numbered Street`: Officially numbered street.; `Officially Described Street`: Officially described street.; `Street for addressing purposes only` (no rows in this release): A street which has been created for addressing purposes of the Local Land and Property Gazetteer (LLPG) in English or Welsh Street Naming Authorities.; `Unofficial Street Name`: Unofficial local name for a street. ([OS definition](https://docs.os.uk/os-downloads/products/transport-network-portfolio/os-open-usrn/os-open-usrn-technical-specification/feature-type/os-open-usrn))"
     },
     {
       "name": "geometry",
