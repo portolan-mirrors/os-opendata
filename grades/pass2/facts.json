@@ -2,7 +2,7 @@
   "schema": "catalog-grader-facts/1",
   "catalog": "/scratch/tmp/claude-1000/s/688906003831/scratchpad/gradetree/catalog",
   "local": true,
-  "collected_at": "2026-12-25T09:25:03Z",
+  "collected_at": "2026-12-25T09:29:57Z",
   "crawl_errors": [],
   "icon": {
     "href": "/scratch/tmp/claude-1000/s/688906003831/scratchpad/gradetree/catalog/_assets/icon.png",
@@ -192,7 +192,7 @@
           "87476"
         ]
       ],
-      "seconds": 3.6,
+      "seconds": 3.47,
       "environment_error": false,
       "missing_file": false
     },
@@ -230,7 +230,7 @@
           "Maes Awyr Caerdydd/Cardiff Airport"
         ]
       ],
-      "seconds": 0.47,
+      "seconds": 0.35,
       "environment_error": false,
       "missing_file": false
     },
@@ -264,7 +264,7 @@
           "174"
         ]
       ],
-      "seconds": 0.61,
+      "seconds": 0.79,
       "environment_error": false,
       "missing_file": false
     },
@@ -273,10 +273,42 @@
       "doc": "AGENTS.md",
       "line": 30,
       "lang": "sql",
-      "code": "INSTALL spatial; LOAD spatial;\nSELECT height, count(*) AS lines, round(sum(ST_Length(geometry)) / 1000, 1) AS km\nFROM read_parquet('https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/contours/contours.parquet')\nWHERE height >= 1000\nGROUP BY 1 ORDER BY 1;",
+      "code": "INSTALL spatial; LOAD spatial;\nSET enable_progress_bar = false;\nSELECT height, count(*) AS lines, round(sum(ST_Length(geometry)) / 1000, 1) AS km\nFROM read_parquet('https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/contours/contours.parquet')\nWHERE height >= 1000\nGROUP BY 1 ORDER BY 1;",
       "followed_by": "## Provenance",
-      "ok": false,
-      "error": "query runner returned no result",
+      "ok": true,
+      "columns": [
+        "height",
+        "lines",
+        "km"
+      ],
+      "rows": [
+        [
+          "1000.0",
+          "261",
+          "516.4"
+        ],
+        [
+          "1010.0",
+          "225",
+          "466.6"
+        ],
+        [
+          "1020.0",
+          "214",
+          "420.2"
+        ],
+        [
+          "1030.0",
+          "183",
+          "379.1"
+        ],
+        [
+          "1040.0",
+          "171",
+          "341.3"
+        ]
+      ],
+      "seconds": 2.48,
       "environment_error": false,
       "missing_file": false
     },
@@ -314,7 +346,7 @@
           "M4 J40"
         ]
       ],
-      "seconds": 0.34,
+      "seconds": 0.36,
       "environment_error": false,
       "missing_file": false
     },
@@ -334,7 +366,7 @@
           "0"
         ]
       ],
-      "seconds": 1.71,
+      "seconds": 1.6,
       "environment_error": false,
       "missing_file": false
     },
@@ -378,7 +410,7 @@
           "49454.0"
         ]
       ],
-      "seconds": 0.52,
+      "seconds": 0.56,
       "environment_error": false,
       "missing_file": false
     },
@@ -422,7 +454,7 @@
           "199433.05"
         ]
       ],
-      "seconds": 0.4,
+      "seconds": 0.43,
       "environment_error": false,
       "missing_file": false
     },
@@ -460,7 +492,7 @@
           "Ceremonial County"
         ]
       ],
-      "seconds": 0.46,
+      "seconds": 0.48,
       "environment_error": false,
       "missing_file": false
     },
@@ -494,7 +526,7 @@
           "2121086.0"
         ]
       ],
-      "seconds": 0.71,
+      "seconds": 0.46,
       "environment_error": false,
       "missing_file": false
     },
@@ -516,7 +548,7 @@
           "119865"
         ]
       ],
-      "seconds": 3.77,
+      "seconds": 3.37,
       "environment_error": false,
       "missing_file": false
     },
@@ -550,7 +582,7 @@
           "33"
         ]
       ],
-      "seconds": 0.37,
+      "seconds": 0.31,
       "environment_error": false,
       "missing_file": false
     },
@@ -600,7 +632,7 @@
           "49.892413"
         ]
       ],
-      "seconds": 0.52,
+      "seconds": 0.41,
       "environment_error": false,
       "missing_file": false
     },
@@ -620,7 +652,7 @@
           "14786"
         ]
       ],
-      "seconds": 0.46,
+      "seconds": 0.44,
       "environment_error": false,
       "missing_file": false
     },
@@ -648,7 +680,7 @@
           "-0.12767"
         ]
       ],
-      "seconds": 0.92,
+      "seconds": 1.01,
       "environment_error": false,
       "missing_file": false
     },
@@ -686,7 +718,7 @@
           "source"
         ]
       ],
-      "seconds": 0.46,
+      "seconds": 0.45,
       "environment_error": false,
       "missing_file": false
     },
@@ -706,7 +738,7 @@
           "0"
         ]
       ],
-      "seconds": 0.97,
+      "seconds": 1.27,
       "environment_error": false,
       "missing_file": false
     },
@@ -726,7 +758,7 @@
           "365.2"
         ]
       ],
-      "seconds": 0.39,
+      "seconds": 0.42,
       "environment_error": false,
       "missing_file": false
     },
@@ -765,7 +797,7 @@
           "2722.0"
         ]
       ],
-      "seconds": 0.33,
+      "seconds": 0.38,
       "environment_error": false,
       "missing_file": false
     },
@@ -809,7 +841,7 @@
           "Designated Street Name"
         ]
       ],
-      "seconds": 0.49,
+      "seconds": 0.46,
       "environment_error": false,
       "missing_file": false
     },
@@ -848,7 +880,7 @@
           "15049.0"
         ]
       ],
-      "seconds": 0.67,
+      "seconds": 0.93,
       "environment_error": false,
       "missing_file": false
     },
@@ -872,7 +904,7 @@
           "45.0"
         ]
       ],
-      "seconds": 0.52,
+      "seconds": 0.57,
       "environment_error": false,
       "missing_file": false
     },
@@ -922,7 +954,7 @@
           "E19000002"
         ]
       ],
-      "seconds": 0.46,
+      "seconds": 0.43,
       "environment_error": false,
       "missing_file": false
     },
@@ -942,7 +974,7 @@
           "888"
         ]
       ],
-      "seconds": 0.43,
+      "seconds": 0.47,
       "environment_error": false,
       "missing_file": false
     },
@@ -980,7 +1012,7 @@
           "20357"
         ]
       ],
-      "seconds": 0.79,
+      "seconds": 0.68,
       "environment_error": false,
       "missing_file": false
     },
@@ -1068,7 +1100,7 @@
           "None"
         ]
       ],
-      "seconds": 0.49,
+      "seconds": 0.57,
       "environment_error": false,
       "missing_file": false
     },
@@ -1106,7 +1138,7 @@
           "1355"
         ]
       ],
-      "seconds": 0.73,
+      "seconds": 0.6,
       "environment_error": false,
       "missing_file": false
     },
@@ -1138,7 +1170,7 @@
           "Abertawe - Swansea"
         ]
       ],
-      "seconds": 0.48,
+      "seconds": 0.52,
       "environment_error": false,
       "missing_file": false
     },
@@ -1194,7 +1226,7 @@
           "Wales"
         ]
       ],
-      "seconds": 0.59,
+      "seconds": 0.65,
       "environment_error": false,
       "missing_file": false
     },
@@ -1220,7 +1252,7 @@
           "POINT (-0.14158755865948694 51.5010089299345)"
         ]
       ],
-      "seconds": 0.73,
+      "seconds": 0.95,
       "environment_error": false,
       "missing_file": false
     },
@@ -1270,7 +1302,7 @@
           "None"
         ]
       ],
-      "seconds": 0.5,
+      "seconds": 0.47,
       "environment_error": false,
       "missing_file": false
     },
@@ -1290,7 +1322,7 @@
           "0"
         ]
       ],
-      "seconds": 0.7,
+      "seconds": 0.79,
       "environment_error": false,
       "missing_file": false
     },
@@ -1384,7 +1416,7 @@
           "15.5"
         ]
       ],
-      "seconds": 0.67,
+      "seconds": 0.78,
       "environment_error": false,
       "missing_file": false
     },
@@ -1428,7 +1460,7 @@
           "5A80AAA8-0F46-5B9B-E063-CF00A60A07BA"
         ]
       ],
-      "seconds": 0.53,
+      "seconds": 0.51,
       "environment_error": false,
       "missing_file": false
     },
@@ -1448,7 +1480,7 @@
           "0"
         ]
       ],
-      "seconds": 0.87,
+      "seconds": 0.75,
       "environment_error": false,
       "missing_file": false
     },
@@ -1492,7 +1524,7 @@
           "129.8"
         ]
       ],
-      "seconds": 0.7,
+      "seconds": 0.58,
       "environment_error": false,
       "missing_file": false
     },
@@ -1536,7 +1568,7 @@
           "69"
         ]
       ],
-      "seconds": 0.86,
+      "seconds": 1.24,
       "environment_error": false,
       "missing_file": false
     }
@@ -1587,14 +1619,14 @@
     "path": "/home/ubuntu/os-opendata",
     "exists": true,
     "is_git": true,
-    "head": "b05b1bcfc0935f47a4497e61217bb147da3b263c",
-    "last_commit_date": "2026-12-25T09:21:49+00:00",
-    "commit_count": 13,
+    "head": "3a0980a2f1b0b722a69ab81f7133fd7881248848",
+    "last_commit_date": "2026-12-25T09:29:52+00:00",
+    "commit_count": 14,
     "remotes": [
       "https://github.com/portolan-mirrors/os-opendata.git"
     ],
     "vcs_link_matches_remote": true,
-    "tracked_file_count": 176,
+    "tracked_file_count": 177,
     "tracked_data_files": [],
     "tracked_data_file_count": 0,
     "top_level": [
@@ -3035,7 +3067,7 @@
         "fetched": true,
         "status": 200,
         "saved": "docs/open-zoomstack/AGENTS.md",
-        "sha256": "de5e78f04ffa70a1d3ef06ca1ff87da9655bdabde87290d758f2f1b8c3c4aa09",
+        "sha256": "b9e4199361c4fe1a9fb726a77e1d0fe3e507b86ffab87911111813650184e27b",
         "words": 378,
         "headings": [
           "# AGENTS.md: open-zoomstack",
@@ -3130,7 +3162,7 @@
           {
             "lang": "sql",
             "line": 30,
-            "lines": 5,
+            "lines": 6,
             "followed_by": "## Provenance"
           }
         ],
@@ -11527,12 +11559,12 @@
     "catalogs": 1,
     "collections": 11,
     "code_blocks_run": 39,
-    "code_blocks_failed": 1,
+    "code_blocks_failed": 0,
     "code_blocks_environment_errors": 0,
     "claim_checks_failed": 0,
     "links_broken": 0,
     "links_unverified": 0,
     "thumbnails_likely_blank": [],
-    "seconds": 262.8
+    "seconds": 264.7
   }
 }

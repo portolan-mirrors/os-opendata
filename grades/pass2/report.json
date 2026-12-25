@@ -1,0 +1,163 @@
+{
+ "schema": "catalog-grader-report/1",
+ "catalog": "/scratch/tmp/claude-1000/s/688906003831/scratchpad/gradetree/catalog",
+ "repo": "/home/ubuntu/os-opendata",
+ "grade": "A",
+ "complete": true,
+ "incomplete_reasons": [],
+ "ceiling": {
+  "grade": "none",
+  "reason": "rashid ran: 0 errors, 1 warning (PTL-CAT-001), 11 info."
+ },
+ "invented_claims": 0,
+ "areas": {
+  "machine-contract": {
+   "grade": "B",
+   "summary": "rashid passes with one documented warning; every table:columns entry is described, OS code lists are printed in the data's spelling with absent and undocumented values marked."
+  },
+  "honesty": {
+   "grade": "B",
+   "summary": "No invented claims among 71 checked; pass-1 claims fixed. Some dated hand-written counts have no query beside them (F1)."
+  },
+  "documentation": {
+   "grade": "A",
+   "summary": "Generated READMEs with prose, version, schema, quickstart, limitations and provenance; hand-written AGENTS.md with joins, CRS, quirks and recipes at every level."
+  },
+  "access": {
+   "grade": "A",
+   "summary": "All 39 SQL blocks run against published URLs and return the stated results, including UPRN-in-polygon and Code-Point to Boundary-Line joins; the Terrain gdallocationinfo commands print the stated values."
+  },
+  "visuals": {
+   "grade": "A",
+   "summary": "Eleven thumbnails viewed and passing; several data-driven styles per vector collection with one default; legend checks clean."
+  },
+  "organization": {
+   "grade": "A",
+   "summary": "One collection per OS product, layers as items with readable titles, short lowercase ids."
+  },
+  "maintenance": {
+   "grade": "A",
+   "summary": "updated from each build, via links to OS docs and API records, contact email, navigation links at every level, generated docs, daily sync."
+  },
+  "concision": {
+   "grade": "A",
+   "summary": "No near-duplicate docs (README similarity at most 0.68; no AGENTS pairs flagged); quirks are product-specific."
+  }
+ },
+ "a_requirements": {
+  "met": true,
+  "requirements": {
+   "git": {
+    "met": true,
+    "evidence": "Repository builds the catalog; vcs and issues links match the remote."
+   },
+   "ci": {
+    "met": true,
+    "evidence": "ci.yml runs rashid on pull requests; docs-check.yml runs documented queries on a schedule (facts.repo)."
+   },
+   "logo": {
+    "met": true,
+    "evidence": "icon.png 64x64 decodes, not blank; viewed."
+   },
+   "registry": {
+    "met": true,
+    "evidence": "Waived: registry submission review."
+   }
+  }
+ },
+ "a_plus": {
+  "awarded": false,
+  "requirements": {
+   "rashid-clean": {
+    "met": false,
+    "evidence": "One warning, PTL-CAT-001."
+   },
+   "candid": {
+    "met": false,
+    "evidence": "No suggested uses grounded in named applications (F3)."
+   },
+   "narrative": {
+    "met": true,
+    "evidence": "READMEs describe what each product represents in OS's words."
+   },
+   "experience": {
+    "met": true,
+    "evidence": "Thumbnails pass, styles show different attributes, cross-collection joins run."
+   }
+  }
+ },
+ "computation": [
+  "ceiling: none (rashid 0 errors)",
+  "lowest area: B (machine-contract, honesty)",
+  "raise: 6 of the other 7 areas are A, raise one step to A",
+  "honesty cap: 0 invented claims -> A",
+  "grade limit: none -> A",
+  "A requirements: all met -> A",
+  "A+ requirements: rashid-clean and candid not met -> A"
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "area": "honesty",
+   "severity": "minor",
+   "kind": "drift-prone",
+   "where": {
+    "node": "open-names",
+    "file": "docs/open-names/AGENTS.md",
+    "line": null
+   },
+   "quote": "of the 5,599 rows with two names in 2026-10, `name1_lang` is `cym` on 2,096 and `gla` on 470, and English comes first on 3,033.",
+   "fact": "/nodes/9",
+   "evidence": "Counts are correct today (re-measured from the published file) and dated by OS version, but several, here and in boundary-line (2,699 country_region rows), have no query beside them and will drift when the sync rebuilds a product.",
+   "fix": "Pair each hand-written count with the query that reproduces it."
+  },
+  {
+   "id": "F2",
+   "area": "machine-contract",
+   "severity": "minor",
+   "kind": "other",
+   "where": {
+    "node": "open-zoomstack",
+    "file": "/scratch/tmp/claude-1000/s/688906003831/scratchpad/gradetree/catalog/open-zoomstack/collection.json",
+    "line": null
+   },
+   "quote": null,
+   "fact": "/rashid",
+   "evidence": "rashid 0.5.2: 0 errors, 1 warning (PTL-CAT-001, 21 items in open-zoomstack, one per OS GeoPackage table), 11 info (PTL-PRO-002: OS publishes no STAC to link as canonical). Both are documented in docs/conformance.md.",
+   "fix": "Accept as documented; regrouping OS's own layers would invent structure."
+  },
+  {
+   "id": "F3",
+   "area": "documentation",
+   "severity": "minor",
+   "kind": "weak",
+   "where": {
+    "node": ".",
+    "file": "docs/root/README.md",
+    "line": null
+   },
+   "quote": null,
+   "fact": null,
+   "evidence": "The docs quote OS's limitations and inappropriate uses (Open Roads not for in-vehicle navigation, Terrain 50 4 m RMSE) but name no real applications that use the products.",
+   "fix": "Add suggested uses with links to real applications where OS or users document them."
+  }
+ ],
+ "checked": {
+  "collections_read": [
+   ".",
+   "open-zoomstack",
+   "open-roads",
+   "boundary-line",
+   "open-uprn",
+   "terrain-50",
+   "open-rivers",
+   "open-usrn",
+   "code-point-open",
+   "open-names",
+   "open-built-up-areas",
+   "open-greenspace"
+  ],
+  "claims_checked": 71,
+  "unverified": []
+ }
+}
