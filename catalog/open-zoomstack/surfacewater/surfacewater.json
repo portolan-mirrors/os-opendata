@@ -1,0 +1,112 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "surfacewater",
+  "collection": "open-zoomstack",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -8.568644,
+          49.895162
+        ],
+        [
+          1.750052,
+          49.895162
+        ],
+        [
+          1.750052,
+          60.860718
+        ],
+        [
+          -8.568644,
+          60.860718
+        ],
+        [
+          -8.568644,
+          49.895162
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -8.568644,
+    49.895162,
+    1.750052,
+    60.860718
+  ],
+  "properties": {
+    "title": "OS Open Zoomstack: Surfacewater (surfacewater)",
+    "description": "The `surfacewater` table of OS's OS Open Zoomstack GeoPackage, version 2026-12, as GeoParquet in EPSG:27700 (Polygon). OS: \"These polygons represent inland water bodies that are sufficiently wide enough to be captured as an area.\" ([source](https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/os-open-zoomstack/os-open-zoomstack-technical-specification/list-of-layers))",
+    "datetime": "2026-12-01T11:05:21Z",
+    "os:version": "2026-12",
+    "proj:code": "EPSG:27700",
+    "proj:bbox": [
+      10000.287495171942,
+      8507.95,
+      654750.5664438687,
+      1220295.1158800684
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 532580,
+    "table:columns": [
+      {
+        "name": "id",
+        "type": "int64",
+        "description": "Feature number in this layer of OS's GeoPackage. OS does not document it, so do not rely on it across releases."
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "description": "Feature type as OS classifies it in this layer. OS publishes no code list for it; the layer is described on the [list of layers](https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/os-open-zoomstack/os-open-zoomstack-technical-specification/list-of-layers) page."
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./surfacewater.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Surfacewater, GeoParquet (EPSG:27700)",
+      "description": "Every row and column of OS's `surfacewater` table, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 197613193,
+      "file:checksum": "1220a886ea7e772b26550740ef0a360273167bf4d252017b42de6d1e76b5b39dc3f1",
+      "table:row_count": 532580
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/surfacewater/surfacewater.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

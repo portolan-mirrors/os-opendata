@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "Access points by type",
+  "metadata": {
+    "portolan:description": "Access points (from zoom 12) coloured by access_type over pale greenspace sites. Points carry no legend."
+  },
+  "sources": {
+    "open-greenspace": {
+      "type": "vector",
+      "url": "pmtiles://../open-greenspace.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 14,
+      "attribution": "Contains OS data © Crown Copyright and database rights 2026."
+    }
+  },
+  "layers": [
+    {
+      "id": "site-fill",
+      "type": "fill",
+      "source": "open-greenspace",
+      "source-layer": "greenspace_site",
+      "paint": {
+        "fill-color": "#c7e9c0",
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "access",
+      "type": "circle",
+      "source": "open-greenspace",
+      "source-layer": "access_point",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "access_type"
+          ],
+          "Pedestrian",
+          "#d95f02",
+          "Motor Vehicle And Pedestrian",
+          "#7570b3",
+          "Motor Vehicle",
+          "#e7298a",
+          "#999999"
+        ],
+        "circle-radius": 3
+      }
+    }
+  ]
+}

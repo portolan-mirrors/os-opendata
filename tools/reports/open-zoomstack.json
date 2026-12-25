@@ -1,0 +1,1056 @@
+{
+ "built": "2026-12-25T07:39:25Z",
+ "collection": "open-zoomstack",
+ "layers": {
+  "airports": {
+   "bbox": [
+    -7.448727,
+    49.913605,
+    1.282244,
+    60.191828
+   ],
+   "bbox_27700": [
+    69519.83,
+    10326.83,
+    621989.16,
+    1145510.23
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT"
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "12201d366ac4fc1f1857080c14829a38887c2e3f4cf658a629b7c626fe7c7cd8b3a2",
+    "path": "open-zoomstack/airports/airports.parquet",
+    "size": 5753
+   },
+   "geometry_types": [
+    "POINT"
+   ],
+   "profiles": {},
+   "rows": 44
+  },
+  "boundaries": {
+   "bbox": [
+    -3.324761,
+    51.569631,
+    -2.03321,
+    55.811678
+   ],
+   "bbox_27700": [
+    315261.25,
+    185879.45,
+    398017.01,
+    657601.49
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT"
+    },
+    {
+     "name": "type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "12204d2bef0673d0922706a3f10e5517086f6de43bfae05380fc00d118fa52295259",
+    "path": "open-zoomstack/boundaries/boundaries.parquet",
+    "size": 722667
+   },
+   "geometry_types": [
+    "LINESTRING"
+   ],
+   "profiles": {},
+   "rows": 29
+  },
+  "contours": {
+   "bbox": [
+    -8.649823,
+    49.865154,
+    1.757206,
+    60.860674
+   ],
+   "bbox_27700": [
+    5524.0,
+    5390.9,
+    655205.2,
+    1220291.6
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT"
+    },
+    {
+     "name": "type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "height",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "12206b7a404d627525b4eab982a43728caddd286f7f8e7087bf4f4088b339be2bc77",
+    "path": "open-zoomstack/contours/contours.parquet",
+    "size": 1048732072
+   },
+   "geometry_types": [
+    "LINESTRING"
+   ],
+   "profiles": {},
+   "rows": 984647
+  },
+  "district_buildings": {
+   "bbox": [
+    -8.585087,
+    49.87281,
+    1.761857,
+    60.85548
+   ],
+   "bbox_27700": [
+    9261.5,
+    6434.3,
+    655532.21,
+    1219702.01
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220f91b3b91dfc577009179fc25528f88c1f9691e14cc6d5de95a9f33d3a122eba0",
+    "path": "open-zoomstack/district_buildings/district_buildings.parquet",
+    "size": 392783913
+   },
+   "geometry_types": [
+    "POLYGON"
+   ],
+   "profiles": {},
+   "rows": 2792573
+  },
+  "etl": {
+   "bbox": [
+    -5.936316,
+    50.14287,
+    1.721511,
+    58.575236
+   ],
+   "bbox_27700": [
+    150289.37,
+    32681.1,
+    652612.38,
+    966580.86
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "122025cfb4efeebaf51cf95673f0e4e036c2594db5019b73ce93f784d6eb26f2dd22",
+    "path": "open-zoomstack/etl/etl.parquet",
+    "size": 1961207
+   },
+   "geometry_types": [
+    "LINESTRING"
+   ],
+   "profiles": {},
+   "rows": 3416
+  },
+  "foreshore": {
+   "bbox": [
+    -8.648511,
+    49.863142,
+    1.763537,
+    60.860837
+   ],
+   "bbox_27700": [
+    5603.58,
+    5177.23,
+    655644.1,
+    1220308.96
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220f03beb4e3af84f6f54f1b95e7bc16c30d9db6e0ccdbee2183dfb260c80272d98",
+    "path": "open-zoomstack/foreshore/foreshore.parquet",
+    "size": 28938285
+   },
+   "geometry_types": [
+    "POLYGON"
+   ],
+   "profiles": {},
+   "rows": 35723
+  },
+  "greenspace": {
+   "bbox": [
+    -8.574607,
+    49.893017,
+    1.761148,
+    60.804777
+   ],
+   "bbox_27700": [
+    9819.84,
+    8274.57,
+    655461.6,
+    1214133.19
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT"
+    },
+    {
+     "name": "type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220c8b39cf2f67be2971e00d4ccd12493cecc9b9d1141242db887ece27b4e078057",
+    "path": "open-zoomstack/greenspace/greenspace.parquet",
+    "size": 20871414
+   },
+   "geometry_types": [
+    "POLYGON"
+   ],
+   "profiles": {
+    "type": [
+     [
+      "Play Space",
+      48430
+     ],
+     [
+      "Public Park Or Garden",
+      28788
+     ],
+     [
+      "Playing Field",
+      23475
+     ],
+     [
+      "Religious Grounds",
+      22696
+     ],
+     [
+      "Other Sports Facility",
+      17446
+     ],
+     [
+      "Allotments Or Community Growing Spaces",
+      14354
+     ],
+     [
+      "Cemetery",
+      8036
+     ],
+     [
+      "Tennis Court",
+      7251
+     ],
+     [
+      "Bowling Green",
+      7099
+     ],
+     [
+      "Golf Course",
+      4448
+     ]
+    ]
+   },
+   "rows": 182023
+  },
+  "land": {
+   "bbox": [
+    -8.649924,
+    49.863213,
+    1.763527,
+    60.860754
+   ],
+   "bbox_27700": [
+    5517.690932577878,
+    5184.801600813488,
+    655643.4411849558,
+    1220300.4199525
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "12208d9bf7cc525d465403121e08a7eb54dc9e36df14ccee97f1ada29335fd72fa2c",
+    "path": "open-zoomstack/land/land.parquet",
+    "size": 58924802
+   },
+   "geometry_types": [
+    "POLYGON"
+   ],
+   "profiles": {},
+   "rows": 47699
+  },
+  "local_buildings": {
+   "bbox": [
+    -8.585278,
+    49.872817,
+    1.76221,
+    60.85548
+   ],
+   "bbox_27700": [
+    9252.36,
+    6435.08,
+    655555.49,
+    1219702.08
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT"
+    },
+    {
+     "name": "uuid",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "122072d8c2046d0321f5b94298580e477ccddb8e0e17255bdd5c28f0d29bfa5c0083",
+    "path": "open-zoomstack/local_buildings/local_buildings.parquet",
+    "size": 1034055767
+   },
+   "geometry_types": [
+    "POLYGON"
+   ],
+   "profiles": {},
+   "rows": 15267189
+  },
+  "names": {
+   "bbox": [
+    -8.643782,
+    49.870843,
+    1.766548,
+    60.836509
+   ],
+   "bbox_27700": [
+    5865.0,
+    5914.0,
+    655335.3200000001,
+    1217589.0
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT"
+    },
+    {
+     "name": "type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name1",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name1language",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name2",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name2language",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220a90c038ed800ab7a1df475ffa2c3d37e0c96068893a0a4550cf9ef7245139a79",
+    "path": "open-zoomstack/names/names.parquet",
+    "size": 20203804
+   },
+   "geometry_types": [
+    "POINT"
+   ],
+   "profiles": {},
+   "rows": 681950
+  },
+  "national_parks": {
+   "bbox": [
+    -5.484821,
+    50.389094,
+    1.730871,
+    57.41062
+   ],
+   "bbox_27700": [
+    159455.0,
+    56060.0,
+    652620.0,
+    836668.0
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220cbb3ad66d381f27b1e858e0b8c6a9ce41d9f9acc0a3e9878d20485811de2a799",
+    "path": "open-zoomstack/national_parks/national_parks.parquet",
+    "size": 114722
+   },
+   "geometry_types": [
+    "POLYGON"
+   ],
+   "profiles": {},
+   "rows": 39
+  },
+  "rail": {
+   "bbox": [
+    -6.145539,
+    50.120798,
+    1.749664,
+    60.424421
+   ],
+   "bbox_27700": [
+    147598.96,
+    29689.07,
+    654744.89,
+    1171851.26
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT"
+    },
+    {
+     "name": "type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220a47011c47c05ecbe89cd34872624c46f8adbf3749ad41ba50052b641fec0209f",
+    "path": "open-zoomstack/rail/rail.parquet",
+    "size": 3477692
+   },
+   "geometry_types": [
+    "LINESTRING"
+   ],
+   "profiles": {},
+   "rows": 115421
+  },
+  "railway_stations": {
+   "bbox": [
+    -5.839545,
+    50.120998,
+    1.749599,
+    58.589996
+   ],
+   "bbox_27700": [
+    147615.33,
+    29711.9,
+    654740.51,
+    967900.2
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT"
+    },
+    {
+     "name": "type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "12206c59623d6501e0fe355b2a309d973f74bc8d80d6d3c2157c3d487bdfef7fcaf4",
+    "path": "open-zoomstack/railway_stations/railway_stations.parquet",
+    "size": 119004
+   },
+   "geometry_types": [
+    "POINT"
+   ],
+   "profiles": {},
+   "rows": 3576
+  },
+  "roads_local": {
+   "bbox": [
+    -8.58618,
+    49.890912,
+    1.762311,
+    60.827676
+   ],
+   "bbox_27700": [
+    9123.0,
+    8045.93,
+    655563.0,
+    1216649.0
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT"
+    },
+    {
+     "name": "type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "number",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "level",
+     "type": "INTEGER"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "12200e095ce3f76b2a32773b79b2e095ce8b43e557789f4dcf807f26c63ff6137a5e",
+    "path": "open-zoomstack/roads_local/roads_local.parquet",
+    "size": 135214918
+   },
+   "geometry_types": [
+    "LINESTRING"
+   ],
+   "profiles": {
+    "type": [
+     [
+      "Local",
+      1713119
+     ],
+     [
+      "Restricted",
+      897570
+     ],
+     [
+      "Minor",
+      683409
+     ],
+     [
+      "Guided Busway",
+      174
+     ]
+    ]
+   },
+   "rows": 3294272
+  },
+  "roads_national": {
+   "bbox": [
+    -6.376816,
+    50.091927,
+    1.756298,
+    58.612378
+   ],
+   "bbox_27700": [
+    138514.65,
+    26418.2,
+    655159.0,
+    970418.0
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT"
+    },
+    {
+     "name": "type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "number",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "level",
+     "type": "INTEGER"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220e2ace3f4f969199283ca4736213f7277b1c302e0e867ced46558c8813f0faa10",
+    "path": "open-zoomstack/roads_national/roads_national.parquet",
+    "size": 5045218
+   },
+   "geometry_types": [
+    "LINESTRING"
+   ],
+   "profiles": {
+    "type": [
+     [
+      "Primary",
+      110872
+     ],
+     [
+      "Motorway",
+      12608
+     ]
+    ]
+   },
+   "rows": 123480
+  },
+  "roads_regional": {
+   "bbox": [
+    -7.517824,
+    49.91191,
+    1.756344,
+    60.804881
+   ],
+   "bbox_27700": [
+    64890.0,
+    10190.01,
+    655180.0,
+    1214143.0
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT"
+    },
+    {
+     "name": "type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "number",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "level",
+     "type": "INTEGER"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220dfd443adfba50bee7c49514623e08a5239fd2ed947f7cb31b5a4e443ae02d2b0",
+    "path": "open-zoomstack/roads_regional/roads_regional.parquet",
+    "size": 13841934
+   },
+   "geometry_types": [
+    "LINESTRING"
+   ],
+   "profiles": {
+    "type": [
+     [
+      "A Road",
+      186724
+     ],
+     [
+      "B Road",
+      162187
+     ],
+     [
+      "Tunnels",
+      988
+     ]
+    ]
+   },
+   "rows": 349899
+  },
+  "sites": {
+   "bbox": [
+    -7.507545,
+    49.892352,
+    1.761098,
+    60.760263
+   ],
+   "bbox_27700": [
+    65609.75,
+    8180.3,
+    655509.57,
+    1209097.96
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT"
+    },
+    {
+     "name": "type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "12204aff64e61b546b97be45ddb8b691e4b45081183f7561af3a5adf367b08623870",
+    "path": "open-zoomstack/sites/sites.parquet",
+    "size": 6744788
+   },
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "profiles": {},
+   "rows": 37926
+  },
+  "surfacewater": {
+   "bbox": [
+    -8.568644,
+    49.895162,
+    1.750052,
+    60.860718
+   ],
+   "bbox_27700": [
+    10000.287495171942,
+    8507.95,
+    654750.5664438687,
+    1220295.1158800684
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT"
+    },
+    {
+     "name": "type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220a886ea7e772b26550740ef0a360273167bf4d252017b42de6d1e76b5b39dc3f1",
+    "path": "open-zoomstack/surfacewater/surfacewater.parquet",
+    "size": 197613193
+   },
+   "geometry_types": [
+    "POLYGON"
+   ],
+   "profiles": {
+    "type": [
+     [
+      "Local",
+      518556
+     ],
+     [
+      "Regional",
+      11583
+     ],
+     [
+      "National",
+      2441
+     ]
+    ]
+   },
+   "rows": 532580
+  },
+  "urban_areas": {
+   "bbox": [
+    -7.507548,
+    49.91139,
+    1.763915,
+    60.400108
+   ],
+   "bbox_27700": [
+    65362.63408293971,
+    10144.57841183697,
+    655672.1660528755,
+    1168644.2177008793
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT"
+    },
+    {
+     "name": "type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "122001a8679fd2792d0d97eb656f148198dd528fd811e2661e37c52fb5bde9dd4fa2",
+    "path": "open-zoomstack/urban_areas/urban_areas.parquet",
+    "size": 24116170
+   },
+   "geometry_types": [
+    "POLYGON"
+   ],
+   "profiles": {},
+   "rows": 5600
+  },
+  "waterlines": {
+   "bbox": [
+    -8.649924,
+    49.863142,
+    1.763537,
+    60.860837
+   ],
+   "bbox_27700": [
+    5517.69,
+    5177.23,
+    655644.1,
+    1220308.96
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT"
+    },
+    {
+     "name": "type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220a74beb77dc01cc60c7df158885d82160fec6d7f37e4df87446faa80694520535",
+    "path": "open-zoomstack/waterlines/waterlines.parquet",
+    "size": 149985266
+   },
+   "geometry_types": [
+    "LINESTRING"
+   ],
+   "profiles": {},
+   "rows": 2551158
+  },
+  "woodland": {
+   "bbox": [
+    -7.499195,
+    49.889357,
+    1.757278,
+    60.764343
+   ],
+   "bbox_27700": [
+    65827.62,
+    7837.27,
+    655204.2,
+    1209575.1
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT"
+    },
+    {
+     "name": "type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220fddda60b76f376716568f10da7fe6be1fa088c9c374e0dc64869f7a785648988",
+    "path": "open-zoomstack/woodland/woodland.parquet",
+    "size": 519516657
+   },
+   "geometry_types": [
+    "POLYGON"
+   ],
+   "profiles": {
+    "type": [
+     [
+      "Local",
+      1304706
+     ],
+     [
+      "Regional",
+      17389
+     ],
+     [
+      "National",
+      2319
+     ]
+    ]
+   },
+   "rows": 1324414
+  }
+ },
+ "licence_txt": "",
+ "pmtiles": {
+  "checksum": "1220a1bd68020ad87f9a34a75417f8d335b2edfb9ebe9ec6f9c9fd49da03388c2c53",
+  "fields": {
+   "airports": [
+    "name"
+   ],
+   "boundaries": [
+    "type"
+   ],
+   "buildings": [
+    "uuid"
+   ],
+   "contours": [
+    "height",
+    "type"
+   ],
+   "etl": [],
+   "foreshore": [],
+   "greenspaces": [
+    "type"
+   ],
+   "names": [
+    "name1",
+    "name1language",
+    "name2",
+    "name2language",
+    "type"
+   ],
+   "national_parks": [],
+   "rail": [
+    "type"
+   ],
+   "railwaystations": [
+    "name",
+    "type"
+   ],
+   "roads": [
+    "level",
+    "name",
+    "number",
+    "type"
+   ],
+   "sea": [],
+   "sites": [
+    "type"
+   ],
+   "surfacewater": [],
+   "urban_areas": [],
+   "waterlines": [
+    "type"
+   ],
+   "woodland": []
+  },
+  "layers": [
+   "airports",
+   "boundaries",
+   "buildings",
+   "contours",
+   "etl",
+   "foreshore",
+   "greenspaces",
+   "names",
+   "national_parks",
+   "rail",
+   "railwaystations",
+   "roads",
+   "sea",
+   "sites",
+   "surfacewater",
+   "urban_areas",
+   "waterlines",
+   "woodland"
+  ],
+  "maxzoom": 14,
+  "minzoom": 0,
+  "path": "open-zoomstack/open-zoomstack.pmtiles",
+  "size": 2614883093
+ },
+ "product": "OpenZoomstack",
+ "published": "2026-12-01T11:05:21Z",
+ "source": {
+  "file": "OS_Open_Zoomstack.zip",
+  "md5": "85728f7a0d1c59944ba68e36a91dd33a",
+  "size": 4317333511,
+  "url": "https://api.os.uk/downloads/v1/products/OpenZoomstack/downloads?area=GB&format=GeoPackage&redirect"
+ },
+ "source_extra": {
+  "file": "OS_Open_Zoomstack.mbtiles",
+  "md5": "a6f6c9306f2f8f0f3678b3fea98c3d37",
+  "size": 2860400640,
+  "url": "https://api.os.uk/downloads/v1/products/OpenZoomstack/downloads?area=GB&format=Vector+Tiles&subformat=%28MBTiles%29&redirect"
+ },
+ "version": "2026-12"
+}

@@ -1,0 +1,137 @@
+{
+ "built": "2026-12-25T08:10:17Z",
+ "collection": "code-point-open",
+ "layers": {
+  "codepoint": {
+   "bbox": [
+    -7.540997,
+    49.895171,
+    1.760443,
+    60.800694
+   ],
+   "bbox_27700": [
+    63195.0,
+    8478.0,
+    655448.0,
+    1213658.0
+   ],
+   "columns": [
+    {
+     "name": "postcode",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "positional_quality_indicator",
+     "type": "INTEGER"
+    },
+    {
+     "name": "country_code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "nhs_regional_ha_code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "nhs_ha_code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "admin_county_code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "admin_district_code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "admin_ward_code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "12204111ef097e2e4488a8bedc9854c0e955da9a36d69f3eafd75957c6ef6f712825",
+    "path": "code-point-open/code-point-open.parquet",
+    "size": 25538555
+   },
+   "geometry_types": [
+    "POINT"
+   ],
+   "profiles": {
+    "country_code": [
+     [
+      "E92000001",
+      1495353
+     ],
+     [
+      "S92000003",
+      161771
+     ],
+     [
+      "W92000004",
+      92261
+     ]
+    ],
+    "positional_quality_indicator": [
+     [
+      10,
+      1743745
+     ],
+     [
+      50,
+      4221
+     ],
+     [
+      90,
+      888
+     ],
+     [
+      20,
+      265
+     ],
+     [
+      60,
+      241
+     ],
+     [
+      30,
+      25
+     ]
+    ]
+   },
+   "rows": 1749385
+  }
+ },
+ "licence_txt": "ORDNANCE SURVEY DATA LICENCE\nYour use of data is subject to terms at www.ordnancesurvey.co.uk/opendata/licence.\nContains Ordnance Survey data \u00a9 Crown copyright and database right 2026.\nContains Royal Mail data \u00a9 Royal Mail copyright and database right 2026.\nContains National Statistics data \u00a9 Crown copyright and database right 2026.",
+ "pmtiles": {
+  "checksum": "1220104e088c8505ad4c9e4af05b681426ae76f93178070f2601d99271beee4ee7df",
+  "fields": {
+   "code-point-open": [
+    "admin_district_code",
+    "country_code",
+    "positional_quality_indicator",
+    "postcode"
+   ]
+  },
+  "layers": [
+   "code-point-open"
+  ],
+  "maxzoom": 14,
+  "minzoom": 0,
+  "path": "code-point-open/code-point-open.pmtiles",
+  "size": 93700030
+ },
+ "product": "CodePointOpen",
+ "published": "2026-11-06T10:45:32Z",
+ "source": {
+  "file": "codepo_gpkg_gb.zip",
+  "md5": "2981e0b8108e30f0e6aae49e9c72620f",
+  "size": 55394382,
+  "url": "https://api.os.uk/downloads/v1/products/CodePointOpen/downloads?area=GB&format=GeoPackage&redirect"
+ },
+ "version": "2026-11"
+}

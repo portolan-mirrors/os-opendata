@@ -1,0 +1,127 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "polling_districts_england",
+  "collection": "boundary-line",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -5.747107,
+          49.956393
+        ],
+        [
+          1.768912,
+          49.956393
+        ],
+        [
+          1.768912,
+          55.811668
+        ],
+        [
+          -5.747107,
+          55.811668
+        ],
+        [
+          -5.747107,
+          49.956393
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -5.747107,
+    49.956393,
+    1.768912,
+    55.811668
+  ],
+  "properties": {
+    "title": "Boundary-Line: Polling districts England (polling_districts_england)",
+    "description": "The `polling_districts_england` table of OS's Boundary-Line GeoPackage, version 2026-10, as GeoParquet in EPSG:27700 (MultiPolygon).",
+    "datetime": "2026-10-01T09:47:18Z",
+    "os:version": "2026-10",
+    "proj:code": "EPSG:27700",
+    "proj:bbox": [
+      131950.4001,
+      11179.37,
+      655989.0,
+      657600.3582
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 31631,
+    "table:columns": [
+      {
+        "name": "PD_ID",
+        "type": "string",
+        "description": "Identifier comprising 1 to 10 characters. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-polling-districts-england))"
+      },
+      {
+        "name": "County",
+        "type": "string",
+        "description": "The name of the `county_region` that the feature is inside (includes Greater London Authority). ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-polling-districts-england))"
+      },
+      {
+        "name": "Distric_Bo",
+        "type": "string",
+        "description": "The name of the `district_borough_unitary_region` that the feature is inside. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-polling-districts-england))"
+      },
+      {
+        "name": "Ward",
+        "type": "string",
+        "description": "The name of the `district_borough_unitary_ward_region` that the feature is inside. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-polling-districts-england))"
+      },
+      {
+        "name": "Parish",
+        "type": "string",
+        "description": "The name of the `parish_region` where `Area_Description`=`'Civil Parish Or Community`' that the feature is inside. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-polling-districts-england))"
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./polling_districts_england.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Polling districts England, GeoParquet (EPSG:27700)",
+      "description": "Every row and column of OS's `polling_districts_england` table, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 78575574,
+      "file:checksum": "122036b9e395e8eea57a6e8606f7fface222298d3a75bb0afc6a365190c62f6b1237",
+      "table:row_count": 31631
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/polling_districts_england/polling_districts_england.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

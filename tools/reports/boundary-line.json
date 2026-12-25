@@ -1,0 +1,1530 @@
+{
+ "built": "2026-12-25T08:04:22Z",
+ "collection": "boundary-line",
+ "layers": {
+  "boundary_line_ceremonial_counties": {
+   "bbox": [
+    -8.650007,
+    49.864636,
+    1.768912,
+    60.860766
+   ],
+   "bbox_27700": [
+    5512.9986,
+    5333.6025,
+    655988.9963,
+    1220301.5016
+   ],
+   "columns": [
+    {
+     "name": "Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "122039ce71383c83d173e6d4ac15adaa6905f6cb1bb8e14edba555e678b6ea02da6c",
+    "path": "boundary-line/boundary_line_ceremonial_counties/boundary_line_ceremonial_counties.parquet",
+    "size": 24411020
+   },
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "profiles": {},
+   "rows": 91
+  },
+  "boundary_line_historic_counties": {
+   "bbox": [
+    -8.650007,
+    49.864636,
+    1.768912,
+    60.860766
+   ],
+   "bbox_27700": [
+    5512.9986,
+    5333.6025,
+    655988.9963,
+    1220301.5016
+   ],
+   "columns": [
+    {
+     "name": "Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220378694bcb036b98eb161ab4136d156084bee170512ce2a9e14681d6919350c69",
+    "path": "boundary-line/boundary_line_historic_counties/boundary_line_historic_counties.parquet",
+    "size": 24133789
+   },
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "profiles": {},
+   "rows": 95
+  },
+  "community_ward": {
+   "bbox": [
+    -5.670302,
+    51.374542,
+    -2.649864,
+    53.435798
+   ],
+   "bbox_27700": [
+    146597.1001,
+    164536.33,
+    355308.0008,
+    395994.1
+   ],
+   "columns": [
+    {
+     "name": "Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Community",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "File_Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "122034cd609aadd4a62ef86a65ebd1e3eb541a3670adaae3292e40393e590f30df2f",
+    "path": "boundary-line/community_ward/community_ward.parquet",
+    "size": 15858229
+   },
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "profiles": {},
+   "rows": 1698
+  },
+  "country_region": {
+   "bbox": [
+    -8.650007,
+    49.864637,
+    1.76895,
+    60.860846
+   ],
+   "bbox_27700": [
+    5512.9985,
+    5333.81,
+    655992.75,
+    1220309.8808
+   ],
+   "columns": [
+    {
+     "name": "Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "File_Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Feature_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Collection_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Global_Polygon_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Admin_Unit_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Census_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Hectares",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Non_Inland_Area",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220b3065a223f3f79e4e861937855c8ad193c7b1d55449418dbd4bd548e50c5ae44",
+    "path": "boundary-line/country_region/country_region.parquet",
+    "size": 29454079
+   },
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "profiles": {
+    "Name": [
+     [
+      "Scotland",
+      2697
+     ],
+     [
+      "England",
+      1
+     ],
+     [
+      "Wales",
+      1
+     ]
+    ]
+   },
+   "rows": 2699
+  },
+  "county": {
+   "bbox": [
+    -4.680963,
+    50.201824,
+    1.76895,
+    54.239557
+   ],
+   "bbox_27700": [
+    212680.1375,
+    34951.407,
+    655992.75,
+    482748.704
+   ],
+   "columns": [
+    {
+     "name": "Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "File_Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Feature_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Collection_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Global_Polygon_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Admin_Unit_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Census_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Hectares",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Non_Inland_Area",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "12205bda54042b3ab2787e26f32cecfaa717f19650afa42f76b1a96f9d412e4ed360",
+    "path": "boundary-line/county/county.parquet",
+    "size": 9038794
+   },
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "profiles": {},
+   "rows": 22
+  },
+  "county_electoral_division": {
+   "bbox": [
+    -4.680963,
+    50.201824,
+    1.76895,
+    54.239557
+   ],
+   "bbox_27700": [
+    212680.1375,
+    34951.407,
+    655992.75,
+    482748.704
+   ],
+   "columns": [
+    {
+     "name": "Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "File_Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Feature_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Collection_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Global_Polygon_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Admin_Unit_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Census_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Hectares",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Non_Inland_Area",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "122093fa5a95f35c4cce62aa4d09a2747902405d393a631e70e558b0a17db7c8db65",
+    "path": "boundary-line/county_electoral_division/county_electoral_division.parquet",
+    "size": 25863555
+   },
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "profiles": {},
+   "rows": 1398
+  },
+  "district_borough_unitary": {
+   "bbox": [
+    -8.650007,
+    49.864637,
+    1.76895,
+    60.860846
+   ],
+   "bbox_27700": [
+    5512.9985,
+    5333.81,
+    655992.75,
+    1220309.8808
+   ],
+   "columns": [
+    {
+     "name": "Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "File_Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Feature_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Collection_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Global_Polygon_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Admin_Unit_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Census_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Hectares",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Non_Inland_Area",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "12209ca209f3afe79f6a0a0f83c5e065cb69131cc858792f86e83a22176587676c39",
+    "path": "boundary-line/district_borough_unitary/district_borough_unitary.parquet",
+    "size": 46754636
+   },
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "profiles": {
+    "Area_Description": [
+     [
+      "District",
+      164
+     ],
+     [
+      "Unitary Authority",
+      117
+     ],
+     [
+      "Metropolitan District",
+      36
+     ],
+     [
+      "London Borough",
+      33
+     ]
+    ]
+   },
+   "rows": 350
+  },
+  "district_borough_unitary_ward": {
+   "bbox": [
+    -8.650007,
+    49.864637,
+    1.76895,
+    60.860846
+   ],
+   "bbox_27700": [
+    5512.9985,
+    5333.81,
+    655992.75,
+    1220309.8808
+   ],
+   "columns": [
+    {
+     "name": "Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "File_Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Feature_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Collection_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Global_Polygon_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Admin_Unit_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Census_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Hectares",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Non_Inland_Area",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220ac583d9b3784cc22e2494d732b1bcdb13c7da84d0abf85858ecdb888530a354e",
+    "path": "boundary-line/district_borough_unitary_ward/district_borough_unitary_ward.parquet",
+    "size": 80709911
+   },
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "profiles": {},
+   "rows": 6633
+  },
+  "english_region": {
+   "bbox": [
+    -6.418945,
+    49.864637,
+    1.76895,
+    55.811668
+   ],
+   "bbox_27700": [
+    82643.12,
+    5333.81,
+    655992.75,
+    657600.3582
+   ],
+   "columns": [
+    {
+     "name": "Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "File_Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Feature_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Collection_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Global_Polygon_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Admin_Unit_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Census_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Hectares",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Non_Inland_Area",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220d441b24ce5fda7f84d86eac3c1a5898929d7f4aa50ddc24fa7928f388629181e",
+    "path": "boundary-line/english_region/english_region.parquet",
+    "size": 14294156
+   },
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "profiles": {},
+   "rows": 9
+  },
+  "greater_london_const": {
+   "bbox": [
+    -0.510326,
+    51.286792,
+    0.334016,
+    51.691873
+   ],
+   "bbox_27700": [
+    503571.5,
+    155854.3,
+    561957.4962,
+    200933.6227
+   ],
+   "columns": [
+    {
+     "name": "Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "File_Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Feature_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Collection_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Global_Polygon_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Admin_Unit_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Census_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Hectares",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Non_Inland_Area",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "12208f8a2dceccc01244c31b7a4267c8ea2c69dc638b3f17b48e4d1a1b45253e8bb9",
+    "path": "boundary-line/greater_london_const/greater_london_const.parquet",
+    "size": 677689
+   },
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "profiles": {},
+   "rows": 14
+  },
+  "high_water": {
+   "bbox": [
+    -8.650007,
+    49.864674,
+    1.76368,
+    60.860766
+   ],
+   "bbox_27700": [
+    5512.9985,
+    5336.966,
+    655653.85,
+    1220301.502
+   ],
+   "columns": [
+    {
+     "name": "Feature_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Feature_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "File_Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Feature_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Global_Link_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "12207027605cba56f6ddd432367d2b021f3f7a11cae227a21abb3a76bc4dcdb3d687",
+    "path": "boundary-line/high_water/high_water.parquet",
+    "size": 29380577
+   },
+   "geometry_types": [
+    "MULTILINESTRING"
+   ],
+   "profiles": {},
+   "rows": 32850
+  },
+  "historic_european_region": {
+   "bbox": [
+    -8.650007,
+    49.864637,
+    1.768912,
+    60.860846
+   ],
+   "bbox_27700": [
+    5512.9985,
+    5333.81,
+    655988.9963,
+    1220309.8808
+   ],
+   "columns": [
+    {
+     "name": "Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220a4327100e176fe1e8132178cea72f66ee11b645f785f70db7ab50c3758b88a17",
+    "path": "boundary-line/historic_european_region/historic_european_region.parquet",
+    "size": 15171031
+   },
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "profiles": {},
+   "rows": 2742
+  },
+  "parish": {
+   "bbox": [
+    -8.650007,
+    49.864637,
+    1.76895,
+    60.860846
+   ],
+   "bbox_27700": [
+    5512.9985,
+    5333.81,
+    655992.75,
+    1220309.8808
+   ],
+   "columns": [
+    {
+     "name": "Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "File_Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Feature_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Collection_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Global_Polygon_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Admin_Unit_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Census_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Hectares",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Non_Inland_Area",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220e47a9ca6bf268f8625bdf78a1d6b4dbb57b587014e12a2dd511013bd58cca16c",
+    "path": "boundary-line/parish/parish.parquet",
+    "size": 122117246
+   },
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "profiles": {
+    "Area_Description": [
+     [
+      "Civil Parish or Community",
+      11356
+     ],
+     [
+      "Non-Civil Parish or Community",
+      2903
+     ]
+    ]
+   },
+   "rows": 14259
+  },
+  "polling_districts_england": {
+   "bbox": [
+    -5.747107,
+    49.956393,
+    1.768912,
+    55.811668
+   ],
+   "bbox_27700": [
+    131950.4001,
+    11179.37,
+    655989.0,
+    657600.3582
+   ],
+   "columns": [
+    {
+     "name": "PD_ID",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "County",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Distric_Bo",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Ward",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Parish",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "122036b9e395e8eea57a6e8606f7fface222298d3a75bb0afc6a365190c62f6b1237",
+    "path": "boundary-line/polling_districts_england/polling_districts_england.parquet",
+    "size": 78575574
+   },
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "profiles": {},
+   "rows": 31631
+  },
+  "scotland_and_wales_const": {
+   "bbox": [
+    -8.650007,
+    51.374542,
+    -0.724444,
+    60.860846
+   ],
+   "bbox_27700": [
+    5512.9985,
+    164536.33,
+    470332.0037,
+    1220309.8808
+   ],
+   "columns": [
+    {
+     "name": "Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "File_Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Feature_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Collection_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Global_Polygon_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Admin_Unit_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Census_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Hectares",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Non_Inland_Area",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220b3eb3b33895f60aa00ebadfa3c20c1fe312fc22e4a13d33032ee73ab2b886bcf",
+    "path": "boundary-line/scotland_and_wales_const/scotland_and_wales_const.parquet",
+    "size": 21456132
+   },
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "profiles": {},
+   "rows": 89
+  },
+  "scotland_and_wales_region": {
+   "bbox": [
+    -8.650007,
+    54.633203,
+    -0.724444,
+    60.860846
+   ],
+   "bbox_27700": [
+    5512.9985,
+    530250.8,
+    470332.0037,
+    1220309.8808
+   ],
+   "columns": [
+    {
+     "name": "Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "File_Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Feature_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Collection_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Global_Polygon_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Admin_Unit_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Census_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Hectares",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Non_Inland_Area",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220c149fc75ed4b52f8f3dbf02001eacc93bb0de5cdfd73e3dc1c6ba24e6cb803de",
+    "path": "boundary-line/scotland_and_wales_region/scotland_and_wales_region.parquet",
+    "size": 14786946
+   },
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "profiles": {},
+   "rows": 2547
+  },
+  "unitary_electoral_division": {
+   "bbox": [
+    -5.747107,
+    49.956393,
+    -0.212299,
+    55.811668
+   ],
+   "bbox_27700": [
+    131950.4004,
+    11179.37,
+    516833.3943,
+    657600.3582
+   ],
+   "columns": [
+    {
+     "name": "Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "File_Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Feature_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Collection_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Global_Polygon_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Admin_Unit_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Census_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Hectares",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Non_Inland_Area",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "12208065988d6b0b26755f0310fb93a44e529a1fc2e55d8b6a969892bf32605bb36d",
+    "path": "boundary-line/unitary_electoral_division/unitary_electoral_division.parquet",
+    "size": 23331089
+   },
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "profiles": {},
+   "rows": 1322
+  },
+  "westminster_const": {
+   "bbox": [
+    -8.650007,
+    49.864637,
+    1.76895,
+    60.860846
+   ],
+   "bbox_27700": [
+    5512.9985,
+    5333.81,
+    655992.75,
+    1220309.8808
+   ],
+   "columns": [
+    {
+     "name": "Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "File_Name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Feature_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Collection_Serial_Number",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Global_Polygon_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Admin_Unit_ID",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Census_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Hectares",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Non_Inland_Area",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "Non_Area_Type_Description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220137bf0d7e63c83c7cf16c0476c807d552d669885fe22286f2dce4da8392b30f8",
+    "path": "boundary-line/westminster_const/westminster_const.parquet",
+    "size": 54146178
+   },
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "profiles": {},
+   "rows": 632
+  }
+ },
+ "licence_txt": "ORDNANCE SURVEY DATA LICENCE\nYour use of OS OpenData is subject to the terms at http://os.uk/opendata/licence.\nThe copyright acknowledgements to use for the attribution statement are:\nContains OS data \u00a9 Crown Copyright and database rights 2026.",
+ "pmtiles": {
+  "checksum": "1220dea6cade303396f4d0c749600c7965ed3eb71145c6e4df9474524cb4ba464945",
+  "fields": {
+   "boundary_line_ceremonial_counties": [
+    "Area_Description",
+    "Name"
+   ],
+   "boundary_line_historic_counties": [
+    "Area_Description",
+    "Name"
+   ],
+   "community_ward": [
+    "Area_Description",
+    "Community",
+    "Name"
+   ],
+   "country_region": [
+    "Area_Code",
+    "Area_Description",
+    "Census_Code",
+    "Name"
+   ],
+   "county": [
+    "Area_Code",
+    "Area_Description",
+    "Census_Code",
+    "Name"
+   ],
+   "county_electoral_division": [
+    "Area_Code",
+    "Area_Description",
+    "Census_Code",
+    "Name"
+   ],
+   "district_borough_unitary": [
+    "Area_Code",
+    "Area_Description",
+    "Census_Code",
+    "Name"
+   ],
+   "district_borough_unitary_ward": [
+    "Area_Code",
+    "Area_Description",
+    "Census_Code",
+    "Name"
+   ],
+   "english_region": [
+    "Area_Code",
+    "Area_Description",
+    "Census_Code",
+    "Name"
+   ],
+   "greater_london_const": [
+    "Area_Code",
+    "Area_Description",
+    "Census_Code",
+    "Name"
+   ],
+   "high_water": [
+    "Feature_Code",
+    "Feature_Description"
+   ],
+   "historic_european_region": [
+    "Area_Description",
+    "Name"
+   ],
+   "parish": [
+    "Area_Code",
+    "Area_Description",
+    "Census_Code",
+    "Name"
+   ],
+   "polling_districts_england": [
+    "County",
+    "Distric_Bo",
+    "PD_ID",
+    "Parish",
+    "Ward"
+   ],
+   "scotland_and_wales_const": [
+    "Area_Code",
+    "Area_Description",
+    "Census_Code",
+    "Name"
+   ],
+   "scotland_and_wales_region": [
+    "Area_Code",
+    "Area_Description",
+    "Census_Code",
+    "Name"
+   ],
+   "unitary_electoral_division": [
+    "Area_Code",
+    "Area_Description",
+    "Census_Code",
+    "Name"
+   ],
+   "westminster_const": [
+    "Area_Code",
+    "Area_Description",
+    "Census_Code",
+    "Name"
+   ]
+  },
+  "layers": [
+   "boundary_line_ceremonial_counties",
+   "boundary_line_historic_counties",
+   "community_ward",
+   "country_region",
+   "county",
+   "county_electoral_division",
+   "district_borough_unitary",
+   "district_borough_unitary_ward",
+   "english_region",
+   "greater_london_const",
+   "high_water",
+   "historic_european_region",
+   "parish",
+   "polling_districts_england",
+   "scotland_and_wales_const",
+   "scotland_and_wales_region",
+   "unitary_electoral_division",
+   "westminster_const"
+  ],
+  "maxzoom": 12,
+  "minzoom": 0,
+  "path": "boundary-line/boundary-line.pmtiles",
+  "size": 111429136
+ },
+ "product": "BoundaryLine",
+ "published": "2026-10-01T09:47:18Z",
+ "source": {
+  "file": "bdline_gpkg_gb.zip",
+  "md5": "31a612581f5f0877dff4641405df7c9b",
+  "size": 807667201,
+  "url": "https://api.os.uk/downloads/v1/products/BoundaryLine/downloads?area=GB&format=GeoPackage&redirect"
+ },
+ "version": "2026-10"
+}

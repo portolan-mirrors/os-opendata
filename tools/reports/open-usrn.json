@@ -1,0 +1,94 @@
+{
+ "built": "2026-12-25T08:03:25Z",
+ "collection": "open-usrn",
+ "layers": {
+  "openUSRN": {
+   "bbox": [
+    -8.583824,
+    49.872773,
+    1.762311,
+    60.824745
+   ],
+   "bbox_27700": [
+    9242.0,
+    6430.050000000745,
+    655563.0,
+    1216369.9230000004
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT"
+    },
+    {
+     "name": "usrn",
+     "type": "BIGINT"
+    },
+    {
+     "name": "street_type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220a71a186f326379205da14b1dc58b6679d1507eda2e04a18a85b353fc48394358",
+    "path": "open-usrn/open-usrn.parquet",
+    "size": 143957477
+   },
+   "geometry_types": [
+    "LINESTRING",
+    "MULTILINESTRING"
+   ],
+   "profiles": {
+    "street_type": [
+     [
+      "Designated Street Name",
+      980343
+     ],
+     [
+      "Officially Described Street",
+      491473
+     ],
+     [
+      "Numbered Street",
+      283955
+     ],
+     [
+      "Unofficial Street Name",
+      17998
+     ]
+    ]
+   },
+   "rows": 1773769
+  }
+ },
+ "licence_txt": "\ufeff\nORDNANCE SURVEY DATA LICENCE\nYour use of OS OpenData is subject to the terms at http://os.uk/opendata/licence.\nThe copyright acknowledgements to use for the attribution statement are:\nContains OS data \u00a9 Crown Copyright and database rights 2026.\nWhere you use data relating to Scotland you must also include the following acknowledgement:\nThis product contains data created and maintained by Scottish Local Government.",
+ "pmtiles": {
+  "checksum": "1220d6ffd4385d571a495529066704811a21c710608e1daa6e305e41fad71d49bd30",
+  "fields": {
+   "open-usrn": [
+    "street_type",
+    "usrn"
+   ]
+  },
+  "layers": [
+   "open-usrn"
+  ],
+  "maxzoom": 14,
+  "minzoom": 0,
+  "path": "open-usrn/open-usrn.pmtiles",
+  "size": 375072616
+ },
+ "product": "OpenUSRN",
+ "published": "2026-12-01T11:27:22Z",
+ "source": {
+  "file": "osopenusrn_202612_gpkg.zip",
+  "md5": "fea54c72068a4fca659442b02130dee6",
+  "size": 297316654,
+  "url": "https://api.os.uk/downloads/v1/products/OpenUSRN/downloads?area=GB&format=GeoPackage&redirect"
+ },
+ "version": "2026-12"
+}

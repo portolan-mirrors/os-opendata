@@ -1,0 +1,117 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "railway_stations",
+  "collection": "open-zoomstack",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -5.839545,
+          50.120998
+        ],
+        [
+          1.749599,
+          50.120998
+        ],
+        [
+          1.749599,
+          58.589996
+        ],
+        [
+          -5.839545,
+          58.589996
+        ],
+        [
+          -5.839545,
+          50.120998
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -5.839545,
+    50.120998,
+    1.749599,
+    58.589996
+  ],
+  "properties": {
+    "title": "OS Open Zoomstack: Railway stations (railway_stations)",
+    "description": "The `railway_stations` table of OS's OS Open Zoomstack GeoPackage, version 2026-12, as GeoParquet in EPSG:27700 (Point). OS: \"This layer contains a point for all stations and includes a name.\" ([source](https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/os-open-zoomstack/os-open-zoomstack-technical-specification/list-of-layers))",
+    "datetime": "2026-12-01T11:05:21Z",
+    "os:version": "2026-12",
+    "proj:code": "EPSG:27700",
+    "proj:bbox": [
+      147615.33,
+      29711.9,
+      654740.51,
+      967900.2
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 3576,
+    "table:columns": [
+      {
+        "name": "id",
+        "type": "int64",
+        "description": "Feature number in this layer of OS's GeoPackage. OS does not document it, so do not rely on it across releases."
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "description": "Feature type as OS classifies it in this layer. OS publishes no code list for it; the layer is described on the [list of layers](https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/os-open-zoomstack/os-open-zoomstack-technical-specification/list-of-layers) page."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Name of the feature."
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./railway_stations.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Railway stations, GeoParquet (EPSG:27700)",
+      "description": "Every row and column of OS's `railway_stations` table, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 119004,
+      "file:checksum": "12206c59623d6501e0fe355b2a309d973f74bc8d80d6d3c2157c3d487bdfef7fcaf4",
+      "table:row_count": 3576
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/railway_stations/railway_stations.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

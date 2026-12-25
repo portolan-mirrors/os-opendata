@@ -1,0 +1,117 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "access_point",
+  "collection": "open-greenspace",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -8.566909,
+          49.893298
+        ],
+        [
+          1.760894,
+          49.893298
+        ],
+        [
+          1.760894,
+          60.804307
+        ],
+        [
+          -8.566909,
+          60.804307
+        ],
+        [
+          -8.566909,
+          49.893298
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -8.566909,
+    49.893298,
+    1.760894,
+    60.804307
+  ],
+  "properties": {
+    "title": "OS Open Greenspace: Access point (access_point)",
+    "description": "The `access_point` table of OS's OS Open Greenspace GeoPackage, version 2026-10, as GeoParquet in EPSG:27700 (Point).",
+    "datetime": "2026-11-04T12:19:58Z",
+    "os:version": "2026-10",
+    "proj:code": "EPSG:27700",
+    "proj:bbox": [
+      10268.06,
+      8304.74,
+      655439.27,
+      1214081.12
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 356527,
+    "table:columns": [
+      {
+        "name": "id",
+        "type": "string",
+        "description": "The unique identifier of the Access Point. ([OS definition](https://docs.os.uk/os-downloads/products/land-and-terrain-portfolio/os-open-greenspace/os-open-greenspace-technical-specification/feature-types/accesspoint))"
+      },
+      {
+        "name": "access_type",
+        "type": "string",
+        "description": "Describes the nature of the access permitted at the Access Point. Values: `Motor Vehicle`: Access Point permits access to motor vehicles.; `Motor Vehicle and Pedestrian`: Access Point permits access to motor vehicles and pedestrians.; `Pedestrian`: Access Point permits access to pedestrians. ([OS definition](https://docs.os.uk/os-downloads/products/land-and-terrain-portfolio/os-open-greenspace/os-open-greenspace-technical-specification/feature-types/accesspoint))"
+      },
+      {
+        "name": "ref_to_greenspace_site",
+        "type": "string",
+        "description": "The unique identifier of the Greenspace Site to which the Access Point relates. ([OS definition](https://docs.os.uk/os-downloads/products/land-and-terrain-portfolio/os-open-greenspace/os-open-greenspace-technical-specification/feature-types/accesspoint))"
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./access_point.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Access point, GeoParquet (EPSG:27700)",
+      "description": "Every row and column of OS's `access_point` table, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 15840110,
+      "file:checksum": "1220eec08ed715afa244f7e4f8701f6a4bf6f63d5383f3ba7bf5537f1e0fef126fd0",
+      "table:row_count": 356527
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-greenspace/access_point/access_point.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

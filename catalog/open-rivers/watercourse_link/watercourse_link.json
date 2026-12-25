@@ -1,0 +1,147 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "watercourse_link",
+  "collection": "open-rivers",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -7.524879,
+          49.974616
+        ],
+        [
+          1.756276,
+          49.974616
+        ],
+        [
+          1.756276,
+          60.825228
+        ],
+        [
+          -7.524879,
+          60.825228
+        ],
+        [
+          -7.524879,
+          49.974616
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -7.524879,
+    49.974616,
+    1.756276,
+    60.825228
+  ],
+  "properties": {
+    "title": "OS Open Rivers: Watercourse link (watercourse_link)",
+    "description": "The `watercourse_link` table of OS's OS Open Rivers GeoPackage, version 2026-10, as GeoParquet in EPSG:27700 (LineString).",
+    "datetime": "2026-10-27T13:43:29Z",
+    "os:version": "2026-10",
+    "proj:code": "EPSG:27700",
+    "proj:bbox": [
+      64394.06,
+      13274.99,
+      655208.45,
+      1216427.5
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 193722,
+    "table:columns": [
+      {
+        "name": "id",
+        "type": "string",
+        "description": "Unique identifier. For WatercourseLink this is a GUID, which is not persistent. ([OS definition](https://docs.os.uk/os-downloads/products/water-portfolio/os-open-rivers/os-open-rivers-technical-specification/feature-types/watercourselink))"
+      },
+      {
+        "name": "flow_direction",
+        "type": "string",
+        "description": "Direction of water flow in the segment relative to digitisation of segment geometry. Values: `both directions`: In both directions.; `in direction`: In the direction of the link.; `in opposite direction`: In the opposite direction of the link. ([OS definition](https://docs.os.uk/os-downloads/products/water-portfolio/os-open-rivers/os-open-rivers-technical-specification/feature-types/watercourselink))"
+      },
+      {
+        "name": "length",
+        "type": "float64",
+        "description": "Length of network segment. ([OS definition](https://docs.os.uk/os-downloads/products/water-portfolio/os-open-rivers/os-open-rivers-technical-specification/feature-types/watercourselink))"
+      },
+      {
+        "name": "fictitious",
+        "type": "string",
+        "description": "Indicator that the centreline geometry of the link is a straight line with no intermediate control points – unless the straight line represents the geography in the resolution of the data set appropriately. ([OS definition](https://docs.os.uk/os-downloads/products/water-portfolio/os-open-rivers/os-open-rivers-technical-specification/feature-types/watercourselink))"
+      },
+      {
+        "name": "form",
+        "type": "string",
+        "description": "Classification of the type of watercourse that is formed by the WatercourseLink. Values: `canal`: A manmade watercourse originally created for inland navigation.; `inlandRiver`: A river or stream that is not influenced by normal tidal action.; `lake`: A large area of non-tidal water without an obvious flow that is enclosed by land.; `tidalRiver`: Tidal river or stream (that is, below Normal Tidal Limit). ([OS definition](https://docs.os.uk/os-downloads/products/water-portfolio/os-open-rivers/os-open-rivers-technical-specification/feature-types/watercourselink))"
+      },
+      {
+        "name": "watercourse_name",
+        "type": "string",
+        "description": "Recognised name assigned to the watercourse. ([OS definition](https://docs.os.uk/os-downloads/products/water-portfolio/os-open-rivers/os-open-rivers-technical-specification/feature-types/watercourselink))"
+      },
+      {
+        "name": "watercourse_name_alternative",
+        "type": "string",
+        "description": "An alternative name of the main watercourse the link is part of. Note 1: The language used to define the name shall also be provided as a three-digit ISO 639-2 code ('eng', 'cym' 'gla'). ([OS definition](https://docs.os.uk/os-downloads/products/water-portfolio/os-open-rivers/os-open-rivers-technical-specification/feature-types/watercourselink))"
+      },
+      {
+        "name": "start_node",
+        "type": "string",
+        "description": "The HydroNode coincident with the first vertex for this WatercourseLink. ([OS definition](https://docs.os.uk/os-downloads/products/water-portfolio/os-open-rivers/os-open-rivers-technical-specification/feature-types/watercourselink))"
+      },
+      {
+        "name": "end_node",
+        "type": "string",
+        "description": "The HydroNode coincident with the last vertex for this WatercourseLink. On very rare occasions, the end HydroNode may be the same instance as the start HydroNode. ([OS definition](https://docs.os.uk/os-downloads/products/water-portfolio/os-open-rivers/os-open-rivers-technical-specification/feature-types/watercourselink))"
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./watercourse_link.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Watercourse link, GeoParquet (EPSG:27700)",
+      "description": "Every row and column of OS's `watercourse_link` table, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 29017939,
+      "file:checksum": "1220cef178f5579f438945ff172daa692bbd978a6bcb823462356d1c874436a19a0f",
+      "table:row_count": 193722
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-rivers/watercourse_link/watercourse_link.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

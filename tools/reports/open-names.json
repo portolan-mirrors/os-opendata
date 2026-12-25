@@ -1,0 +1,522 @@
+{
+ "built": "2026-12-25T06:57:31Z",
+ "collection": "open-names",
+ "layers": {
+  "named_place": {
+   "bbox": [
+    -8.647027,
+    49.862958,
+    1.763942,
+    60.860284
+   ],
+   "bbox_27700": [
+    5701.0,
+    5179.0,
+    655615.0,
+    1220248.0
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "names_uri",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name1",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name1_lang",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name2",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name2_lang",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "local_type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "most_detail_view_res",
+     "type": "INTEGER"
+    },
+    {
+     "name": "least_detail_view_res",
+     "type": "INTEGER"
+    },
+    {
+     "name": "mbr_xmin",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "mbr_ymin",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "mbr_xmax",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "mbr_ymax",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "postcode_district",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "postcode_district_uri",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "populated_place",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "populated_place_uri",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "populated_place_type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "district_borough",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "district_borough_uri",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "district_borough_type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "county_unitary",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "county_unitary_uri",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "county_unitary_type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "region",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "region_uri",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "country",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "country_uri",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "related_spatial_object",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "same_as_dbpedia",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "same_as_geonames",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220ae003f71fd3058684e634c42728fc9b58d32ff260f35eb3d118167200897562e",
+    "path": "open-names/open-names.parquet",
+    "size": 94096341
+   },
+   "geometry_types": [
+    "POINT"
+   ],
+   "profiles": {
+    "local_type": [
+     [
+      "Postcode",
+      1743934
+     ],
+     [
+      "Named Road",
+      884116
+     ],
+     [
+      "Section Of Named Road",
+      101435
+     ],
+     [
+      "Woodland Or Forest",
+      98551
+     ],
+     [
+      "Hill Or Mountain",
+      37025
+     ],
+     [
+      "Primary Education",
+      20715
+     ],
+     [
+      "Other Landcover",
+      17693
+     ],
+     [
+      "Inland Water",
+      17603
+     ],
+     [
+      "Other Coastal Landform",
+      17292
+     ],
+     [
+      "Village",
+      15155
+     ],
+     [
+      "Hamlet",
+      12900
+     ],
+     [
+      "Suburban Area",
+      10876
+     ],
+     [
+      "Valley",
+      10851
+     ],
+     [
+      "Section Of Numbered Road",
+      5944
+     ],
+     [
+      "Numbered Road",
+      5161
+     ],
+     [
+      "Medical Care Accommodation",
+      3857
+     ],
+     [
+      "Bay",
+      3787
+     ],
+     [
+      "Secondary Education",
+      3527
+     ],
+     [
+      "Tidal Water",
+      3416
+     ],
+     [
+      "Railway Station",
+      3328
+     ],
+     [
+      "Island",
+      2939
+     ],
+     [
+      "Other Settlement",
+      2917
+     ],
+     [
+      "Wetland",
+      2899
+     ],
+     [
+      "Coastal Headland",
+      2838
+     ],
+     [
+      "Cirque Or Hollow",
+      2161
+     ],
+     [
+      "Special Needs Education",
+      1962
+     ],
+     [
+      "Beach",
+      1848
+     ],
+     [
+      "Cliff Or Slope",
+      1526
+     ],
+     [
+      "Town",
+      1355
+     ],
+     [
+      "Hospital",
+      1267
+     ],
+     [
+      "Electricity Production",
+      1225
+     ],
+     [
+      "Other Landform",
+      1208
+     ],
+     [
+      "Channel",
+      970
+     ],
+     [
+      "Non State Primary Education",
+      936
+     ],
+     [
+      "Further Education",
+      928
+     ],
+     [
+      "Higher or University Education",
+      752
+     ],
+     [
+      "Waterfall",
+      737
+     ],
+     [
+      "Further Education,Secondary Education",
+      441
+     ],
+     [
+      "Non State Secondary Education",
+      378
+     ],
+     [
+      "Bus Station",
+      323
+     ],
+     [
+      "Sea",
+      307
+     ],
+     [
+      "Spot Height",
+      300
+     ],
+     [
+      "Non State Primary Education,Non State Secondary Education",
+      279
+     ],
+     [
+      "Hospice",
+      271
+     ],
+     [
+      "Airfield",
+      257
+     ],
+     [
+      "Hill Or Mountain Ranges",
+      257
+     ],
+     [
+      "Harbour",
+      202
+     ],
+     [
+      "Road User Services",
+      196
+     ],
+     [
+      "Urban Greenspace",
+      162
+     ],
+     [
+      "Vehicular Ferry Terminal",
+      145
+     ],
+     [
+      "Primary Education,Secondary Education",
+      135
+     ],
+     [
+      "Railway",
+      129
+     ],
+     [
+      "Electricity Distribution",
+      102
+     ],
+     [
+      "Port Consisting of Docks and Nautical Berthing",
+      100
+     ],
+     [
+      "Further Education,Non State Primary Education,Non State Secondary Education",
+      90
+     ],
+     [
+      "Passenger Ferry Terminal",
+      88
+     ],
+     [
+      "Airport",
+      79
+     ],
+     [
+      "City",
+      71
+     ],
+     [
+      "Further Education,Higher or University Education",
+      66
+     ],
+     [
+      "Further Education,Non State Secondary Education",
+      65
+     ],
+     [
+      "Estuary",
+      54
+     ],
+     [
+      "Bus Station,Coach Station",
+      51
+     ],
+     [
+      "Gas Distribution or Storage",
+      51
+     ],
+     [
+      "Group Of Islands",
+      46
+     ],
+     [
+      "Further Education,Primary Education,Secondary Education",
+      24
+     ],
+     [
+      "Coach Station",
+      19
+     ],
+     [
+      "Tramway",
+      15
+     ],
+     [
+      "Helicopter Station",
+      14
+     ],
+     [
+      "Heliport",
+      10
+     ],
+     [
+      "Oil Distribution or Storage",
+      10
+     ],
+     [
+      "Oil Refining",
+      8
+     ],
+     [
+      "Oil Terminal",
+      7
+     ],
+     [
+      "Chemical Works",
+      6
+     ],
+     [
+      "Primary Education,Secondary Education,Special Needs Education",
+      3
+     ],
+     [
+      "Vehicular Rail Terminal",
+      1
+     ]
+    ],
+    "type": [
+     [
+      "other",
+      1781039
+     ],
+     [
+      "transportNetwork",
+      1001613
+     ],
+     [
+      "landcover",
+      121153
+     ],
+     [
+      "landform",
+      76443
+     ],
+     [
+      "populatedPlace",
+      43274
+     ],
+     [
+      "hydrography",
+      26874
+     ]
+    ]
+   },
+   "rows": 3050396
+  }
+ },
+ "licence_txt": "ORDNANCE SURVEY DATA LICENCE\nYour use of OS OpenData is subject to the terms at http://os.uk/opendata/licence.\nThe copyright acknowledgements to use for the attribution statement are:\nContains OS data \u00a9 Crown Copyright and database rights 2026.\nContains Royal Mail data \u00a9 Royal Mail copyright and database right 2026.\nContains National Statistics data \u00a9 Crown copyright and database right 2026",
+ "pmtiles": {
+  "checksum": "1220abc4b3b3f5b4cd72ca8ccdb9fc5b81625772dc2b5e021c1b84f177c5e2376dfa",
+  "fields": {
+   "open-names": [
+    "country",
+    "id",
+    "local_type",
+    "name1",
+    "type"
+   ]
+  },
+  "layers": [
+   "open-names"
+  ],
+  "maxzoom": 14,
+  "minzoom": 0,
+  "path": "open-names/open-names.pmtiles",
+  "size": 287852895
+ },
+ "product": "OpenNames",
+ "published": "2026-10-20T11:15:39Z",
+ "source": {
+  "file": "opname_gpkg_gb.zip",
+  "md5": "07d2f41ee34c6bef25802412650b01c7",
+  "size": 209544222,
+  "url": "https://api.os.uk/downloads/v1/products/OpenNames/downloads?area=GB&format=GeoPackage&redirect"
+ },
+ "version": "2026-10"
+}

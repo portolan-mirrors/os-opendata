@@ -1,0 +1,422 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "open-zoomstack",
+  "title": "OS Open Zoomstack",
+  "description": "[Ordnance Survey](https://www.ordnancesurvey.co.uk/products/open-data) OS Open Zoomstack, version 2026-12: oS's single basemap of Great Britain, from national level down to street detail, as GeoParquet layers and the vector tiles OS ships. Mirrored from the [OS Downloads API](https://api.os.uk/downloads/v1/products/OpenZoomstack) as one GeoParquet item per GeoPackage layer, with PMTiles, values unchanged, under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Read the [agent guide](AGENTS.md) before you query.",
+  "license": "OGL-UK-3.0",
+  "keywords": [
+    "Ordnance Survey",
+    "OS OpenData",
+    "Great Britain",
+    "United Kingdom",
+    "basemap",
+    "cartography",
+    "vector tiles",
+    "buildings",
+    "roads"
+  ],
+  "providers": [
+    {
+      "name": "Ordnance Survey",
+      "description": "Great Britain's national mapping agency. Produces and publishes OS OpenData through the OS Data Hub and the OS Downloads API.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.ordnancesurvey.co.uk/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts the OS OpenData downloads to GeoParquet, PMTiles and COG, writes the documentation and map styles, and hosts the mirror on Source Cooperative. Values are copied unchanged; see the processing notes.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/os-opendata",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "Contains OS data © Crown copyright and database right 2026.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -8.649924,
+          49.863142,
+          1.766548,
+          60.860837
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-01T11:05:21Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T07:39:25Z",
+  "os:version": "2026-12",
+  "os:release_date": "2026-12-01T11:05:21Z",
+  "os:update_frequency": "This product is updated every six months in June and December.",
+  "assets": {
+    "items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Item index (stac-geoparquet), one row per layer",
+      "description": "A derived copy of the item JSON, for querying the layer list with DuckDB; the item JSON is normative.",
+      "roles": [
+        "collection-mirror"
+      ],
+      "file:size": 16510,
+      "file:checksum": "12208350f9d2858171c906ddc0ff03aa40b40414ca1164893e00708560c1a761e32c"
+    },
+    "pmtiles": {
+      "href": "./open-zoomstack.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OS Open Zoomstack, PMTiles (zoom 0-14, 18 layers)",
+      "description": "OS's own vector tiles, converted to PMTiles unchanged. Tile layers: `airports` (name); `boundaries` (type); `buildings` (uuid); `contours` (height, type); `etl` (no attributes); `foreshore` (no attributes); `greenspaces` (type); `names` (name1, name1language, name2, name2language, type); `national_parks` (no attributes); `rail` (type); `railwaystations` (name, type); `roads` (level, name, number, type); `sea` (no attributes); `sites` (type); `surfacewater` (no attributes); `urban_areas` (no attributes); `waterlines` (type); `woodland` (no attributes). Query the GeoParquet for the rest.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 2614883093,
+      "file:checksum": "1220a1bd68020ad87f9a34a75417f8d335b2edfb9ebe9ec6f9c9fd49da03388c2c53",
+      "pmtiles:layers": [
+        "airports",
+        "boundaries",
+        "buildings",
+        "contours",
+        "etl",
+        "foreshore",
+        "greenspaces",
+        "names",
+        "national_parks",
+        "rail",
+        "railwaystations",
+        "roads",
+        "sea",
+        "sites",
+        "surfacewater",
+        "urban_areas",
+        "waterlines",
+        "woodland"
+      ]
+    },
+    "style-basemap": {
+      "href": "./styles/basemap.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "OS Open Zoomstack basemap",
+      "description": "A general basemap over the vector tiles OS ships: land, national parks, urban areas, greenspace filled by type (the legend), woodland, water, buildings, rail, roads, boundaries and settlement names.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 5867,
+      "file:checksum": "122003df53bde2ae31a8d6bf084e81b157125228ee4553da8f0ea3a7d27c78b70b09"
+    },
+    "style-roads": {
+      "href": "./styles/roads.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Road network emphasis",
+      "description": "The same basemap with roads drawn wider from low zoom, coloured by the tiles' road type, for reading the network.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 5868,
+      "file:checksum": "1220962ba42c9c7c27a1559859d04ba0631659a18c528881b39a1c3ca12eecd19a29"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "OS Open Zoomstack: default style over a light basemap",
+      "description": "Render of the default style over London: OS's tiles below zoom 6 hold only the sea.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 600732,
+      "file:checksum": "1220670a9a7e37d3f85f39717fc755c3dced0629651ef7476f952340b366bd47c53e"
+    },
+    "source": {
+      "href": "https://api.os.uk/downloads/v1/products/OpenZoomstack/downloads?area=GB&format=GeoPackage&redirect",
+      "type": "application/zip",
+      "title": "OS Downloads API: OS_Open_Zoomstack.zip (GeoPackage, GB, version 2026-12)",
+      "description": "The file this collection was converted from. The API redirects to a short-lived signed URL on OS's file store. The checksum is the API's md5.",
+      "roles": [
+        "source"
+      ],
+      "file:size": 4317333511,
+      "file:checksum": "d5011085728f7a0d1c59944ba68e36a91dd33a"
+    },
+    "source-tiles": {
+      "href": "https://api.os.uk/downloads/v1/products/OpenZoomstack/downloads?area=GB&format=Vector+Tiles&subformat=%28MBTiles%29&redirect",
+      "type": "application/vnd.mapbox-vector-tile",
+      "title": "OS Downloads API: OS_Open_Zoomstack.mbtiles (Vector Tiles, MBTiles, GB)",
+      "description": "OS's vector tiles, the source of the PMTiles here.",
+      "roles": [
+        "source"
+      ],
+      "file:size": 2860400640,
+      "file:checksum": "d50110a6f6c9306f2f8f0f3678b3fea98c3d37"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Ordnance Survey OpenData (Great Britain)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Ordnance Survey OpenData (Great Britain)"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/collection.json",
+      "type": "application/json",
+      "title": "OS Open Zoomstack"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/os-open-zoomstack",
+      "type": "text/html",
+      "title": "OS Open Zoomstack documentation on docs.os.uk (original source)"
+    },
+    {
+      "rel": "via",
+      "href": "https://api.os.uk/downloads/v1/products/OpenZoomstack",
+      "type": "application/json",
+      "title": "OS Downloads API product record for OpenZoomstack"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "type": "text/html",
+      "title": "Open Government Licence v3.0"
+    },
+    {
+      "rel": "license",
+      "href": "https://docs.os.uk/os-downloads/resources/site-resources/terms-and-conditions",
+      "type": "text/html",
+      "title": "OS Downloads terms and conditions (OS OpenData under the OGL)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./open-zoomstack.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OS Open Zoomstack, PMTiles (zoom 0-14, 18 layers)",
+      "pmtiles:layers": [
+        "airports",
+        "boundaries",
+        "buildings",
+        "contours",
+        "etl",
+        "foreshore",
+        "greenspaces",
+        "names",
+        "national_parks",
+        "rail",
+        "railwaystations",
+        "roads",
+        "sea",
+        "sites",
+        "surfacewater",
+        "urban_areas",
+        "waterlines",
+        "woodland"
+      ]
+    },
+    {
+      "rel": "item",
+      "href": "./airports/airports.json",
+      "type": "application/geo+json",
+      "title": "Airports (airports)"
+    },
+    {
+      "rel": "item",
+      "href": "./boundaries/boundaries.json",
+      "type": "application/geo+json",
+      "title": "Boundaries (boundaries)"
+    },
+    {
+      "rel": "item",
+      "href": "./contours/contours.json",
+      "type": "application/geo+json",
+      "title": "Contours (contours)"
+    },
+    {
+      "rel": "item",
+      "href": "./district_buildings/district_buildings.json",
+      "type": "application/geo+json",
+      "title": "District buildings (district_buildings)"
+    },
+    {
+      "rel": "item",
+      "href": "./etl/etl.json",
+      "type": "application/geo+json",
+      "title": "ETL (etl)"
+    },
+    {
+      "rel": "item",
+      "href": "./foreshore/foreshore.json",
+      "type": "application/geo+json",
+      "title": "Foreshore (foreshore)"
+    },
+    {
+      "rel": "item",
+      "href": "./greenspace/greenspace.json",
+      "type": "application/geo+json",
+      "title": "Greenspace (greenspace)"
+    },
+    {
+      "rel": "item",
+      "href": "./land/land.json",
+      "type": "application/geo+json",
+      "title": "Land (land)"
+    },
+    {
+      "rel": "item",
+      "href": "./local_buildings/local_buildings.json",
+      "type": "application/geo+json",
+      "title": "Local buildings (local_buildings)"
+    },
+    {
+      "rel": "item",
+      "href": "./names/names.json",
+      "type": "application/geo+json",
+      "title": "Names (names)"
+    },
+    {
+      "rel": "item",
+      "href": "./national_parks/national_parks.json",
+      "type": "application/geo+json",
+      "title": "National parks (national_parks)"
+    },
+    {
+      "rel": "item",
+      "href": "./rail/rail.json",
+      "type": "application/geo+json",
+      "title": "Rail (rail)"
+    },
+    {
+      "rel": "item",
+      "href": "./railway_stations/railway_stations.json",
+      "type": "application/geo+json",
+      "title": "Railway stations (railway_stations)"
+    },
+    {
+      "rel": "item",
+      "href": "./roads_local/roads_local.json",
+      "type": "application/geo+json",
+      "title": "Roads local (roads_local)"
+    },
+    {
+      "rel": "item",
+      "href": "./roads_national/roads_national.json",
+      "type": "application/geo+json",
+      "title": "Roads national (roads_national)"
+    },
+    {
+      "rel": "item",
+      "href": "./roads_regional/roads_regional.json",
+      "type": "application/geo+json",
+      "title": "Roads regional (roads_regional)"
+    },
+    {
+      "rel": "item",
+      "href": "./sites/sites.json",
+      "type": "application/geo+json",
+      "title": "Sites (sites)"
+    },
+    {
+      "rel": "item",
+      "href": "./surfacewater/surfacewater.json",
+      "type": "application/geo+json",
+      "title": "Surfacewater (surfacewater)"
+    },
+    {
+      "rel": "item",
+      "href": "./urban_areas/urban_areas.json",
+      "type": "application/geo+json",
+      "title": "Urban areas (urban_areas)"
+    },
+    {
+      "rel": "item",
+      "href": "./waterlines/waterlines.json",
+      "type": "application/geo+json",
+      "title": "Waterlines (waterlines)"
+    },
+    {
+      "rel": "item",
+      "href": "./woodland/woodland.json",
+      "type": "application/geo+json",
+      "title": "Woodland (woodland)"
+    },
+    {
+      "rel": "related",
+      "href": "../open-roads/collection.json",
+      "type": "application/json",
+      "title": "OS Open Roads"
+    },
+    {
+      "rel": "related",
+      "href": "../open-names/collection.json",
+      "type": "application/json",
+      "title": "OS Open Names"
+    },
+    {
+      "rel": "related",
+      "href": "../open-rivers/collection.json",
+      "type": "application/json",
+      "title": "OS Open Rivers"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/collection.json",
+      "type": "text/html",
+      "title": "OS Open Zoomstack in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/os-opendata",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/os-opendata/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/os-opendata",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ]
+}

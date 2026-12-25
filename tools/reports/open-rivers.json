@@ -1,0 +1,181 @@
+{
+ "built": "2026-12-25T08:04:22Z",
+ "collection": "open-rivers",
+ "layers": {
+  "hydro_node": {
+   "bbox": [
+    -7.524879,
+    49.974616,
+    1.756276,
+    60.825228
+   ],
+   "bbox_27700": [
+    64424.5,
+    13274.99,
+    655208.45,
+    1216427.5
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "hydro_node_category",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "12208cedcecf254c4b3edbc2f88c8caac97bcd6567e9927ff5dee7ba10def68e8037",
+    "path": "open-rivers/hydro_node/hydro_node.parquet",
+    "size": 8481252
+   },
+   "geometry_types": [
+    "POINT"
+   ],
+   "profiles": {
+    "hydro_node_category": [
+     [
+      "source",
+      71121
+     ],
+     [
+      "junction",
+      66991
+     ],
+     [
+      null,
+      54632
+     ],
+     [
+      "outlet",
+      5716
+     ]
+    ]
+   },
+   "rows": 198460
+  },
+  "watercourse_link": {
+   "bbox": [
+    -7.524879,
+    49.974616,
+    1.756276,
+    60.825228
+   ],
+   "bbox_27700": [
+    64394.06,
+    13274.99,
+    655208.45,
+    1216427.5
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "flow_direction",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "length",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "fictitious",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "form",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "watercourse_name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "watercourse_name_alternative",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "start_node",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "end_node",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220cef178f5579f438945ff172daa692bbd978a6bcb823462356d1c874436a19a0f",
+    "path": "open-rivers/watercourse_link/watercourse_link.parquet",
+    "size": 29017939
+   },
+   "geometry_types": [
+    "LINESTRING"
+   ],
+   "profiles": {
+    "form": [
+     [
+      "inlandRiver",
+      156209
+     ],
+     [
+      "lake",
+      24265
+     ],
+     [
+      "tidalRiver",
+      11728
+     ],
+     [
+      "canal",
+      1520
+     ]
+    ]
+   },
+   "rows": 193722
+  }
+ },
+ "licence_txt": "ORDNANCE SURVEY DATA LICENCE\nYour use of OS OpenData is subject to the terms at http://os.uk/opendata/licence.\nThe copyright acknowledgements to use for the attribution statement are:\nContains OS data \u00a9 Crown Copyright and database rights 2026.",
+ "pmtiles": {
+  "checksum": "1220e8f573ac9ce9118010c9e5981d980d548b95361e5cd29989431c6c8397cda8ab",
+  "fields": {
+   "hydro_node": [
+    "hydro_node_category",
+    "id"
+   ],
+   "watercourse_link": [
+    "flow_direction",
+    "form",
+    "id",
+    "watercourse_name"
+   ]
+  },
+  "layers": [
+   "hydro_node",
+   "watercourse_link"
+  ],
+  "maxzoom": 13,
+  "minzoom": 0,
+  "path": "open-rivers/open-rivers.pmtiles",
+  "size": 118855032
+ },
+ "product": "OpenRivers",
+ "published": "2026-10-27T13:43:29Z",
+ "source": {
+  "file": "oprvrs_gpkg_gb.zip",
+  "md5": "dd777b3f966fb814ae2352d9c2076cd4",
+  "size": 52461242,
+  "url": "https://api.os.uk/downloads/v1/products/OpenRivers/downloads?area=GB&format=GeoPackage&redirect"
+ },
+ "version": "2026-10"
+}

@@ -1,0 +1,59 @@
+{
+  "version": 8,
+  "name": "Names by type",
+  "metadata": {
+    "portolan:description": "Every named place coloured by its OS Open Names type. Points carry no legend in the data browser."
+  },
+  "sources": {
+    "open-names": {
+      "type": "vector",
+      "url": "pmtiles://../open-names.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 14,
+      "attribution": "Contains OS data © Crown Copyright and database rights 2026. Contains Royal Mail data © Royal Mail copyright and database right 2026. Contains National Statistics data © Crown copyright and database right 2026."
+    }
+  },
+  "layers": [
+    {
+      "id": "named-place",
+      "type": "circle",
+      "source": "open-names",
+      "source-layer": "open-names",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          "populatedPlace",
+          "#e41a1c",
+          "transportNetwork",
+          "#377eb8",
+          "hydrography",
+          "#00bcd4",
+          "landform",
+          "#a65628",
+          "landcover",
+          "#4daf4a",
+          "other",
+          "#bdbdbd",
+          "#999999"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.8,
+          14,
+          4
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+ "built": "2026-12-25T08:02:03Z",
+ "collection": "open-built-up-areas",
+ "layers": {
+  "os_open_built_up_areas": {
+   "bbox": [
+    -7.5095,
+    49.910214,
+    1.763227,
+    60.480482
+   ],
+   "bbox_27700": [
+    65275.0,
+    10000.0,
+    655625.0,
+    1177650.0
+   ],
+   "columns": [
+    {
+     "name": "gsscode",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name1_text",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name1_language",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name2_text",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name2_language",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "areahectares",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "geometry_area_m",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220585888c5622e42725a1011feb4ebc9c07edf520e1e8d8ffddff40644e987b6c0",
+    "path": "open-built-up-areas/os_open_built_up_areas/os_open_built_up_areas.parquet",
+    "size": 12387559
+   },
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "profiles": {
+    "name1_language": [
+     [
+      null,
+      8497
+     ],
+     [
+      "cym",
+      172
+     ],
+     [
+      "gla",
+      47
+     ]
+    ]
+   },
+   "rows": 8716
+  },
+  "os_open_built_up_extents": {
+   "bbox": [
+    -7.5095,
+    49.910214,
+    1.763227,
+    60.480482
+   ],
+   "bbox_27700": [
+    65275.0,
+    10000.0,
+    655625.0,
+    1177650.0
+   ],
+   "columns": [
+    {
+     "name": "relatedtogsscode",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name1_text",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name1_language",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name2_text",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name2_language",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "areahectares",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "geometry_area_m",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220e88b24e6743359887cc60c3cd3344432f7d9c3dc3fa709ca02f44dbc55ccdb1f",
+    "path": "open-built-up-areas/os_open_built_up_extents/os_open_built_up_extents.parquet",
+    "size": 19451316
+   },
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "profiles": {},
+   "rows": 8716
+  },
+  "os_open_non_built_up_extents": {
+   "bbox": [
+    -7.506172,
+    49.910887,
+    1.758406,
+    60.462597
+   ],
+   "bbox_27700": [
+    65450.0,
+    10075.0,
+    655250.0,
+    1175650.0
+   ],
+   "columns": [
+    {
+     "name": "relatedtogsscode",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name1_text",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name1_language",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name2_text",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name2_language",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "areahectares",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "geometry_area_m",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220b3064181d178efd8ad8e99edeaf23508bad83c143eb00de6f06c17b852372a0f",
+    "path": "open-built-up-areas/os_open_non_built_up_extents/os_open_non_built_up_extents.parquet",
+    "size": 7247099
+   },
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "profiles": {},
+   "rows": 8258
+  }
+ },
+ "licence_txt": "\ufeff\nORDNANCE SURVEY DATA LICENCE\nYour use of OS OpenData is subject to the terms at http://os.uk/opendata/licence\nContains Ordnance Survey data \u00a9 Crown copyright and database right 2026.",
+ "pmtiles": {
+  "checksum": "1220f61e2b7808ac158178c1b8e4920a1efdc0f8da1addbd2d0624c3697715efbe74",
+  "fields": {
+   "os_open_built_up_areas": [
+    "areahectares",
+    "gsscode",
+    "name1_language",
+    "name1_text"
+   ],
+   "os_open_built_up_extents": [
+    "areahectares",
+    "name1_language",
+    "name1_text",
+    "relatedtogsscode"
+   ],
+   "os_open_non_built_up_extents": [
+    "areahectares",
+    "name1_language",
+    "name1_text",
+    "relatedtogsscode"
+   ]
+  },
+  "layers": [
+   "os_open_built_up_areas",
+   "os_open_built_up_extents",
+   "os_open_non_built_up_extents"
+  ],
+  "maxzoom": 12,
+  "minzoom": 0,
+  "path": "open-built-up-areas/open-built-up-areas.pmtiles",
+  "size": 45525236
+ },
+ "product": "BuiltUpAreas",
+ "published": "2026-07-22T07:18:17Z",
+ "source": {
+  "file": "OS_Open_Built_Up_Areas_GeoPackage.zip",
+  "md5": "d3620702aa841625b3b557c676e295a5",
+  "size": 43627925,
+  "url": "https://api.os.uk/downloads/v1/products/BuiltUpAreas/downloads?area=GB&format=GeoPackage&redirect"
+ },
+ "version": "2026-04"
+}

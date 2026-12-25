@@ -1,0 +1,55 @@
+{
+  "version": 8,
+  "name": "Streets by street type",
+  "metadata": {
+    "portolan:description": "USRN street geometries coloured by street_type. Lines carry no legend in the data browser."
+  },
+  "sources": {
+    "open-usrn": {
+      "type": "vector",
+      "url": "pmtiles://../open-usrn.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 14,
+      "attribution": "Contains OS data © Crown Copyright and database rights 2026."
+    }
+  },
+  "layers": [
+    {
+      "id": "usrn",
+      "type": "line",
+      "source": "open-usrn",
+      "source-layer": "open-usrn",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "street_type"
+          ],
+          "Designated Street Name",
+          "#e41a1c",
+          "Officially Described Street",
+          "#377eb8",
+          "Numbered Street",
+          "#4daf4a",
+          "Unofficial Street Name",
+          "#984ea3",
+          "#999999"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.3,
+          14,
+          2.5
+        ]
+      }
+    }
+  ]
+}

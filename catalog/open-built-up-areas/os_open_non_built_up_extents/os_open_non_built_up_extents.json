@@ -1,0 +1,137 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "os_open_non_built_up_extents",
+  "collection": "open-built-up-areas",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -7.506172,
+          49.910887
+        ],
+        [
+          1.758406,
+          49.910887
+        ],
+        [
+          1.758406,
+          60.462597
+        ],
+        [
+          -7.506172,
+          60.462597
+        ],
+        [
+          -7.506172,
+          49.910887
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -7.506172,
+    49.910887,
+    1.758406,
+    60.462597
+  ],
+  "properties": {
+    "title": "OS Open Built Up Areas: Non built up extents (os_open_non_built_up_extents)",
+    "description": "The `os_open_non_built_up_extents` table of OS's OS Open Built Up Areas GeoPackage, version 2026-04, as GeoParquet in EPSG:27700 (MultiPolygon). OS: \"Notional polygons representing non-built up areas (for example, wooded strips, waterbodies, and roadside land) within the extent of a Built Up Area polygon, derived from a 25m x 25m grid of topographic data, and based on the classification of OS topographic area and land use features.\" ([source](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/os-open-built-up-areas/os-open-built-up-areas-technical-specification/feature-types/non-built-up-extents))",
+    "datetime": "2026-07-22T07:18:17Z",
+    "os:version": "2026-04",
+    "proj:code": "EPSG:27700",
+    "proj:bbox": [
+      65450.0,
+      10075.0,
+      655250.0,
+      1175650.0
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 8258,
+    "table:columns": [
+      {
+        "name": "relatedtogsscode",
+        "type": "string",
+        "description": "A reference to the GSS code for Built Up Areas provided by ONS and Scottish Government. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/os-open-built-up-areas/os-open-built-up-areas-technical-specification/feature-types/non-built-up-extents))"
+      },
+      {
+        "name": "name1_text",
+        "type": "string",
+        "description": "Name assigned to identify the feature. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/os-open-built-up-areas/os-open-built-up-areas-technical-specification/structured-data-types/nametype))"
+      },
+      {
+        "name": "name1_language",
+        "type": "string",
+        "description": "The language type associated with the name. The valid values are defined in the LanguageValue code list. Values: `cym`: ISO 639-2 code for Welsh language.; `eng`: ISO 639-2 code for English language.; `gla`: ISO 639-2 code for Gaelic; Scottish Gaelic language. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/os-open-built-up-areas/os-open-built-up-areas-technical-specification/structured-data-types/nametype))"
+      },
+      {
+        "name": "name2_text",
+        "type": "string",
+        "description": "Name assigned to identify the feature. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/os-open-built-up-areas/os-open-built-up-areas-technical-specification/structured-data-types/nametype))"
+      },
+      {
+        "name": "name2_language",
+        "type": "string",
+        "description": "The language type associated with the name. The valid values are defined in the LanguageValue code list. Values: `cym`: ISO 639-2 code for Welsh language.; `eng`: ISO 639-2 code for English language.; `gla`: ISO 639-2 code for Gaelic; Scottish Gaelic language. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/os-open-built-up-areas/os-open-built-up-areas-technical-specification/structured-data-types/nametype))"
+      },
+      {
+        "name": "areahectares",
+        "type": "float64",
+        "description": "The area of each Non Built Up Extent polygon in hectares. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/os-open-built-up-areas/os-open-built-up-areas-technical-specification/feature-types/non-built-up-extents))"
+      },
+      {
+        "name": "geometry_area_m",
+        "type": "float64",
+        "description": "Definition: The measured area of the geometry in square metres. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/os-open-built-up-areas/os-open-built-up-areas-technical-specification/structured-data-types/multisurfacewithareatype))"
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./os_open_non_built_up_extents.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Non built up extents, GeoParquet (EPSG:27700)",
+      "description": "Every row and column of OS's `os_open_non_built_up_extents` table, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 7247099,
+      "file:checksum": "1220b3064181d178efd8ad8e99edeaf23508bad83c143eb00de6f06c17b852372a0f",
+      "table:row_count": 8258
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-built-up-areas/os_open_non_built_up_extents/os_open_non_built_up_extents.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

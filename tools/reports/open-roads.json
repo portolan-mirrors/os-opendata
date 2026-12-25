@@ -1,0 +1,329 @@
+{
+ "built": "2026-12-25T08:41:56Z",
+ "collection": "open-roads",
+ "layers": {
+  "motorway_junction": {
+   "bbox": [
+    -4.556252,
+    50.680518,
+    1.155486,
+    56.384512
+   ],
+   "bbox_27700": [
+    240371.15,
+    87858.46,
+    621043.67,
+    722244.73
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "junction_number",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "122015bb17bd8c0a2463ee686453573ceb7a056c4ee090f997ffb6fdcb63f2c21ae7",
+    "path": "open-roads/motorway_junction/motorway_junction.parquet",
+    "size": 35410
+   },
+   "geometry_types": [
+    "POINT"
+   ],
+   "profiles": {},
+   "rows": 668
+  },
+  "road_link": {
+   "bbox": [
+    -8.58618,
+    49.890912,
+    1.762311,
+    60.827676
+   ],
+   "bbox_27700": [
+    9123.0,
+    8045.93,
+    655563.0,
+    1216649.0
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "fictitious",
+     "type": "BOOLEAN"
+    },
+    {
+     "name": "road_classification",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "road_function",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "form_of_way",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "road_classification_number",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name_1",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name_1_lang",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name_2",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name_2_lang",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "road_structure",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "length",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "length_uom",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "loop",
+     "type": "BOOLEAN"
+    },
+    {
+     "name": "primary_route",
+     "type": "BOOLEAN"
+    },
+    {
+     "name": "trunk_road",
+     "type": "BOOLEAN"
+    },
+    {
+     "name": "start_node",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "end_node",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "road_number_toid",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "road_name_toid",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "122021f3ab7a87138fc37863a694140daa0331b487719adfdacaa74a75fc77bdc13d",
+    "path": "open-roads/road_link/road_link.parquet",
+    "size": 413080351
+   },
+   "geometry_types": [
+    "LINESTRING"
+   ],
+   "profiles": {
+    "form_of_way": [
+     [
+      "Single Carriageway",
+      3831349
+     ],
+     [
+      "Collapsed Dual Carriageway",
+      57383
+     ],
+     [
+      "Roundabout",
+      56912
+     ],
+     [
+      "Slip Road",
+      21344
+     ],
+     [
+      "Dual Carriageway",
+      10320
+     ],
+     [
+      "Shared Use Carriageway",
+      3262
+     ],
+     [
+      "Guided Busway",
+      155
+     ]
+    ],
+    "road_classification": [
+     [
+      "Unclassified",
+      1855206
+     ],
+     [
+      "Unknown",
+      897190
+     ],
+     [
+      "Not Classified",
+      411715
+     ],
+     [
+      "Classified Unnumbered",
+      353041
+     ],
+     [
+      "A Road",
+      291728
+     ],
+     [
+      "B Road",
+      164667
+     ],
+     [
+      "Motorway",
+      7178
+     ]
+    ],
+    "road_function": [
+     [
+      "Local Road",
+      1745638
+     ],
+     [
+      "Restricted Local Access Road",
+      894798
+     ],
+     [
+      "Minor Road",
+      694092
+     ],
+     [
+      "A Road",
+      291725
+     ],
+     [
+      "B Road",
+      164665
+     ],
+     [
+      "Secondary Access Road",
+      134486
+     ],
+     [
+      "Local Access Road",
+      48143
+     ],
+     [
+      "Motorway",
+      7178
+     ]
+    ]
+   },
+   "rows": 3980725
+  },
+  "road_node": {
+   "bbox": [
+    -8.584537,
+    49.891062,
+    1.762169,
+    60.827676
+   ],
+   "bbox_27700": [
+    9242.0,
+    8064.94,
+    655550.0,
+    1216649.0
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "form_of_road_node",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "12209764acb6ed190286068219f94a25a74fc7e444149c9c5fe3e77387441706fcf6",
+    "path": "open-roads/road_node/road_node.parquet",
+    "size": 135755990
+   },
+   "geometry_types": [
+    "POINT"
+   ],
+   "profiles": {},
+   "rows": 3364565
+  }
+ },
+ "licence_txt": "ORDNANCE SURVEY DATA LICENCE\nYour use of OS OpenData is subject to the terms at http://os.uk/opendata/licence.\nThe copyright acknowledgements to use for the attribution statement are:\nContains OS data \u00a9 Crown Copyright and database rights 2026.",
+ "pmtiles": {
+  "checksum": "1220503cf7d3c1fda2682ae9c533db16d45b50f8b4bc735607afc78c858296eaa7f4",
+  "fields": {
+   "motorway_junction": [
+    "id",
+    "junction_number"
+   ],
+   "road_link": [
+    "form_of_way",
+    "id",
+    "name_1",
+    "primary_route",
+    "road_classification",
+    "road_classification_number",
+    "road_function",
+    "trunk_road"
+   ],
+   "road_node": [
+    "form_of_road_node",
+    "id"
+   ]
+  },
+  "layers": [
+   "motorway_junction",
+   "road_link",
+   "road_node"
+  ],
+  "maxzoom": 14,
+  "minzoom": 0,
+  "path": "open-roads/open-roads.pmtiles",
+  "size": 997870229
+ },
+ "product": "OpenRoads",
+ "published": "2026-10-26T09:58:46Z",
+ "source": {
+  "file": "oproad_gpkg_gb.zip",
+  "md5": "0c7a04d0698268aeda5a717444f646d8",
+  "size": 1010630367,
+  "url": "https://api.os.uk/downloads/v1/products/OpenRoads/downloads?area=GB&format=GeoPackage&redirect"
+ },
+ "version": "2026-10"
+}

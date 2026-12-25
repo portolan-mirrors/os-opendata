@@ -1,0 +1,283 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "open-roads",
+  "title": "OS Open Roads",
+  "description": "[Ordnance Survey](https://www.ordnancesurvey.co.uk/products/open-data) OS Open Roads, version 2026-10: the road network of Great Britain as connected links and nodes, from motorways to country lanes. Mirrored from the [OS Downloads API](https://api.os.uk/downloads/v1/products/OpenRoads) as one GeoParquet item per GeoPackage layer, with PMTiles, values unchanged, under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Read the [agent guide](AGENTS.md) before you query.",
+  "license": "OGL-UK-3.0",
+  "keywords": [
+    "Ordnance Survey",
+    "OS OpenData",
+    "Great Britain",
+    "United Kingdom",
+    "roads",
+    "transport",
+    "network",
+    "routing"
+  ],
+  "providers": [
+    {
+      "name": "Ordnance Survey",
+      "description": "Great Britain's national mapping agency. Produces and publishes OS OpenData through the OS Data Hub and the OS Downloads API.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.ordnancesurvey.co.uk/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts the OS OpenData downloads to GeoParquet, PMTiles and COG, writes the documentation and map styles, and hosts the mirror on Source Cooperative. Values are copied unchanged; see the processing notes.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/os-opendata",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "Contains OS data © Crown Copyright and database rights 2026.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -8.58618,
+          49.890912,
+          1.762311,
+          60.827676
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-10-26T09:58:46Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T08:41:56Z",
+  "os:version": "2026-10",
+  "os:release_date": "2026-10-26T09:58:46Z",
+  "os:update_frequency": "This product is updated every six months in April and October.",
+  "assets": {
+    "items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Item index (stac-geoparquet), one row per layer",
+      "description": "A derived copy of the item JSON, for querying the layer list with DuckDB; the item JSON is normative.",
+      "roles": [
+        "collection-mirror"
+      ],
+      "file:size": 12835,
+      "file:checksum": "12207b60e0e5d7cd60e1c1b3fccd60b84391c7193c5f096d5afd90ab6a78998cc400"
+    },
+    "pmtiles": {
+      "href": "./open-roads.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OS Open Roads, PMTiles (zoom 0-14, 3 layers)",
+      "description": "Vector tiles for the styles. Tile layers and their columns: `motorway_junction` (id, junction_number); `road_link` (form_of_way, id, name_1, primary_route, road_classification, road_classification_number, road_function, trunk_road); `road_node` (form_of_road_node, id). Query the GeoParquet for the rest.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 997870229,
+      "file:checksum": "1220503cf7d3c1fda2682ae9c533db16d45b50f8b4bc735607afc78c858296eaa7f4",
+      "pmtiles:layers": [
+        "motorway_junction",
+        "road_link",
+        "road_node"
+      ]
+    },
+    "style-road-classification": {
+      "href": "./styles/road-classification.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Roads by classification",
+      "description": "Road links coloured by road_classification: motorways in blue, A roads green, B roads orange, then the unnumbered classes. Main roads draw from zoom 0, B roads from 8, the rest from 11. Lines carry no legend in the data browser.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2628,
+      "file:checksum": "1220e19b93c64c4dbd440da2f6e06e988de41921f5e1dc21bdef6a7a63bd71d1413a"
+    },
+    "style-road-function": {
+      "href": "./styles/road-function.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Roads by function",
+      "description": "Road links coloured by road_function, OS's description of the road's role in the network.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2544,
+      "file:checksum": "122088844430ace690027f392d79d148f3e1818cdd4e3e53eccbe1c65414e258f78a"
+    },
+    "style-form-of-way": {
+      "href": "./styles/form-of-way.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Roads by form of way",
+      "description": "Road links coloured by form_of_way: carriageway type, slip roads and roundabouts.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2510,
+      "file:checksum": "122072d6d274cadf85a4bc5cb496788a14306ab710bf07b54e148025f9a70cd5d648"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "OS Open Roads: default style over a light basemap",
+      "description": "Render of the default style at the collection's full extent.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 284096,
+      "file:checksum": "1220ab02123e74f3b447ffa5664fb6dc9c26b8ba42b7793366860f2eea2fede294ab"
+    },
+    "source": {
+      "href": "https://api.os.uk/downloads/v1/products/OpenRoads/downloads?area=GB&format=GeoPackage&redirect",
+      "type": "application/zip",
+      "title": "OS Downloads API: oproad_gpkg_gb.zip (GeoPackage, GB, version 2026-10)",
+      "description": "The file this collection was converted from. The API redirects to a short-lived signed URL on OS's file store. The checksum is the API's md5.",
+      "roles": [
+        "source"
+      ],
+      "file:size": 1010630367,
+      "file:checksum": "d501100c7a04d0698268aeda5a717444f646d8"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Ordnance Survey OpenData (Great Britain)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Ordnance Survey OpenData (Great Britain)"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-roads/collection.json",
+      "type": "application/json",
+      "title": "OS Open Roads"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://docs.os.uk/os-downloads/products/transport-network-portfolio/os-open-roads",
+      "type": "text/html",
+      "title": "OS Open Roads documentation on docs.os.uk (original source)"
+    },
+    {
+      "rel": "via",
+      "href": "https://api.os.uk/downloads/v1/products/OpenRoads",
+      "type": "application/json",
+      "title": "OS Downloads API product record for OpenRoads"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "type": "text/html",
+      "title": "Open Government Licence v3.0"
+    },
+    {
+      "rel": "license",
+      "href": "https://docs.os.uk/os-downloads/resources/site-resources/terms-and-conditions",
+      "type": "text/html",
+      "title": "OS Downloads terms and conditions (OS OpenData under the OGL)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./open-roads.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OS Open Roads, PMTiles (zoom 0-14, 3 layers)",
+      "pmtiles:layers": [
+        "motorway_junction",
+        "road_link",
+        "road_node"
+      ]
+    },
+    {
+      "rel": "item",
+      "href": "./motorway_junction/motorway_junction.json",
+      "type": "application/geo+json",
+      "title": "Motorway junction (motorway_junction)"
+    },
+    {
+      "rel": "item",
+      "href": "./road_link/road_link.json",
+      "type": "application/geo+json",
+      "title": "Road link (road_link)"
+    },
+    {
+      "rel": "item",
+      "href": "./road_node/road_node.json",
+      "type": "application/geo+json",
+      "title": "Road node (road_node)"
+    },
+    {
+      "rel": "related",
+      "href": "../open-usrn/collection.json",
+      "type": "application/json",
+      "title": "OS Open USRN"
+    },
+    {
+      "rel": "related",
+      "href": "../open-names/collection.json",
+      "type": "application/json",
+      "title": "OS Open Names"
+    },
+    {
+      "rel": "related",
+      "href": "../open-zoomstack/collection.json",
+      "type": "application/json",
+      "title": "OS Open Zoomstack"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/open-roads/collection.json",
+      "type": "text/html",
+      "title": "OS Open Roads in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/os-opendata",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/os-opendata/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/os-opendata",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/raster/v2.0.0/schema.json"
+  ],
+  "id": "terrain-50",
+  "title": "OS Terrain 50",
+  "description": "[Ordnance Survey](https://www.ordnancesurvey.co.uk/products/open-data) OS Terrain 50, version 2026-07: a 50 m digital terrain model of Great Britain, as one cloud-optimised GeoTIFF. Mirrored from the [OS Downloads API](https://api.os.uk/downloads/v1/products/Terrain50) as one COG, values unchanged, under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Read the [agent guide](AGENTS.md) before you query.",
+  "license": "OGL-UK-3.0",
+  "keywords": [
+    "Ordnance Survey",
+    "OS OpenData",
+    "Great Britain",
+    "United Kingdom",
+    "elevation",
+    "DTM",
+    "terrain",
+    "height",
+    "COG"
+  ],
+  "providers": [
+    {
+      "name": "Ordnance Survey",
+      "description": "Great Britain's national mapping agency. Produces and publishes OS OpenData through the OS Data Hub and the OS Downloads API.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.ordnancesurvey.co.uk/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts the OS OpenData downloads to GeoParquet, PMTiles and COG, writes the documentation and map styles, and hosts the mirror on Source Cooperative. Values are copied unchanged; see the processing notes.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/os-opendata",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "Contains OS data © Crown copyright and database right 2026.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -9.350498,
+          49.766807,
+          2.788161,
+          60.952529
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-07-01T09:43:33Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T07:03:01Z",
+  "os:version": "2026-07",
+  "os:release_date": "2026-07-01T09:43:33Z",
+  "os:update_frequency": "This product is updated annually in July.",
+  "assets": {
+    "data": {
+      "href": "./terrain-50.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "OS Terrain 50 grid, 50 m, one COG (EPSG:27700)",
+      "description": "Every OS Terrain 50 ASCII grid tile mosaicked into one float32 COG in British National Grid. Heights in metres above Ordnance Datum Newlyn; -9999 where no OS tile covers the cell.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 237694048,
+      "file:checksum": "1220ade7aa347e00d488fcaae4c7777b3cb066ff827c1ec292e5d551cf3ba45d63b0",
+      "proj:code": "EPSG:27700",
+      "proj:shape": [
+        24600,
+        13200
+      ],
+      "proj:transform": [
+        50.0,
+        0.0,
+        0.0,
+        0.0,
+        -50.0,
+        1230000.0
+      ],
+      "proj:bbox": [
+        0.0,
+        0.0,
+        660000.0,
+        1230000.0
+      ],
+      "bands": [
+        {
+          "name": "height",
+          "description": "Height above Ordnance Datum Newlyn",
+          "data_type": "float32",
+          "nodata": -9999.0,
+          "unit": "m",
+          "statistics": {
+            "maximum": 1345.1,
+            "mean": 130.349,
+            "minimum": -134.9,
+            "stddev": 156.195
+          },
+          "raster:spatial_resolution": 50,
+          "raster:sampling": "point"
+        }
+      ]
+    },
+    "overview-relief": {
+      "href": "./overview-relief.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "OS Terrain 50 colour relief, about 76 m, Web Mercator (built by this mirror)",
+      "description": "An RGBA (four-band, 8-bit) colour relief image of the grid for maps; the styles draw it. Its pixels are display values, not heights: use the data COG for analysis.",
+      "roles": [
+        "overview",
+        "visual"
+      ],
+      "datetime": "2026-07-01T09:43:33Z",
+      "file:size": 117427541,
+      "file:checksum": "122080372d6f115e7a79419378a1c6050758472de2151cdbb919f3c835f4be837630",
+      "proj:code": "EPSG:3857"
+    },
+    "overview-hillshade": {
+      "href": "./overview-hillshade.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "OS Terrain 50 hillshade, about 76 m, Web Mercator (built by this mirror)",
+      "description": "A single-band 8-bit greyscale hillshade image of the grid for maps; the styles draw it. Its pixels are display values, not heights: use the data COG for analysis.",
+      "roles": [
+        "overview",
+        "visual"
+      ],
+      "datetime": "2026-07-01T09:43:33Z",
+      "file:size": 102326133,
+      "file:checksum": "1220211a8c9b11f213a6ee1a5d08b138aa0173a032e5e61ff0a314d18b063de05d66",
+      "proj:code": "EPSG:3857"
+    },
+    "style-relief": {
+      "href": "./styles/relief.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Elevation colour relief",
+      "description": "Colour relief of OS Terrain 50 from the RGBA overview COG (overview-relief.tif, about 76 m in Web Mercator): blue at or below 0 m, greens to browns up to 900 m, greys and white to 1,345 m. Needs maplibre-cog-protocol for cog:// sources.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 868,
+      "file:checksum": "122008058bdc69ef792b3bacd9ba43b4cb43d2a103f46eaf77fc758a79a47e0fc2d4"
+    },
+    "style-hillshade": {
+      "href": "./styles/hillshade.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Hillshade",
+      "description": "Multidirectional hillshade of OS Terrain 50 from the overview COG (overview-hillshade.tif). Needs maplibre-cog-protocol for cog:// sources.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 760,
+      "file:checksum": "12203fb666cde1da92cbff6f3a1be76cce741e417b28397da9aca3b150b73ac6a72d"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "OS Terrain 50: the colour relief overview",
+      "description": "The colour relief overview at the collection's full extent, on white.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 113699,
+      "file:checksum": "12200df8ff82b827dbe2ac8189376980f002fac7ec2ee58593aa5cbebf9118436bce"
+    },
+    "source": {
+      "href": "https://api.os.uk/downloads/v1/products/Terrain50/downloads?area=GB&format=ASCII+Grid+and+GML+%28Grid%29&redirect",
+      "type": "application/zip",
+      "title": "OS Downloads API: terr50_gagg_gb.zip (ASCII Grid and GML (Grid), GB, version 2026-07)",
+      "description": "The file this collection was converted from. The API redirects to a short-lived signed URL on OS's file store. The checksum is the API's md5.",
+      "roles": [
+        "source"
+      ],
+      "file:size": 161706566,
+      "file:checksum": "d50110feba9008db55cdcb5c5e5b7896e3428b"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Ordnance Survey OpenData (Great Britain)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Ordnance Survey OpenData (Great Britain)"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/terrain-50/collection.json",
+      "type": "application/json",
+      "title": "OS Terrain 50"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://docs.os.uk/os-downloads/products/land-and-terrain-portfolio/os-terrain-50",
+      "type": "text/html",
+      "title": "OS Terrain 50 documentation on docs.os.uk (original source)"
+    },
+    {
+      "rel": "via",
+      "href": "https://api.os.uk/downloads/v1/products/Terrain50",
+      "type": "application/json",
+      "title": "OS Downloads API product record for Terrain50"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "type": "text/html",
+      "title": "Open Government Licence v3.0"
+    },
+    {
+      "rel": "license",
+      "href": "https://docs.os.uk/os-downloads/resources/site-resources/terms-and-conditions",
+      "type": "text/html",
+      "title": "OS Downloads terms and conditions (OS OpenData under the OGL)"
+    },
+    {
+      "rel": "related",
+      "href": "../open-rivers/collection.json",
+      "type": "application/json",
+      "title": "OS Open Rivers"
+    },
+    {
+      "rel": "related",
+      "href": "../open-zoomstack/collection.json",
+      "type": "application/json",
+      "title": "OS Open Zoomstack"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/terrain-50/collection.json",
+      "type": "text/html",
+      "title": "OS Terrain 50 in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/os-opendata",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/os-opendata/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/os-opendata",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ]
+}

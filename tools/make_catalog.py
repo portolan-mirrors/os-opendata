@@ -138,12 +138,17 @@ def attribution(report: dict) -> str:
     Terrain 50's file has only "© Crown copyright and database right 2026.";
     OS's general statement, "Contains OS data © Crown copyright and database
     right (year)" (OS product support FAQ), is used there by prefixing
-    "Contains OS data".
+    "Contains OS data", and in full, with the release year, for a product
+    whose zip has no licence.txt (Open Zoomstack).
     """
     lines = [ln.strip() for ln in report["licence_txt"].splitlines()
              if ln.strip().startswith(("Contains", "\u00a9"))]
     if not lines:
-        raise SystemExit(f"{report['collection']}: no attribution line in licence.txt")
+        # Zoomstack's zip holds only the GeoPackage. OS's general statement,
+        # with the year of the release.
+        if report["licence_txt"].strip():
+            raise SystemExit(f"{report['collection']}: no attribution line in licence.txt")
+        return f"Contains OS data \u00a9 Crown copyright and database right {report['version'][:4]}."
     lines = [("Contains OS data " + ln) if ln.startswith("\u00a9") else ln for ln in lines]
     return " ".join(ln if ln.endswith(".") else ln + "." for ln in lines)
 
@@ -180,9 +185,12 @@ def bbox_polygon(b: list[float]) -> dict:
 OS_DOCS = json.loads((ROOT / "tools" / "os_docs.json").read_text())
 
 ZOOMSTACK_COLS = {
-    "type": "Feature type as OS classifies it in this layer (OS lists the values per layer on "
-            "the [list of layers](https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/"
-            "os-open-zoomstack/os-open-zoomstack-technical-specification/list-of-layers) page).",
+    "id": "Feature number in this layer of OS's GeoPackage. OS does not document it, so do "
+          "not rely on it across releases.",
+    "type": "Feature type as OS classifies it in this layer. OS publishes no code list for it; "
+            "the layer is described on the [list of layers](https://docs.os.uk/os-downloads/"
+            "products/maps-and-imagery-portfolio/os-open-zoomstack/"
+            "os-open-zoomstack-technical-specification/list-of-layers) page.",
     "name": "Name of the feature.",
     "number": "Road number, for example A30.",
     "level": "Integer OS gives roads for drawing order; OS does not define its values.",
@@ -231,6 +239,49 @@ def describe(pid: str, layer: str, col: str, rtype: str) -> str:
     if pid == "OpenZoomstack" and col in ZOOMSTACK_COLS:
         return ZOOMSTACK_COLS[col]
     raise SystemExit(f"{pid}/{layer}: no description for column {col}")
+
+
+# OS's own description of each layer, where its docs give one: Zoomstack's
+# list of layers and the Built Up Areas feature types. Keys are OS's names.
+LAYER_DOC_NAMES = {
+    "OpenZoomstack": {
+        "airports": "Airports", "boundaries": "Boundaries", "contours": "Contours",
+        "district_buildings": "Building", "local_buildings": "Building", "etl": "ETL",
+        "foreshore": "Foreshore", "greenspace": "Greenspace", "land": "Land", "names": "Names",
+        "national_parks": "National Parks", "rail": "Rail", "railway_stations": "Railway Stations",
+        "roads_local": "Roads", "roads_national": "Roads", "roads_regional": "Roads",
+        "sites": "Sites", "surfacewater": "Surface Water", "urban_areas": "Urban Areas",
+        "waterlines": "Waterlines", "woodland": "Woodland"},
+    "BuiltUpAreas": {
+        "os_open_built_up_areas": "Built Up Areas", "os_open_built_up_extents": "Built Up Extents",
+        "os_open_non_built_up_extents": "Non Built Up Extents"},
+}
+
+
+def layer_title(layer: str) -> str:
+    """OS's table name as words: 'westminster_const' -> 'Westminster const'."""
+    words = layer.removeprefix("boundary_line_").removeprefix("os_open_").split("_")
+    out = " ".join(LAYER_WORDS.get(w, w) for w in words)
+    return out[0].upper() + out[1:]
+
+
+LAYER_WORDS = {"const": "constituencies", "etl": "ETL", "london": "London",
+               "england": "England", "english": "English", "scotland": "Scotland",
+               "wales": "Wales", "european": "European"}
+
+
+def layer_doc(pid: str, layer: str) -> str:
+    """' OS: "..." ([source](url))' for a layer OS describes, else ''."""
+    name = LAYER_DOC_NAMES.get(pid, {}).get(layer)
+    if not name:
+        return ""
+    prod = OS_DOCS["products"][pid]
+    if "layer_descriptions" in prod:
+        quote, url = prod["layer_descriptions"]["rows"][name], prod["layer_descriptions"]["url"]
+    else:
+        entry = prod["feature_descriptions"][name]
+        quote, url = entry["quote"], entry["url"]
+    return f' OS: "{quote.strip()}" ([source]({url}))'
 
 
 def table_columns(pid: str, layer: str, rep_layer: dict) -> list[dict]:
@@ -375,6 +426,7 @@ def build_collection(pid: str, spec: dict, rep: dict, data_dir: Path | None) -> 
                 "description": f"{form} of the grid for maps; the styles draw it. Its pixels "
                                "are display values, not heights: use the data COG for analysis.",
                 "roles": ["overview", "visual"],
+                "datetime": release,
                 **rinfo(rep["overviews"][kind]),
                 "proj:code": "EPSG:3857",
             }
@@ -405,6 +457,7 @@ def build_collection(pid: str, spec: dict, rep: dict, data_dir: Path | None) -> 
             item_paths = []
             for layer, lay in layers.items():
                 ipath = cdir / layer / f"{layer}.json"
+                human = layer_title(layer)
                 item = {
                     "type": "Feature",
                     "stac_version": "1.1.0",
@@ -414,10 +467,10 @@ def build_collection(pid: str, spec: dict, rep: dict, data_dir: Path | None) -> 
                     "geometry": bbox_polygon(lay["bbox"]),
                     "bbox": lay["bbox"],
                     "properties": {
-                        "title": f"{title}: {layer}",
+                        "title": f"{title}: {human} ({layer})",
                         "description": f"The `{layer}` table of OS's {title} GeoPackage, "
                                        f"version {rep['version']}, as GeoParquet in EPSG:27700 "
-                                       f"({gtypes(lay)}).",
+                                       f"({gtypes(lay)})." + layer_doc(pid, layer),
                         "datetime": release,
                         "os:version": rep["version"],
                         "proj:code": "EPSG:27700",
@@ -429,7 +482,10 @@ def build_collection(pid: str, spec: dict, rep: dict, data_dir: Path | None) -> 
                     "assets": {"data": {
                         "href": f"./{layer}.parquet",
                         "type": "application/vnd.apache.parquet",
-                        "title": f"{layer}, GeoParquet (EPSG:27700)",
+                        "title": f"{human}, GeoParquet (EPSG:27700)",
+                        "description": f"Every row and column of OS's `{layer}` table, "
+                                       "Hilbert-sorted, with a bbox covering column, in "
+                                       "British National Grid.",
                         "roles": ["data"],
                         **rinfo(lay["file"]),
                         "table:row_count": lay["rows"],
@@ -446,7 +502,8 @@ def build_collection(pid: str, spec: dict, rep: dict, data_dir: Path | None) -> 
                 dump(ipath, item)
                 item_paths.append(ipath)
                 item_links.append({"rel": "item", "href": f"./{layer}/{layer}.json",
-                                   "type": "application/geo+json", "title": layer})
+                                   "type": "application/geo+json",
+                                   "title": f"{human} ({layer})"})
             ip = data_dir / cid / "items.parquet" if data_dir and cid in ONLY else None
             if ip is not None:
                 write_items_parquet(item_paths, ip)
@@ -497,10 +554,20 @@ def build_collection(pid: str, spec: dict, rep: dict, data_dir: Path | None) -> 
                 "file:size": f["size"], "file:checksum": f["checksum"]}
     assets.update(style_assets(cid, cdir, attrib))
     if (cdir / "thumbnail.png").exists():
+        if spec["kind"] == "terrain":
+            ttitle = f"{title}: the colour relief overview"
+            tdesc = "The colour relief overview at the collection's full extent, on white."
+        elif cid == "open-zoomstack":
+            ttitle = f"{title}: default style over a light basemap"
+            tdesc = ("Render of the default style over London: OS's tiles below zoom 6 hold "
+                     "only the sea.")
+        else:
+            ttitle = f"{title}: default style over a light basemap"
+            tdesc = "Render of the default style at the collection's full extent."
         assets["thumbnail"] = {
             "href": "./thumbnail.png", "type": "image/png",
-            "title": f"{title}: default style over a light basemap",
-            "description": "Render of the default style at the collection's full extent.",
+            "title": ttitle,
+            "description": tdesc,
             "roles": ["thumbnail"], **finfo(cdir / "thumbnail.png")}
     src = rep["source"]
     assets["source"] = {
@@ -510,14 +577,14 @@ def build_collection(pid: str, spec: dict, rep: dict, data_dir: Path | None) -> 
         "description": "The file this collection was converted from. The API redirects to a "
                        "short-lived signed URL on OS's file store. The checksum is the API's md5.",
         "roles": ["source"], "file:size": src["size"],
-        "file:checksum": "d510" + src["md5"]}
+        "file:checksum": "d50110" + src["md5"]}
     if "source_extra" in rep:
         sx = rep["source_extra"]
         assets["source-tiles"] = {
             "href": sx["url"], "type": "application/vnd.mapbox-vector-tile",
             "title": f"OS Downloads API: {sx['file']} (Vector Tiles, MBTiles, GB)",
             "description": "OS's vector tiles, the source of the PMTiles here.",
-            "roles": ["source"], "file:size": sx["size"], "file:checksum": "d510" + sx["md5"]}
+            "roles": ["source"], "file:size": sx["size"], "file:checksum": "d50110" + sx["md5"]}
 
     related = [{"rel": "related", "href": f"../{o}/collection.json", "type": "application/json",
                 "title": PRODUCTS_BY_CID[o]["title"]} for o in t["related"]]

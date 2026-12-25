@@ -1,0 +1,177 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "greater_london_const",
+  "collection": "boundary-line",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -0.510326,
+          51.286792
+        ],
+        [
+          0.334016,
+          51.286792
+        ],
+        [
+          0.334016,
+          51.691873
+        ],
+        [
+          -0.510326,
+          51.691873
+        ],
+        [
+          -0.510326,
+          51.286792
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -0.510326,
+    51.286792,
+    0.334016,
+    51.691873
+  ],
+  "properties": {
+    "title": "Boundary-Line: Greater London constituencies (greater_london_const)",
+    "description": "The `greater_london_const` table of OS's Boundary-Line GeoPackage, version 2026-10, as GeoParquet in EPSG:27700 (MultiPolygon).",
+    "datetime": "2026-10-01T09:47:18Z",
+    "os:version": "2026-10",
+    "proj:code": "EPSG:27700",
+    "proj:bbox": [
+      503571.5,
+      155854.3,
+      561957.4962,
+      200933.6227
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 14,
+    "table:columns": [
+      {
+        "name": "Name",
+        "type": "string",
+        "description": "Name of the administrative area. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb))"
+      },
+      {
+        "name": "Area_Code",
+        "type": "string",
+        "description": "A code describing the level. Values: `CED`: County Electoral Division; `CPC NCP`: Parish; `CTY GLA`: County; `DIS LBO MTD UTA`: District Borough Unitary Region; `DIW LBW MTW UTW`: District Borough Unitary Ward; `ER`: English Region; `LAC`: Greater London Authority Assembly Constituency; `SPC`: Scottish Parliament Constituency; `SPE`: Scottish Parliament Electoral Region; `UTE`: Unitary Authority Electoral Division; `WMC`: Westminster Constituency; `WPC`: Welsh Parliament Constituency; `WPE`: Welsh Parliament Electoral Region ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb))"
+      },
+      {
+        "name": "Area_Description",
+        "type": "string",
+        "description": "Full name of the Area_Code. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb))"
+      },
+      {
+        "name": "File_Name",
+        "type": "string",
+        "description": "Name of the Principal Area which the boundary sits within. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb))"
+      },
+      {
+        "name": "Feature_Serial_Number",
+        "type": "int32",
+        "description": "Serial Number applied to the Boundary Feature during the production of the product. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb))"
+      },
+      {
+        "name": "Collection_Serial_Number",
+        "type": "int32",
+        "description": "Collection Serial Number applied to the Boundary Feature during the production of the product. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb))"
+      },
+      {
+        "name": "Global_Polygon_ID",
+        "type": "int32",
+        "description": "A globally unique sequential integer-maintained identifier. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb))"
+      },
+      {
+        "name": "Admin_Unit_ID",
+        "type": "int32",
+        "description": "A globally unique sequential integer-maintained feature identifier. There are two cases where multiple records have the same UNIT_ID: 1. When portions of local government or parliamentary constituency areas are separated from the main area, being completely surrounded by other local government or parliamentary constituency areas and not connected by direct access on the ground. Not applied to islands or parts of islands in the sea. Detached parts have the same attributes as the main area, except the POLYGON_ID and the Name which has a ‘(DET)’ suffix. In all the existing examples, there is exactly one detached part. 2. In Scotland, two examples where the boundary has thousands of parts, so the multi-polygon is broken into simple polygons to make it easier to handle. The examples are the supplementary country_region layer where NAME=‘SCOTLAND_COUNTRY’ and scotland_and_wales_region where NAME='Highlands and Islands PER'. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb))"
+      },
+      {
+        "name": "Census_Code",
+        "type": "string",
+        "description": "Set to the Census / GSS Code for the boundary, for example, E10000014. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb))"
+      },
+      {
+        "name": "Hectares",
+        "type": "float64",
+        "description": "Set to the Census / GSS Code for the boundary, for example, E10000014. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb))"
+      },
+      {
+        "name": "Non_Inland_Area",
+        "type": "float64",
+        "description": "Amount of area within the boundary which is not considered ‘inland’. Non-inland areas are calculated by comparing the Boundary-Line polygons with the Mean High Water lines. The value is in hectares and represents the area between the Mean High Water line and the seaward limit of the boundary denoting Mean Low Water. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb))"
+      },
+      {
+        "name": "Area_Type_Code",
+        "type": "string",
+        "description": "Code depicting whether the boundary is part of a Civil Administration Area, a Civil Voting Area. Values: `AA`: Civil Administration Area; `SR`: Statistical Reporting Area; `VA`: Civil Voting Area ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb))"
+      },
+      {
+        "name": "Area_Type_Description",
+        "type": "string",
+        "description": "Full description of TYPE_CODE. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb))"
+      },
+      {
+        "name": "Non_Area_Type_Code",
+        "type": "string",
+        "description": "Shouldn’t be populated. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb))"
+      },
+      {
+        "name": "Non_Area_Type_Description",
+        "type": "string",
+        "description": "Shouldn’t be populated. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-gb))"
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./greater_london_const.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Greater London constituencies, GeoParquet (EPSG:27700)",
+      "description": "Every row and column of OS's `greater_london_const` table, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 677689,
+      "file:checksum": "12208f8a2dceccc01244c31b7a4267c8ea2c69dc638b3f17b48e4d1a1b45253e8bb9",
+      "table:row_count": 14
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/greater_london_const/greater_london_const.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

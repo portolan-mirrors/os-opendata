@@ -1,0 +1,112 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "local_buildings",
+  "collection": "open-zoomstack",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -8.585278,
+          49.872817
+        ],
+        [
+          1.76221,
+          49.872817
+        ],
+        [
+          1.76221,
+          60.85548
+        ],
+        [
+          -8.585278,
+          60.85548
+        ],
+        [
+          -8.585278,
+          49.872817
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -8.585278,
+    49.872817,
+    1.76221,
+    60.85548
+  ],
+  "properties": {
+    "title": "OS Open Zoomstack: Local buildings (local_buildings)",
+    "description": "The `local_buildings` table of OS's OS Open Zoomstack GeoPackage, version 2026-12, as GeoParquet in EPSG:27700 (Polygon). OS: \"Generalised building footprints at both local and district resolutions. The local buildings have a unique identifier which can be used to style features distinctly. The identifier will not be persistent between product versions and therefore there will be no change history information for a feature.\" ([source](https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/os-open-zoomstack/os-open-zoomstack-technical-specification/list-of-layers))",
+    "datetime": "2026-12-01T11:05:21Z",
+    "os:version": "2026-12",
+    "proj:code": "EPSG:27700",
+    "proj:bbox": [
+      9252.36,
+      6435.08,
+      655555.49,
+      1219702.08
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 15267189,
+    "table:columns": [
+      {
+        "name": "id",
+        "type": "int64",
+        "description": "Feature number in this layer of OS's GeoPackage. OS does not document it, so do not rely on it across releases."
+      },
+      {
+        "name": "uuid",
+        "type": "string",
+        "description": "Building identifier. OS: \"The identifier will not be persistent between product versions\"."
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./local_buildings.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Local buildings, GeoParquet (EPSG:27700)",
+      "description": "Every row and column of OS's `local_buildings` table, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1034055767,
+      "file:checksum": "122072d8c2046d0321f5b94298580e477ccddb8e0e17255bdd5c28f0d29bfa5c0083",
+      "table:row_count": 15267189
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/local_buildings/local_buildings.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

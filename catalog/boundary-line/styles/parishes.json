@@ -1,0 +1,59 @@
+{
+  "version": 8,
+  "name": "Parishes and communities",
+  "metadata": {
+    "portolan:description": "Parish and community areas filled by whether they are civil (Area_Description)."
+  },
+  "sources": {
+    "boundary-line": {
+      "type": "vector",
+      "url": "pmtiles://../boundary-line.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "attribution": "Contains OS data © Crown Copyright and database rights 2026."
+    }
+  },
+  "layers": [
+    {
+      "id": "parish-fill",
+      "type": "fill",
+      "source": "boundary-line",
+      "source-layer": "parish",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "Area_Description"
+          ],
+          "Civil Parish or Community",
+          "#8dd3c7",
+          "Non-Civil Parish or Community",
+          "#fdb462",
+          "#dddddd"
+        ],
+        "fill-opacity": 0.75
+      }
+    },
+    {
+      "id": "parish-line",
+      "type": "line",
+      "source": "boundary-line",
+      "source-layer": "parish",
+      "paint": {
+        "line-color": "#4d4d4d",
+        "line-width": 0.6
+      }
+    },
+    {
+      "id": "high-water",
+      "type": "line",
+      "source": "boundary-line",
+      "source-layer": "high_water",
+      "paint": {
+        "line-color": "#2b6c9e",
+        "line-width": 0.5
+      }
+    }
+  ]
+}

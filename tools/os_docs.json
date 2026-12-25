@@ -2141,7 +2141,7 @@
      "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/os-open-built-up-areas/os-open-built-up-areas-technical-specification/feature-types/built-up-extents"
     },
     "Non Built Up Extents": {
-     "quote": "Non Built Up Extents Notional polygons representing non-built up areas (for example, wooded strips, waterbodies, and roadside land) within the extent of a Built Up Area polygon, derived from a 25m x 25m grid of topographic data, and based on the classification of OS topographic area and land use features.",
+     "quote": "Notional polygons representing non-built up areas (for example, wooded strips, waterbodies, and roadside land) within the extent of a Built Up Area polygon, derived from a 25m x 25m grid of topographic data, and based on the classification of OS topographic area and land use features.",
      "url": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/os-open-built-up-areas/os-open-built-up-areas-technical-specification/feature-types/non-built-up-extents"
     }
    },

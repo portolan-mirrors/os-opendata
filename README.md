@@ -43,7 +43,8 @@ Code-Point Open and Open Names add two, because they include third-party data:
 > Contains National Statistics data © Crown copyright and database right 2026
 
 Terrain 50's `licence.txt` has only "© Crown copyright and database right 2026."; its attribution
-prefixes "Contains OS data", the wording of OS's general statement. The styles carry the same
+prefixes "Contains OS data", the wording of OS's general statement. Open Zoomstack's zip has no
+`licence.txt`, so its attribution is that general statement with the release year. The styles carry the same
 attribution as their collection.
 
 ## How this mirror stays current

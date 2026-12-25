@@ -1,0 +1,55 @@
+{
+  "version": 8,
+  "name": "Greenspace by function",
+  "metadata": {
+    "portolan:description": "Greenspace sites filled by function."
+  },
+  "sources": {
+    "open-greenspace": {
+      "type": "vector",
+      "url": "pmtiles://../open-greenspace.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 14,
+      "attribution": "Contains OS data © Crown Copyright and database rights 2026."
+    }
+  },
+  "layers": [
+    {
+      "id": "site-fill",
+      "type": "fill",
+      "source": "open-greenspace",
+      "source-layer": "greenspace_site",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "function"
+          ],
+          "Play Space",
+          "#e41a1c",
+          "Public Park Or Garden",
+          "#4daf4a",
+          "Playing Field",
+          "#a6d854",
+          "Religious Grounds",
+          "#984ea3",
+          "Other Sports Facility",
+          "#ff7f00",
+          "Allotments Or Community Growing Spaces",
+          "#a65628",
+          "Cemetery",
+          "#999999",
+          "Tennis Court",
+          "#f781bf",
+          "Bowling Green",
+          "#66c2a5",
+          "Golf Course",
+          "#1b7837",
+          "#cccccc"
+        ],
+        "fill-opacity": 0.85
+      }
+    }
+  ]
+}

@@ -88,7 +88,7 @@ with tempfile.TemporaryDirectory() as td:
     (reps / "open-rivers.json").write_text('{"version": "1"}')
     (reps / "open-roads.json").write_text('{"version": "1"}')
     up = t / "upstream.json"
-    up.write_text(json.dumps({"OpenRivers": {"v": 1}, "OpenRoads": {"v": 1}}))
+    up.write_text(json.dumps({p: {"version": "1", "md5": "a"} for p in ("OpenRivers", "OpenRoads")}))
     out = t / "out.txt"
     saved = (sync.CATALOG, sync.REPORTS, sync.UPSTREAM, sync.sync_product, sync.osapi.probe,
              sync.cleanup, list(sys.argv), os.environ.get("GITHUB_OUTPUT"))
@@ -108,7 +108,7 @@ with tempfile.TemporaryDirectory() as td:
             raise RuntimeError("gate failed")
 
     sync.sync_product = fake_sync
-    sync.osapi.probe = lambda: {"OpenRivers": {"v": 2}, "OpenRoads": {"v": 2}}
+    sync.osapi.probe = lambda: {p: {"version": "2", "md5": "b"} for p in ("OpenRivers", "OpenRoads")}
     sync.cleanup = lambda work, pid: None
     sys.argv = ["sync.py", "--work", str(t / "work"), "--product", "OpenRivers",
                 "--product", "OpenRoads"]
@@ -126,7 +126,8 @@ with tempfile.TemporaryDirectory() as td:
     check(out.read_text().splitlines()[-1] == "changed=true",
           "changed=true survives a later product's failure")
     state = json.loads(up.read_text())
-    check(state == {"OpenRivers": {"v": 2}, "OpenRoads": {"v": 1}},
+    check(state == {"OpenRivers": {"version": "2", "md5": "b"},
+                   "OpenRoads": {"version": "1", "md5": "a"}},
           "upstream.json keeps the published product and restores the failed one")
     check((cat / "open-rivers" / "collection.json").read_text() == "open-rivers-v2",
           "the published product's metadata stays")

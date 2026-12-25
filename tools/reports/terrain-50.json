@@ -1,0 +1,63 @@
+{
+ "built": "2026-12-25T07:03:01Z",
+ "collection": "terrain-50",
+ "licence_txt": "ORDNANCE SURVEY DATA LICENCE\nYour use of this data is subject to terms at www.ordnancesurvey.co.uk/opendata/licence.\n\u00a9 Crown copyright and database right 2026.",
+ "overviews": {
+  "hillshade": {
+   "checksum": "1220211a8c9b11f213a6ee1a5d08b138aa0173a032e5e61ff0a314d18b063de05d66",
+   "path": "terrain-50/overview-hillshade.tif",
+   "size": 102326133
+  },
+  "relief": {
+   "checksum": "122080372d6f115e7a79419378a1c6050758472de2151cdbb919f3c835f4be837630",
+   "path": "terrain-50/overview-relief.tif",
+   "size": 117427541
+  }
+ },
+ "product": "Terrain50",
+ "published": "2026-07-01T09:43:33Z",
+ "raster": {
+  "bbox": [
+   -9.350498,
+   49.766807,
+   2.788161,
+   60.952529
+  ],
+  "bbox_27700": [
+   0.0,
+   0.0,
+   660000.0,
+   1230000.0
+  ],
+  "checksum": "1220ade7aa347e00d488fcaae4c7777b3cb066ff827c1ec292e5d551cf3ba45d63b0",
+  "nodata": -9999.0,
+  "path": "terrain-50/terrain-50.tif",
+  "shape": [
+   24600,
+   13200
+  ],
+  "size": 237694048,
+  "statistics": {
+   "maximum": 1345.1,
+   "mean": 130.349,
+   "minimum": -134.9,
+   "stddev": 156.195
+  },
+  "transform": [
+   50.0,
+   0.0,
+   0.0,
+   0.0,
+   -50.0,
+   1230000.0
+  ]
+ },
+ "source": {
+  "file": "terr50_gagg_gb.zip",
+  "md5": "feba9008db55cdcb5c5e5b7896e3428b",
+  "size": 161706566,
+  "url": "https://api.os.uk/downloads/v1/products/Terrain50/downloads?area=GB&format=ASCII+Grid+and+GML+%28Grid%29&redirect"
+ },
+ "tiles": 2858,
+ "version": "2026-07"
+}

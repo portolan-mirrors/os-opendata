@@ -1,0 +1,112 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "road_node",
+  "collection": "open-roads",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -8.584537,
+          49.891062
+        ],
+        [
+          1.762169,
+          49.891062
+        ],
+        [
+          1.762169,
+          60.827676
+        ],
+        [
+          -8.584537,
+          60.827676
+        ],
+        [
+          -8.584537,
+          49.891062
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -8.584537,
+    49.891062,
+    1.762169,
+    60.827676
+  ],
+  "properties": {
+    "title": "OS Open Roads: Road node (road_node)",
+    "description": "The `road_node` table of OS's OS Open Roads GeoPackage, version 2026-10, as GeoParquet in EPSG:27700 (Point).",
+    "datetime": "2026-10-26T09:58:46Z",
+    "os:version": "2026-10",
+    "proj:code": "EPSG:27700",
+    "proj:bbox": [
+      9242.0,
+      8064.94,
+      655550.0,
+      1216649.0
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 3364565,
+    "table:columns": [
+      {
+        "name": "id",
+        "type": "string",
+        "description": "Unique identifier. For RoadNode, this is a GUID, which is not persistent. ([OS definition](https://docs.os.uk/os-downloads/products/transport-network-portfolio/os-open-roads/os-open-roads-technical-specification/feature-types/roadnode))"
+      },
+      {
+        "name": "form_of_road_node",
+        "type": "string",
+        "description": "Description of the function of a road node in the road transport network. Values: `junction`: Road node where three or more road links connect.; `pseudo node`: Exactly two road links connect to the road node.; `road end`: Only one road link connects to the road node. It signifies the end of a road.; `roundabout`: The road node represents or is a part of a roundabout. ([OS definition](https://docs.os.uk/os-downloads/products/transport-network-portfolio/os-open-roads/os-open-roads-technical-specification/feature-types/roadnode))"
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./road_node.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Road node, GeoParquet (EPSG:27700)",
+      "description": "Every row and column of OS's `road_node` table, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 135755990,
+      "file:checksum": "12209764acb6ed190286068219f94a25a74fc7e444149c9c5fe3e77387441706fcf6",
+      "table:row_count": 3364565
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-roads/road_node/road_node.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "etl",
+  "collection": "open-zoomstack",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -5.936316,
+          50.14287
+        ],
+        [
+          1.721511,
+          50.14287
+        ],
+        [
+          1.721511,
+          58.575236
+        ],
+        [
+          -5.936316,
+          58.575236
+        ],
+        [
+          -5.936316,
+          50.14287
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -5.936316,
+    50.14287,
+    1.721511,
+    58.575236
+  ],
+  "properties": {
+    "title": "OS Open Zoomstack: ETL (etl)",
+    "description": "The `etl` table of OS's OS Open Zoomstack GeoPackage, version 2026-12, as GeoParquet in EPSG:27700 (LineString). OS: \"Electricity Transmission Lines.\" ([source](https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/os-open-zoomstack/os-open-zoomstack-technical-specification/list-of-layers))",
+    "datetime": "2026-12-01T11:05:21Z",
+    "os:version": "2026-12",
+    "proj:code": "EPSG:27700",
+    "proj:bbox": [
+      150289.37,
+      32681.1,
+      652612.38,
+      966580.86
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 3416,
+    "table:columns": [
+      {
+        "name": "id",
+        "type": "int64",
+        "description": "Feature number in this layer of OS's GeoPackage. OS does not document it, so do not rely on it across releases."
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./etl.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "ETL, GeoParquet (EPSG:27700)",
+      "description": "Every row and column of OS's `etl` table, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1961207,
+      "file:checksum": "122025cfb4efeebaf51cf95673f0e4e036c2594db5019b73ce93f784d6eb26f2dd22",
+      "table:row_count": 3416
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/etl/etl.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

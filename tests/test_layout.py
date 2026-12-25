@@ -57,7 +57,7 @@ def match_labels(layer: dict, column: str) -> list:
                     out.extend(lab if isinstance(lab, list) else [lab])
             for x in expr:
                 walk(x)
-    walk(layer.get("paint", {}))
+    walk(list(layer.get("paint", {}).values()))
     return out
 
 

@@ -1,0 +1,291 @@
+{
+  "version": 8,
+  "name": "Road network emphasis",
+  "metadata": {
+    "portolan:description": "The same basemap with roads drawn wider from low zoom, coloured by the tiles' road type, for reading the network."
+  },
+  "sources": {
+    "open-zoomstack": {
+      "type": "vector",
+      "url": "pmtiles://../open-zoomstack.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 14,
+      "attribution": "Contains OS data © Crown copyright and database right 2026."
+    }
+  },
+  "layers": [
+    {
+      "id": "land",
+      "type": "background",
+      "paint": {
+        "background-color": "#f4f1ea"
+      }
+    },
+    {
+      "id": "sea",
+      "type": "fill",
+      "source": "open-zoomstack",
+      "source-layer": "sea",
+      "paint": {
+        "fill-color": "#c6e2f2"
+      }
+    },
+    {
+      "id": "national-parks",
+      "type": "fill",
+      "source": "open-zoomstack",
+      "source-layer": "national_parks",
+      "paint": {
+        "fill-color": "#e3edd5"
+      }
+    },
+    {
+      "id": "urban-areas",
+      "type": "fill",
+      "source": "open-zoomstack",
+      "source-layer": "urban_areas",
+      "paint": {
+        "fill-color": "#efe6dc"
+      }
+    },
+    {
+      "id": "greenspaces",
+      "type": "fill",
+      "source": "open-zoomstack",
+      "source-layer": "greenspaces",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          "Public Park Or Garden",
+          "#b8dd9a",
+          "Playing Field",
+          "#cfe8a8",
+          "Golf Course",
+          "#a2cf7f",
+          "Allotments Or Community Growing Spaces",
+          "#c9c38a",
+          "Cemetery",
+          "#c8d5b9",
+          "Religious Grounds",
+          "#d5d0bd",
+          "Play Space",
+          "#e3eeb6",
+          "Other Sports Facility",
+          "#d6e9b3",
+          "Tennis Court",
+          "#d6e9b3",
+          "Bowling Green",
+          "#cfe8a8",
+          "#cfe8a8"
+        ],
+        "fill-opacity": 0.35
+      }
+    },
+    {
+      "id": "woodland",
+      "type": "fill",
+      "source": "open-zoomstack",
+      "source-layer": "woodland",
+      "paint": {
+        "fill-color": "#a9d39e",
+        "fill-opacity": 0.35
+      }
+    },
+    {
+      "id": "foreshore",
+      "type": "fill",
+      "source": "open-zoomstack",
+      "source-layer": "foreshore",
+      "paint": {
+        "fill-color": "#e8e2c8"
+      }
+    },
+    {
+      "id": "surfacewater",
+      "type": "fill",
+      "source": "open-zoomstack",
+      "source-layer": "surfacewater",
+      "paint": {
+        "fill-color": "#9ccbe8"
+      }
+    },
+    {
+      "id": "waterlines",
+      "type": "line",
+      "source": "open-zoomstack",
+      "source-layer": "waterlines",
+      "paint": {
+        "line-color": "#7fb6dc",
+        "line-width": 0.6
+      }
+    },
+    {
+      "id": "buildings",
+      "type": "fill",
+      "source": "open-zoomstack",
+      "source-layer": "buildings",
+      "paint": {
+        "fill-color": "#d9cfc4",
+        "fill-opacity": 0.35
+      }
+    },
+    {
+      "id": "rail",
+      "type": "line",
+      "source": "open-zoomstack",
+      "source-layer": "rail",
+      "paint": {
+        "line-color": "#6b6b6b",
+        "line-width": 1,
+        "line-dasharray": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "id": "roads-casing",
+      "type": "line",
+      "source": "open-zoomstack",
+      "source-layer": "roads",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#9a9a9a",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.5
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.6,
+          16,
+          14
+        ]
+      }
+    },
+    {
+      "id": "roads",
+      "type": "line",
+      "source": "open-zoomstack",
+      "source-layer": "roads",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          "Motorway",
+          "#0079c1",
+          "Primary",
+          "#2e8b57",
+          "A Road",
+          "#d7263d",
+          "B Road",
+          "#f39c12",
+          "Minor",
+          "#f6d860",
+          "Local",
+          "#ffffff",
+          "Restricted",
+          "#e0e0e0",
+          "Guided Busway",
+          "#8e44ad",
+          "Tunnels",
+          "#bbbbbb",
+          "#ffffff"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.5
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.8,
+          16,
+          12
+        ]
+      }
+    },
+    {
+      "id": "boundaries",
+      "type": "line",
+      "source": "open-zoomstack",
+      "source-layer": "boundaries",
+      "paint": {
+        "line-color": "#8e6c8a",
+        "line-width": 1,
+        "line-dasharray": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "id": "names",
+      "type": "symbol",
+      "source": "open-zoomstack",
+      "source-layer": "names",
+      "filter": [
+        "in",
+        [
+          "get",
+          "type"
+        ],
+        [
+          "literal",
+          [
+            "Capital",
+            "City",
+            "Town",
+            "Village"
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name1"
+        ],
+        "text-size": [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          "Capital",
+          16,
+          "City",
+          14,
+          "Town",
+          12,
+          10
+        ]
+      },
+      "paint": {
+        "text-color": "#333333",
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 1.2
+      }
+    }
+  ]
+}

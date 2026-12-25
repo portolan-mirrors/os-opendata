@@ -1,0 +1,112 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "airports",
+  "collection": "open-zoomstack",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -7.448727,
+          49.913605
+        ],
+        [
+          1.282244,
+          49.913605
+        ],
+        [
+          1.282244,
+          60.191828
+        ],
+        [
+          -7.448727,
+          60.191828
+        ],
+        [
+          -7.448727,
+          49.913605
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -7.448727,
+    49.913605,
+    1.282244,
+    60.191828
+  ],
+  "properties": {
+    "title": "OS Open Zoomstack: Airports (airports)",
+    "description": "The `airports` table of OS's OS Open Zoomstack GeoPackage, version 2026-12, as GeoParquet in EPSG:27700 (Point). OS: \"A centre point for all major airports including a name.\" ([source](https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/os-open-zoomstack/os-open-zoomstack-technical-specification/list-of-layers))",
+    "datetime": "2026-12-01T11:05:21Z",
+    "os:version": "2026-12",
+    "proj:code": "EPSG:27700",
+    "proj:bbox": [
+      69519.83,
+      10326.83,
+      621989.16,
+      1145510.23
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 44,
+    "table:columns": [
+      {
+        "name": "id",
+        "type": "int64",
+        "description": "Feature number in this layer of OS's GeoPackage. OS does not document it, so do not rely on it across releases."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Name of the feature."
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./airports.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Airports, GeoParquet (EPSG:27700)",
+      "description": "Every row and column of OS's `airports` table, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 5753,
+      "file:checksum": "12201d366ac4fc1f1857080c14829a38887c2e3f4cf658a629b7c626fe7c7cd8b3a2",
+      "table:row_count": 44
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/airports/airports.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

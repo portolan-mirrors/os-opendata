@@ -1,0 +1,122 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "community_ward",
+  "collection": "boundary-line",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -5.670302,
+          51.374542
+        ],
+        [
+          -2.649864,
+          51.374542
+        ],
+        [
+          -2.649864,
+          53.435798
+        ],
+        [
+          -5.670302,
+          53.435798
+        ],
+        [
+          -5.670302,
+          51.374542
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -5.670302,
+    51.374542,
+    -2.649864,
+    53.435798
+  ],
+  "properties": {
+    "title": "Boundary-Line: Community ward (community_ward)",
+    "description": "The `community_ward` table of OS's Boundary-Line GeoPackage, version 2026-10, as GeoParquet in EPSG:27700 (MultiPolygon).",
+    "datetime": "2026-10-01T09:47:18Z",
+    "os:version": "2026-10",
+    "proj:code": "EPSG:27700",
+    "proj:bbox": [
+      146597.1001,
+      164536.33,
+      355308.0008,
+      395994.1
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 1698,
+    "table:columns": [
+      {
+        "name": "Name",
+        "type": "string",
+        "description": "The name of the community ward. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-wales-region))"
+      },
+      {
+        "name": "Area_Description",
+        "type": "string",
+        "description": "The classification of the community ward. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-wales-region))"
+      },
+      {
+        "name": "Community",
+        "type": "string",
+        "description": "The name of the `parish_region` that the ward is inside. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-wales-region))"
+      },
+      {
+        "name": "File_Name",
+        "type": "string",
+        "description": "The name of `district_borough_unitary_region` that the community ward is inside; written in UPPERCASE with underscores. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/area-wales-region))"
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./community_ward.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Community ward, GeoParquet (EPSG:27700)",
+      "description": "Every row and column of OS's `community_ward` table, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 15858229,
+      "file:checksum": "122034cd609aadd4a62ef86a65ebd1e3eb541a3670adaae3292e40393e590f30df2f",
+      "table:row_count": 1698
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/community_ward/community_ward.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

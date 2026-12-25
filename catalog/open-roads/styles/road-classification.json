@@ -1,0 +1,119 @@
+{
+  "version": 8,
+  "name": "Roads by classification",
+  "metadata": {
+    "portolan:description": "Road links coloured by road_classification: motorways in blue, A roads green, B roads orange, then the unnumbered classes. Main roads draw from zoom 0, B roads from 8, the rest from 11. Lines carry no legend in the data browser."
+  },
+  "sources": {
+    "open-roads": {
+      "type": "vector",
+      "url": "pmtiles://../open-roads.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 14,
+      "attribution": "Contains OS data © Crown Copyright and database rights 2026."
+    }
+  },
+  "layers": [
+    {
+      "id": "road-link",
+      "type": "line",
+      "source": "open-roads",
+      "source-layer": "road_link",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "road_classification"
+          ],
+          "Motorway",
+          "#1f5fbf",
+          "A Road",
+          "#2e9e44",
+          "B Road",
+          "#e0861a",
+          "Classified Unnumbered",
+          "#b04da3",
+          "Unclassified",
+          "#7a7a7a",
+          "Not Classified",
+          "#a8a8a8",
+          "Unknown",
+          "#c9b8a0",
+          "#cccccc"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.6
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          [
+            "match",
+            [
+              "get",
+              "road_classification"
+            ],
+            "Motorway",
+            0.72,
+            "A Road",
+            0.54,
+            "B Road",
+            0.39,
+            0.24
+          ],
+          10,
+          [
+            "match",
+            [
+              "get",
+              "road_classification"
+            ],
+            "Motorway",
+            2.4,
+            "A Road",
+            1.8,
+            "B Road",
+            1.3,
+            0.8
+          ],
+          15,
+          [
+            "match",
+            [
+              "get",
+              "road_classification"
+            ],
+            "Motorway",
+            9.6,
+            "A Road",
+            7.2,
+            "B Road",
+            5.2,
+            3.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "motorway-junction",
+      "type": "circle",
+      "source": "open-roads",
+      "source-layer": "motorway_junction",
+      "paint": {
+        "circle-radius": 3,
+        "circle-color": "#ffffff",
+        "circle-stroke-color": "#1f5fbf",
+        "circle-stroke-width": 1.5
+      }
+    }
+  ]
+}

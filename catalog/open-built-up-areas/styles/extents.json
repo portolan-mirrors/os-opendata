@@ -1,0 +1,38 @@
+{
+  "version": 8,
+  "name": "Built up and non-built-up extents",
+  "metadata": {
+    "portolan:description": "The extents layers, from zoom 8: built up extents in brown and the non-built-up extents inside them in green."
+  },
+  "sources": {
+    "open-built-up-areas": {
+      "type": "vector",
+      "url": "pmtiles://../open-built-up-areas.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "attribution": "Contains Ordnance Survey data © Crown copyright and database right 2026."
+    }
+  },
+  "layers": [
+    {
+      "id": "bu-extent",
+      "type": "fill",
+      "source": "open-built-up-areas",
+      "source-layer": "os_open_built_up_extents",
+      "paint": {
+        "fill-color": "#8c510a",
+        "fill-opacity": 0.7
+      }
+    },
+    {
+      "id": "nbu-extent",
+      "type": "fill",
+      "source": "open-built-up-areas",
+      "source-layer": "os_open_non_built_up_extents",
+      "paint": {
+        "fill-color": "#35978f",
+        "fill-opacity": 0.8
+      }
+    }
+  ]
+}

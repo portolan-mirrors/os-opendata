@@ -1,0 +1,132 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "greenspace_site",
+  "collection": "open-greenspace",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -8.574607,
+          49.893017
+        ],
+        [
+          1.761148,
+          49.893017
+        ],
+        [
+          1.761148,
+          60.804777
+        ],
+        [
+          -8.574607,
+          60.804777
+        ],
+        [
+          -8.574607,
+          49.893017
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -8.574607,
+    49.893017,
+    1.761148,
+    60.804777
+  ],
+  "properties": {
+    "title": "OS Open Greenspace: Greenspace site (greenspace_site)",
+    "description": "The `greenspace_site` table of OS's OS Open Greenspace GeoPackage, version 2026-10, as GeoParquet in EPSG:27700 (MultiPolygon).",
+    "datetime": "2026-11-04T12:19:58Z",
+    "os:version": "2026-10",
+    "proj:code": "EPSG:27700",
+    "proj:bbox": [
+      9819.84,
+      8274.57,
+      655461.6,
+      1214133.19
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 166448,
+    "table:columns": [
+      {
+        "name": "id",
+        "type": "string",
+        "description": "Unique identifier of the site. ([OS definition](https://docs.os.uk/os-downloads/products/land-and-terrain-portfolio/os-open-greenspace/os-open-greenspace-technical-specification/feature-types/greenspacesite))"
+      },
+      {
+        "name": "function",
+        "type": "string",
+        "description": "Description of the function of the site. Values: `Allotments or Community Growing Spaces`: Areas of land for growing fruit, vegetables and other plants, either in individual allotments or as a community activity. Produce is for the grower's own consumption and not primarily for commercial activity.; `Bowling Green`: A specially prepared area intended for playing bowls.; `Cemetery`: Areas of land associated with burial areas.; `Golf Course`: A specially prepared area intended for playing golf.; `Other Sports Facility`: Land used for sports not specifically described by other categories. Includes those facilities where participation in sport is the primary use of the area.; `Play Space`: A specially prepared area intended for children’s play, usually linked to housing areas or parks, and containing purpose-built equipment. Not captured if within schools or paid-for tourist attractions.; `Playing Field`: Large, flat areas of grass or specially designed surfaces, generally with marked pitches, used primarily for outdoor sports, i.e. football, rugby, or cricket.; `Public Park or Garden`: Areas of land designed, constructed, managed, and maintained as a public park or garden. These normally have a defined perimeter and free public access, and generally sit within or close to urban areas. Access is granted for a wide range of uses and not usually restricted to paths or tracks within the area. May include areas with managed facilities, such as benches and flowerbeds, and more natural areas.; `Religious Grounds`: Areas of land associated with churches and other places of worship. Only included where there are significant areas of greenspace (over 500m2 of natural space – identified as surfaces that are not manmade, such as grass, woodland and bare earth).; `Tennis Court`: A specially prepared area intended for playing tennis. ([OS definition](https://docs.os.uk/os-downloads/products/land-and-terrain-portfolio/os-open-greenspace/os-open-greenspace-technical-specification/feature-types/greenspacesite))"
+      },
+      {
+        "name": "distinctive_name_1",
+        "type": "string",
+        "description": "The name of the site. ([OS definition](https://docs.os.uk/os-downloads/products/land-and-terrain-portfolio/os-open-greenspace/os-open-greenspace-technical-specification/feature-types/greenspacesite))"
+      },
+      {
+        "name": "distinctive_name_2",
+        "type": "string",
+        "description": "The name of the site. ([OS definition](https://docs.os.uk/os-downloads/products/land-and-terrain-portfolio/os-open-greenspace/os-open-greenspace-technical-specification/feature-types/greenspacesite))"
+      },
+      {
+        "name": "distinctive_name_3",
+        "type": "string",
+        "description": "The name of the site. ([OS definition](https://docs.os.uk/os-downloads/products/land-and-terrain-portfolio/os-open-greenspace/os-open-greenspace-technical-specification/feature-types/greenspacesite))"
+      },
+      {
+        "name": "distinctive_name_4",
+        "type": "string",
+        "description": "The name of the site. ([OS definition](https://docs.os.uk/os-downloads/products/land-and-terrain-portfolio/os-open-greenspace/os-open-greenspace-technical-specification/feature-types/greenspacesite))"
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./greenspace_site.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Greenspace site, GeoParquet (EPSG:27700)",
+      "description": "Every row and column of OS's `greenspace_site` table, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 20443919,
+      "file:checksum": "1220827838321445d6c9d6b89f17be2c57522dcfd85e7f2c637988edb4c3c60ae9ef",
+      "table:row_count": 166448
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-greenspace/greenspace_site/greenspace_site.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

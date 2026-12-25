@@ -1,0 +1,57 @@
+{
+  "version": 8,
+  "name": "Postcodes by positional quality",
+  "metadata": {
+    "portolan:description": "Postcode unit points coloured by positional_quality_indicator: 10 green (within a building of a matched address) through 60 red. PQI 90 postcodes have no coordinates and are not drawn. Points carry no legend in the data browser."
+  },
+  "sources": {
+    "code-point-open": {
+      "type": "vector",
+      "url": "pmtiles://../code-point-open.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 14,
+      "attribution": "Contains Ordnance Survey data © Crown copyright and database right 2026. Contains Royal Mail data © Royal Mail copyright and database right 2026. Contains National Statistics data © Crown copyright and database right 2026."
+    }
+  },
+  "layers": [
+    {
+      "id": "postcode",
+      "type": "circle",
+      "source": "code-point-open",
+      "source-layer": "code-point-open",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "positional_quality_indicator"
+          ],
+          10,
+          "#1a9850",
+          20,
+          "#91cf60",
+          30,
+          "#d9ef8b",
+          50,
+          "#fc8d59",
+          60,
+          "#d73027",
+          "#999999"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.8,
+          14,
+          4
+        ]
+      }
+    }
+  ]
+}

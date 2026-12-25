@@ -1,0 +1,119 @@
+{
+  "version": 8,
+  "name": "Roads by form of way",
+  "metadata": {
+    "portolan:description": "Road links coloured by form_of_way: carriageway type, slip roads and roundabouts."
+  },
+  "sources": {
+    "open-roads": {
+      "type": "vector",
+      "url": "pmtiles://../open-roads.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 14,
+      "attribution": "Contains OS data © Crown Copyright and database rights 2026."
+    }
+  },
+  "layers": [
+    {
+      "id": "road-link",
+      "type": "line",
+      "source": "open-roads",
+      "source-layer": "road_link",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "form_of_way"
+          ],
+          "Single Carriageway",
+          "#9e9e9e",
+          "Dual Carriageway",
+          "#c51b7d",
+          "Collapsed Dual Carriageway",
+          "#7b3294",
+          "Slip Road",
+          "#e66101",
+          "Roundabout",
+          "#1a9641",
+          "Shared Use Carriageway",
+          "#0571b0",
+          "Guided Busway",
+          "#ca0020",
+          "#cccccc"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.6
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          [
+            "match",
+            [
+              "get",
+              "road_classification"
+            ],
+            "Motorway",
+            0.72,
+            "A Road",
+            0.54,
+            "B Road",
+            0.39,
+            0.24
+          ],
+          10,
+          [
+            "match",
+            [
+              "get",
+              "road_classification"
+            ],
+            "Motorway",
+            2.4,
+            "A Road",
+            1.8,
+            "B Road",
+            1.3,
+            0.8
+          ],
+          15,
+          [
+            "match",
+            [
+              "get",
+              "road_classification"
+            ],
+            "Motorway",
+            9.6,
+            "A Road",
+            7.2,
+            "B Road",
+            5.2,
+            3.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "motorway-junction",
+      "type": "circle",
+      "source": "open-roads",
+      "source-layer": "motorway_junction",
+      "paint": {
+        "circle-radius": 3,
+        "circle-color": "#ffffff",
+        "circle-stroke-color": "#1f5fbf",
+        "circle-stroke-width": 1.5
+      }
+    }
+  ]
+}

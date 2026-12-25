@@ -1,0 +1,259 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "open-usrn",
+  "title": "OS Open USRN",
+  "description": "[Ordnance Survey](https://www.ordnancesurvey.co.uk/products/open-data) OS Open USRN, version 2026-12: every Unique Street Reference Number (USRN) in Great Britain with a simplified line geometry. Mirrored from the [OS Downloads API](https://api.os.uk/downloads/v1/products/OpenUSRN) as GeoParquet with PMTiles, values unchanged, under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Read the [agent guide](AGENTS.md) before you query.",
+  "license": "OGL-UK-3.0",
+  "keywords": [
+    "Ordnance Survey",
+    "OS OpenData",
+    "Great Britain",
+    "United Kingdom",
+    "USRN",
+    "streets",
+    "identifiers",
+    "highways"
+  ],
+  "providers": [
+    {
+      "name": "Ordnance Survey",
+      "description": "Great Britain's national mapping agency. Produces and publishes OS OpenData through the OS Data Hub and the OS Downloads API.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.ordnancesurvey.co.uk/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts the OS OpenData downloads to GeoParquet, PMTiles and COG, writes the documentation and map styles, and hosts the mirror on Source Cooperative. Values are copied unchanged; see the processing notes.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/os-opendata",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "Contains OS data © Crown Copyright and database rights 2026.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -8.583824,
+          49.872773,
+          1.762311,
+          60.824745
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-01T11:27:22Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T08:03:25Z",
+  "os:version": "2026-12",
+  "os:release_date": "2026-12-01T11:27:22Z",
+  "os:update_frequency": "This product is updated monthly.",
+  "assets": {
+    "data": {
+      "href": "./open-usrn.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "OS Open USRN, GeoParquet (EPSG:27700, every column)",
+      "description": "Every row and column OS supplies, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 143957477,
+      "file:checksum": "1220a71a186f326379205da14b1dc58b6679d1507eda2e04a18a85b353fc48394358",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 1773769,
+      "proj:code": "EPSG:27700"
+    },
+    "pmtiles": {
+      "href": "./open-usrn.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OS Open USRN, PMTiles (zoom 0-14, 1 layer)",
+      "description": "Vector tiles for the styles. Tile layers and their columns: `open-usrn` (street_type, usrn). Query the GeoParquet for the rest.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 375072616,
+      "file:checksum": "1220d6ffd4385d571a495529066704811a21c710608e1daa6e305e41fad71d49bd30",
+      "pmtiles:layers": [
+        "open-usrn"
+      ]
+    },
+    "style-street-type": {
+      "href": "./styles/street-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Streets by street type",
+      "description": "USRN street geometries coloured by street_type. Lines carry no legend in the data browser.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1176,
+      "file:checksum": "1220431210b9e66d3a5b19598589b23c17b2025639aab515dd258725a08e0da82e7e"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "OS Open USRN: default style over a light basemap",
+      "description": "Render of the default style at the collection's full extent.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 314711,
+      "file:checksum": "12205b035a4b92b77554ea559ab81288bbab6dae9020282f231a0ed6a1078ddb93d2"
+    },
+    "source": {
+      "href": "https://api.os.uk/downloads/v1/products/OpenUSRN/downloads?area=GB&format=GeoPackage&redirect",
+      "type": "application/zip",
+      "title": "OS Downloads API: osopenusrn_202612_gpkg.zip (GeoPackage, GB, version 2026-12)",
+      "description": "The file this collection was converted from. The API redirects to a short-lived signed URL on OS's file store. The checksum is the API's md5.",
+      "roles": [
+        "source"
+      ],
+      "file:size": 297316654,
+      "file:checksum": "d50110fea54c72068a4fca659442b02130dee6"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Ordnance Survey OpenData (Great Britain)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Ordnance Survey OpenData (Great Britain)"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-usrn/collection.json",
+      "type": "application/json",
+      "title": "OS Open USRN"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://docs.os.uk/os-downloads/products/transport-network-portfolio/os-open-usrn",
+      "type": "text/html",
+      "title": "OS Open USRN documentation on docs.os.uk (original source)"
+    },
+    {
+      "rel": "via",
+      "href": "https://api.os.uk/downloads/v1/products/OpenUSRN",
+      "type": "application/json",
+      "title": "OS Downloads API product record for OpenUSRN"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "type": "text/html",
+      "title": "Open Government Licence v3.0"
+    },
+    {
+      "rel": "license",
+      "href": "https://docs.os.uk/os-downloads/resources/site-resources/terms-and-conditions",
+      "type": "text/html",
+      "title": "OS Downloads terms and conditions (OS OpenData under the OGL)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./open-usrn.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OS Open USRN, PMTiles (zoom 0-14, 1 layer)",
+      "pmtiles:layers": [
+        "open-usrn"
+      ]
+    },
+    {
+      "rel": "related",
+      "href": "../open-uprn/collection.json",
+      "type": "application/json",
+      "title": "OS Open UPRN"
+    },
+    {
+      "rel": "related",
+      "href": "../open-roads/collection.json",
+      "type": "application/json",
+      "title": "OS Open Roads"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/open-usrn/collection.json",
+      "type": "text/html",
+      "title": "OS Open USRN in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/os-opendata",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/os-opendata/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/os-opendata",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 1773769,
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "int64",
+      "description": "A non-persistent integer which is autogenerated and is required within the OGC GeoPackage format. ([OS definition](https://docs.os.uk/os-downloads/products/transport-network-portfolio/os-open-usrn/os-open-usrn-technical-specification/feature-type/os-open-usrn))"
+    },
+    {
+      "name": "usrn",
+      "type": "int64",
+      "description": "Unique Street Reference Number (USRN), a unique and persistent identifier assigned by the Roads or Highway Authority. ([OS definition](https://docs.os.uk/os-downloads/products/transport-network-portfolio/os-open-usrn/os-open-usrn-technical-specification/feature-type/os-open-usrn))"
+    },
+    {
+      "name": "street_type",
+      "type": "string",
+      "description": "The type of Street assigned by the Roads or Highway Authority. Values: `Designated Street Name`: Officially named street.; `Numbered Street`: Officially numbered street.; `Officially Described Street`: Officially described street.; `Street for addressing purposes only`: A street which has been created for addressing purposes of the Local Land and Property Gazetteer (LLPG) in English or Welsh Street Naming Authorities.; `Unofficial Street Name`: Unofficial local name for a street. ([OS definition](https://docs.os.uk/os-downloads/products/transport-network-portfolio/os-open-usrn/os-open-usrn-technical-specification/feature-type/os-open-usrn))"
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+    }
+  ]
+}

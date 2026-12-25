@@ -21,9 +21,10 @@ TEXTS = {
             "transmission lines, sites, names, airports, boundaries and the land outline "
             f"([list of layers]({D}/maps-and-imagery-portfolio/os-open-zoomstack/"
             "os-open-zoomstack-technical-specification/list-of-layers)). The vector tiles "
-            "OS publishes beside it hold 18 layers with partly different names (`roads` "
-            "merges the three road layers, `sea` replaces `land`); this mirror serves those "
-            "tiles unchanged as PMTiles, so the styles here use the tile layer names."),
+            "OS publishes beside it hold 18 layers with partly different names (one `roads` "
+            "and one `buildings` layer, and `sea`, which OS marks \"Vector Tiles only\", where "
+            "the GeoPackage has `land`); this mirror serves those tiles unchanged as PMTiles, so "
+            "the styles here use the tile layer names."),
         "limitations": [
             ("Geometry within OS Open Zoomstack has been generalised from Ordnance Survey "
              "large-scale data.",
@@ -38,6 +39,9 @@ TEXTS = {
         "mirror_notes": [
             "OS publishes no definitions for the Zoomstack attributes, only names and types; "
             "the column descriptions here say what the values are, measured from the data.",
+            "OS's Zoomstack zip holds only the GeoPackage, with no licence.txt; the attribution "
+            "is OS's general statement, \"Contains OS data © Crown copyright and database right "
+            "(year)\", with the release year.",
             "With 21 layers the collection lists 21 items, one over rashid's 20-child "
             "grouping threshold (PTL-CAT-001). The layers are OS's own; they are not regrouped.",
         ],
@@ -100,7 +104,10 @@ TEXTS = {
         ],
         "mirror_notes": [
             "Each layer keeps OS's column names and capitalisation (`Name`, `Area_Code`, ...). "
-            "Quote them in SQL: DuckDB matches them case-insensitively.",
+            "DuckDB matches column names case-insensitively, so `census_code` works too.",
+            "OS's known-issues page lists the County Electoral Division census code as "
+            "'999999999' on every feature. In version 2026-10 no feature has that value: all "
+            "1,398 carry an `E58` code. Check the value before relying on it in another release.",
         ],
         "keywords": ["boundaries", "administrative", "electoral", "local authority", "parish",
                      "constituency"],

@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "Hydro nodes by category",
+  "metadata": {
+    "portolan:description": "Hydro nodes (from zoom 10) coloured by hydro_node_category over grey watercourse links. Nodes with no category are drawn grey."
+  },
+  "sources": {
+    "open-rivers": {
+      "type": "vector",
+      "url": "pmtiles://../open-rivers.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 13,
+      "attribution": "Contains OS data © Crown Copyright and database rights 2026."
+    }
+  },
+  "layers": [
+    {
+      "id": "watercourse",
+      "type": "line",
+      "source": "open-rivers",
+      "source-layer": "watercourse_link",
+      "paint": {
+        "line-color": "#9ecae1",
+        "line-width": 1
+      }
+    },
+    {
+      "id": "hydro-node",
+      "type": "circle",
+      "source": "open-rivers",
+      "source-layer": "hydro_node",
+      "paint": {
+        "circle-radius": 3,
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "hydro_node_category"
+          ],
+          "source",
+          "#1b9e77",
+          "junction",
+          "#7570b3",
+          "outlet",
+          "#d95f02",
+          "#bbbbbb"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "waterlines",
+  "collection": "open-zoomstack",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -8.649924,
+          49.863142
+        ],
+        [
+          1.763537,
+          49.863142
+        ],
+        [
+          1.763537,
+          60.860837
+        ],
+        [
+          -8.649924,
+          60.860837
+        ],
+        [
+          -8.649924,
+          49.863142
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -8.649924,
+    49.863142,
+    1.763537,
+    60.860837
+  ],
+  "properties": {
+    "title": "OS Open Zoomstack: Waterlines (waterlines)",
+    "description": "The `waterlines` table of OS's OS Open Zoomstack GeoPackage, version 2026-12, as GeoParquet in EPSG:27700 (LineString). OS: \"Lines representing rivers, canals, drains and other linear bodies of water.\" ([source](https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/os-open-zoomstack/os-open-zoomstack-technical-specification/list-of-layers))",
+    "datetime": "2026-12-01T11:05:21Z",
+    "os:version": "2026-12",
+    "proj:code": "EPSG:27700",
+    "proj:bbox": [
+      5517.69,
+      5177.23,
+      655644.1,
+      1220308.96
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 2551158,
+    "table:columns": [
+      {
+        "name": "id",
+        "type": "int64",
+        "description": "Feature number in this layer of OS's GeoPackage. OS does not document it, so do not rely on it across releases."
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "description": "Feature type as OS classifies it in this layer. OS publishes no code list for it; the layer is described on the [list of layers](https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/os-open-zoomstack/os-open-zoomstack-technical-specification/list-of-layers) page."
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./waterlines.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Waterlines, GeoParquet (EPSG:27700)",
+      "description": "Every row and column of OS's `waterlines` table, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 149985266,
+      "file:checksum": "1220a74beb77dc01cc60c7df158885d82160fec6d7f37e4df87446faa80694520535",
+      "table:row_count": 2551158
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/waterlines/waterlines.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

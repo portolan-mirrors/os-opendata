@@ -1,0 +1,112 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "urban_areas",
+  "collection": "open-zoomstack",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -7.507548,
+          49.91139
+        ],
+        [
+          1.763915,
+          49.91139
+        ],
+        [
+          1.763915,
+          60.400108
+        ],
+        [
+          -7.507548,
+          60.400108
+        ],
+        [
+          -7.507548,
+          49.91139
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -7.507548,
+    49.91139,
+    1.763915,
+    60.400108
+  ],
+  "properties": {
+    "title": "OS Open Zoomstack: Urban areas (urban_areas)",
+    "description": "The `urban_areas` table of OS's OS Open Zoomstack GeoPackage, version 2026-12, as GeoParquet in EPSG:27700 (Polygon). OS: \"These are generalised polygons representing built-up areas for use at smaller scales.\" ([source](https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/os-open-zoomstack/os-open-zoomstack-technical-specification/list-of-layers))",
+    "datetime": "2026-12-01T11:05:21Z",
+    "os:version": "2026-12",
+    "proj:code": "EPSG:27700",
+    "proj:bbox": [
+      65362.63408293971,
+      10144.57841183697,
+      655672.1660528755,
+      1168644.2177008793
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 5600,
+    "table:columns": [
+      {
+        "name": "id",
+        "type": "int64",
+        "description": "Feature number in this layer of OS's GeoPackage. OS does not document it, so do not rely on it across releases."
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "description": "Feature type as OS classifies it in this layer. OS publishes no code list for it; the layer is described on the [list of layers](https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/os-open-zoomstack/os-open-zoomstack-technical-specification/list-of-layers) page."
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./urban_areas.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Urban areas, GeoParquet (EPSG:27700)",
+      "description": "Every row and column of OS's `urban_areas` table, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 24116170,
+      "file:checksum": "122001a8679fd2792d0d97eb656f148198dd528fd811e2661e37c52fb5bde9dd4fa2",
+      "table:row_count": 5600
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/urban_areas/urban_areas.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

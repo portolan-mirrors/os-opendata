@@ -1,0 +1,405 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "boundary-line",
+  "title": "Boundary-Line",
+  "description": "[Ordnance Survey](https://www.ordnancesurvey.co.uk/products/open-data) Boundary-Line, version 2026-10: administrative and electoral boundaries of Great Britain, from countries and counties down to parishes, wards and polling districts. Mirrored from the [OS Downloads API](https://api.os.uk/downloads/v1/products/BoundaryLine) as one GeoParquet item per GeoPackage layer, with PMTiles, values unchanged, under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Read the [agent guide](AGENTS.md) before you query.",
+  "license": "OGL-UK-3.0",
+  "keywords": [
+    "Ordnance Survey",
+    "OS OpenData",
+    "Great Britain",
+    "United Kingdom",
+    "boundaries",
+    "administrative",
+    "electoral",
+    "local authority",
+    "parish",
+    "constituency"
+  ],
+  "providers": [
+    {
+      "name": "Ordnance Survey",
+      "description": "Great Britain's national mapping agency. Produces and publishes OS OpenData through the OS Data Hub and the OS Downloads API.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.ordnancesurvey.co.uk/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts the OS OpenData downloads to GeoParquet, PMTiles and COG, writes the documentation and map styles, and hosts the mirror on Source Cooperative. Values are copied unchanged; see the processing notes.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/os-opendata",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "Contains OS data © Crown Copyright and database rights 2026.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -8.650007,
+          49.864636,
+          1.76895,
+          60.860846
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-10-01T09:47:18Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T08:04:22Z",
+  "os:version": "2026-10",
+  "os:release_date": "2026-10-01T09:47:18Z",
+  "os:update_frequency": "Boundary-Line is updated and released twice a year, in May and October.",
+  "assets": {
+    "items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Item index (stac-geoparquet), one row per layer",
+      "description": "A derived copy of the item JSON, for querying the layer list with DuckDB; the item JSON is normative.",
+      "roles": [
+        "collection-mirror"
+      ],
+      "file:size": 16776,
+      "file:checksum": "1220eb87f9d5275215e1734c33ea470eec3aa93a2436dbb8bf36e005c073e1841bfb"
+    },
+    "pmtiles": {
+      "href": "./boundary-line.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Boundary-Line, PMTiles (zoom 0-12, 18 layers)",
+      "description": "Vector tiles for the styles. Tile layers and their columns: `boundary_line_ceremonial_counties` (Area_Description, Name); `boundary_line_historic_counties` (Area_Description, Name); `community_ward` (Area_Description, Community, Name); `country_region` (Area_Code, Area_Description, Census_Code, Name); `county` (Area_Code, Area_Description, Census_Code, Name); `county_electoral_division` (Area_Code, Area_Description, Census_Code, Name); `district_borough_unitary` (Area_Code, Area_Description, Census_Code, Name); `district_borough_unitary_ward` (Area_Code, Area_Description, Census_Code, Name); `english_region` (Area_Code, Area_Description, Census_Code, Name); `greater_london_const` (Area_Code, Area_Description, Census_Code, Name); `high_water` (Feature_Code, Feature_Description); `historic_european_region` (Area_Description, Name); `parish` (Area_Code, Area_Description, Census_Code, Name); `polling_districts_england` (County, Distric_Bo, PD_ID, Parish, Ward); `scotland_and_wales_const` (Area_Code, Area_Description, Census_Code, Name); `scotland_and_wales_region` (Area_Code, Area_Description, Census_Code, Name); `unitary_electoral_division` (Area_Code, Area_Description, Census_Code, Name); `westminster_const` (Area_Code, Area_Description, Census_Code, Name). Query the GeoParquet for the rest.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 111429136,
+      "file:checksum": "1220dea6cade303396f4d0c749600c7965ed3eb71145c6e4df9474524cb4ba464945",
+      "pmtiles:layers": [
+        "boundary_line_ceremonial_counties",
+        "boundary_line_historic_counties",
+        "community_ward",
+        "country_region",
+        "county",
+        "county_electoral_division",
+        "district_borough_unitary",
+        "district_borough_unitary_ward",
+        "english_region",
+        "greater_london_const",
+        "high_water",
+        "historic_european_region",
+        "parish",
+        "polling_districts_england",
+        "scotland_and_wales_const",
+        "scotland_and_wales_region",
+        "unitary_electoral_division",
+        "westminster_const"
+      ]
+    },
+    "style-local-authorities": {
+      "href": "./styles/local-authorities.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Local authorities by type",
+      "description": "District, borough and unitary authority areas filled by Area_Description, with the high water mark.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1504,
+      "file:checksum": "122031bb3e0bb3d085e8c92ec2df263527603d246f8d2e2251994d76a5d14143212f"
+    },
+    "style-parishes": {
+      "href": "./styles/parishes.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Parishes and communities",
+      "description": "Parish and community areas filled by whether they are civil (Area_Description).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1335,
+      "file:checksum": "1220ee04e16b3e50cab2f38d168c484ff776d995dfac3ccae0a985c2689728490ff9"
+    },
+    "style-westminster": {
+      "href": "./styles/westminster.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Westminster constituencies",
+      "description": "Westminster parliamentary constituency outlines (westminster_const) over English regions and the countries of Scotland and Wales, filled by Area_Description. The fill gives a legend; the constituency outlines do not.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2022,
+      "file:checksum": "12201b5f01a0246390a82c8a587c3660cc68f8cc2e2a70e74e0c371c166f45a462f5"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Boundary-Line: default style over a light basemap",
+      "description": "Render of the default style at the collection's full extent.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 251548,
+      "file:checksum": "12201733c38bc570d2fbbc8e05a67c68f703020c39421a8b1292317b9c9f2752a2d7"
+    },
+    "source": {
+      "href": "https://api.os.uk/downloads/v1/products/BoundaryLine/downloads?area=GB&format=GeoPackage&redirect",
+      "type": "application/zip",
+      "title": "OS Downloads API: bdline_gpkg_gb.zip (GeoPackage, GB, version 2026-10)",
+      "description": "The file this collection was converted from. The API redirects to a short-lived signed URL on OS's file store. The checksum is the API's md5.",
+      "roles": [
+        "source"
+      ],
+      "file:size": 807667201,
+      "file:checksum": "d5011031a612581f5f0877dff4641405df7c9b"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Ordnance Survey OpenData (Great Britain)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Ordnance Survey OpenData (Great Britain)"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/collection.json",
+      "type": "application/json",
+      "title": "Boundary-Line"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/additional-product-details",
+      "type": "text/html",
+      "title": "Boundary-Line documentation on docs.os.uk (original source)"
+    },
+    {
+      "rel": "via",
+      "href": "https://api.os.uk/downloads/v1/products/BoundaryLine",
+      "type": "application/json",
+      "title": "OS Downloads API product record for BoundaryLine"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "type": "text/html",
+      "title": "Open Government Licence v3.0"
+    },
+    {
+      "rel": "license",
+      "href": "https://docs.os.uk/os-downloads/resources/site-resources/terms-and-conditions",
+      "type": "text/html",
+      "title": "OS Downloads terms and conditions (OS OpenData under the OGL)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./boundary-line.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Boundary-Line, PMTiles (zoom 0-12, 18 layers)",
+      "pmtiles:layers": [
+        "boundary_line_ceremonial_counties",
+        "boundary_line_historic_counties",
+        "community_ward",
+        "country_region",
+        "county",
+        "county_electoral_division",
+        "district_borough_unitary",
+        "district_borough_unitary_ward",
+        "english_region",
+        "greater_london_const",
+        "high_water",
+        "historic_european_region",
+        "parish",
+        "polling_districts_england",
+        "scotland_and_wales_const",
+        "scotland_and_wales_region",
+        "unitary_electoral_division",
+        "westminster_const"
+      ]
+    },
+    {
+      "rel": "item",
+      "href": "./boundary_line_ceremonial_counties/boundary_line_ceremonial_counties.json",
+      "type": "application/geo+json",
+      "title": "Ceremonial counties (boundary_line_ceremonial_counties)"
+    },
+    {
+      "rel": "item",
+      "href": "./boundary_line_historic_counties/boundary_line_historic_counties.json",
+      "type": "application/geo+json",
+      "title": "Historic counties (boundary_line_historic_counties)"
+    },
+    {
+      "rel": "item",
+      "href": "./community_ward/community_ward.json",
+      "type": "application/geo+json",
+      "title": "Community ward (community_ward)"
+    },
+    {
+      "rel": "item",
+      "href": "./country_region/country_region.json",
+      "type": "application/geo+json",
+      "title": "Country region (country_region)"
+    },
+    {
+      "rel": "item",
+      "href": "./county/county.json",
+      "type": "application/geo+json",
+      "title": "County (county)"
+    },
+    {
+      "rel": "item",
+      "href": "./county_electoral_division/county_electoral_division.json",
+      "type": "application/geo+json",
+      "title": "County electoral division (county_electoral_division)"
+    },
+    {
+      "rel": "item",
+      "href": "./district_borough_unitary/district_borough_unitary.json",
+      "type": "application/geo+json",
+      "title": "District borough unitary (district_borough_unitary)"
+    },
+    {
+      "rel": "item",
+      "href": "./district_borough_unitary_ward/district_borough_unitary_ward.json",
+      "type": "application/geo+json",
+      "title": "District borough unitary ward (district_borough_unitary_ward)"
+    },
+    {
+      "rel": "item",
+      "href": "./english_region/english_region.json",
+      "type": "application/geo+json",
+      "title": "English region (english_region)"
+    },
+    {
+      "rel": "item",
+      "href": "./greater_london_const/greater_london_const.json",
+      "type": "application/geo+json",
+      "title": "Greater London constituencies (greater_london_const)"
+    },
+    {
+      "rel": "item",
+      "href": "./high_water/high_water.json",
+      "type": "application/geo+json",
+      "title": "High water (high_water)"
+    },
+    {
+      "rel": "item",
+      "href": "./historic_european_region/historic_european_region.json",
+      "type": "application/geo+json",
+      "title": "Historic European region (historic_european_region)"
+    },
+    {
+      "rel": "item",
+      "href": "./parish/parish.json",
+      "type": "application/geo+json",
+      "title": "Parish (parish)"
+    },
+    {
+      "rel": "item",
+      "href": "./polling_districts_england/polling_districts_england.json",
+      "type": "application/geo+json",
+      "title": "Polling districts England (polling_districts_england)"
+    },
+    {
+      "rel": "item",
+      "href": "./scotland_and_wales_const/scotland_and_wales_const.json",
+      "type": "application/geo+json",
+      "title": "Scotland and Wales constituencies (scotland_and_wales_const)"
+    },
+    {
+      "rel": "item",
+      "href": "./scotland_and_wales_region/scotland_and_wales_region.json",
+      "type": "application/geo+json",
+      "title": "Scotland and Wales region (scotland_and_wales_region)"
+    },
+    {
+      "rel": "item",
+      "href": "./unitary_electoral_division/unitary_electoral_division.json",
+      "type": "application/geo+json",
+      "title": "Unitary electoral division (unitary_electoral_division)"
+    },
+    {
+      "rel": "item",
+      "href": "./westminster_const/westminster_const.json",
+      "type": "application/geo+json",
+      "title": "Westminster constituencies (westminster_const)"
+    },
+    {
+      "rel": "related",
+      "href": "../open-uprn/collection.json",
+      "type": "application/json",
+      "title": "OS Open UPRN"
+    },
+    {
+      "rel": "related",
+      "href": "../code-point-open/collection.json",
+      "type": "application/json",
+      "title": "Code-Point Open"
+    },
+    {
+      "rel": "related",
+      "href": "../open-built-up-areas/collection.json",
+      "type": "application/json",
+      "title": "OS Open Built Up Areas"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/boundary-line/collection.json",
+      "type": "text/html",
+      "title": "Boundary-Line in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/os-opendata",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/os-opendata/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/os-opendata",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ]
+}

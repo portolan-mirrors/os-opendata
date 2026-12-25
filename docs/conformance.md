@@ -29,7 +29,12 @@ means. Review the new rules before you raise the bounds.
 
 ## Accepted deviations
 
-None.
+None at error severity. Two findings below error severity are expected and stay:
+
+| Rule | Severity | Where | Why it stays |
+|---|---|---|---|
+| PTL-CAT-001 | warning | `open-zoomstack` (21 items) | One item per table of OS's Zoomstack GeoPackage. Grouping OS's layers into invented subcatalogs would add structure OS does not have, for one item over the threshold of 20. |
+| PTL-PRO-002 | info | every collection | The rule asks for a `canonical` link when the upstream publishes STAC. OS publishes no STAC catalog for OS OpenData, so there is nothing to link; each collection links OS's documentation and API record as `via`. |
 
 <!--
 When you accept one, add a row and a section explaining it, like this:

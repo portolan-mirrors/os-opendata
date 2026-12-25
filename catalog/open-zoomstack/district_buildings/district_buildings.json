@@ -1,0 +1,107 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "district_buildings",
+  "collection": "open-zoomstack",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -8.585087,
+          49.87281
+        ],
+        [
+          1.761857,
+          49.87281
+        ],
+        [
+          1.761857,
+          60.85548
+        ],
+        [
+          -8.585087,
+          60.85548
+        ],
+        [
+          -8.585087,
+          49.87281
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -8.585087,
+    49.87281,
+    1.761857,
+    60.85548
+  ],
+  "properties": {
+    "title": "OS Open Zoomstack: District buildings (district_buildings)",
+    "description": "The `district_buildings` table of OS's OS Open Zoomstack GeoPackage, version 2026-12, as GeoParquet in EPSG:27700 (Polygon). OS: \"Generalised building footprints at both local and district resolutions. The local buildings have a unique identifier which can be used to style features distinctly. The identifier will not be persistent between product versions and therefore there will be no change history information for a feature.\" ([source](https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/os-open-zoomstack/os-open-zoomstack-technical-specification/list-of-layers))",
+    "datetime": "2026-12-01T11:05:21Z",
+    "os:version": "2026-12",
+    "proj:code": "EPSG:27700",
+    "proj:bbox": [
+      9261.5,
+      6434.3,
+      655532.21,
+      1219702.01
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 2792573,
+    "table:columns": [
+      {
+        "name": "id",
+        "type": "int64",
+        "description": "Feature number in this layer of OS's GeoPackage. OS does not document it, so do not rely on it across releases."
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./district_buildings.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "District buildings, GeoParquet (EPSG:27700)",
+      "description": "Every row and column of OS's `district_buildings` table, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 392783913,
+      "file:checksum": "1220f91b3b91dfc577009179fc25528f88c1f9691e14cc6d5de95a9f33d3a122eba0",
+      "table:row_count": 2792573
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/district_buildings/district_buildings.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

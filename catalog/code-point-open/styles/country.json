@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "Postcodes by country",
+  "metadata": {
+    "portolan:description": "Postcode unit points coloured by country_code (GSS codes for England, Scotland and Wales)."
+  },
+  "sources": {
+    "code-point-open": {
+      "type": "vector",
+      "url": "pmtiles://../code-point-open.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 14,
+      "attribution": "Contains Ordnance Survey data © Crown copyright and database right 2026. Contains Royal Mail data © Royal Mail copyright and database right 2026. Contains National Statistics data © Crown copyright and database right 2026."
+    }
+  },
+  "layers": [
+    {
+      "id": "postcode",
+      "type": "circle",
+      "source": "code-point-open",
+      "source-layer": "code-point-open",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "country_code"
+          ],
+          "E92000001",
+          "#c0392b",
+          "S92000003",
+          "#2471a3",
+          "W92000004",
+          "#229954",
+          "#999999"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.8,
+          14,
+          4
+        ]
+      }
+    }
+  ]
+}

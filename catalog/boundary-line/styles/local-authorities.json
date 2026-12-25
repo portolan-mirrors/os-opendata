@@ -1,0 +1,63 @@
+{
+  "version": 8,
+  "name": "Local authorities by type",
+  "metadata": {
+    "portolan:description": "District, borough and unitary authority areas filled by Area_Description, with the high water mark."
+  },
+  "sources": {
+    "boundary-line": {
+      "type": "vector",
+      "url": "pmtiles://../boundary-line.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "attribution": "Contains OS data © Crown Copyright and database rights 2026."
+    }
+  },
+  "layers": [
+    {
+      "id": "district_borough_unitary-fill",
+      "type": "fill",
+      "source": "boundary-line",
+      "source-layer": "district_borough_unitary",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "Area_Description"
+          ],
+          "District",
+          "#a6cee3",
+          "Unitary Authority",
+          "#b2df8a",
+          "Metropolitan District",
+          "#fb9a99",
+          "London Borough",
+          "#fdbf6f",
+          "#dddddd"
+        ],
+        "fill-opacity": 0.75
+      }
+    },
+    {
+      "id": "district_borough_unitary-line",
+      "type": "line",
+      "source": "boundary-line",
+      "source-layer": "district_borough_unitary",
+      "paint": {
+        "line-color": "#555555",
+        "line-width": 0.6
+      }
+    },
+    {
+      "id": "high-water",
+      "type": "line",
+      "source": "boundary-line",
+      "source-layer": "high_water",
+      "paint": {
+        "line-color": "#2b6c9e",
+        "line-width": 0.5
+      }
+    }
+  ]
+}

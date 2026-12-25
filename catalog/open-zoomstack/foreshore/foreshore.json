@@ -1,0 +1,107 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "foreshore",
+  "collection": "open-zoomstack",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -8.648511,
+          49.863142
+        ],
+        [
+          1.763537,
+          49.863142
+        ],
+        [
+          1.763537,
+          60.860837
+        ],
+        [
+          -8.648511,
+          60.860837
+        ],
+        [
+          -8.648511,
+          49.863142
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -8.648511,
+    49.863142,
+    1.763537,
+    60.860837
+  ],
+  "properties": {
+    "title": "OS Open Zoomstack: Foreshore (foreshore)",
+    "description": "The `foreshore` table of OS's OS Open Zoomstack GeoPackage, version 2026-12, as GeoParquet in EPSG:27700 (Polygon). OS: \"These polygons depict the part of the shore or beach which lies between the Mean Low Water Mark and Mean High Water Mark.\" ([source](https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/os-open-zoomstack/os-open-zoomstack-technical-specification/list-of-layers))",
+    "datetime": "2026-12-01T11:05:21Z",
+    "os:version": "2026-12",
+    "proj:code": "EPSG:27700",
+    "proj:bbox": [
+      5603.58,
+      5177.23,
+      655644.1,
+      1220308.96
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 35723,
+    "table:columns": [
+      {
+        "name": "id",
+        "type": "int64",
+        "description": "Feature number in this layer of OS's GeoPackage. OS does not document it, so do not rely on it across releases."
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./foreshore.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Foreshore, GeoParquet (EPSG:27700)",
+      "description": "Every row and column of OS's `foreshore` table, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 28938285,
+      "file:checksum": "1220f03beb4e3af84f6f54f1b95e7bc16c30d9db6e0ccdbee2183dfb260c80272d98",
+      "table:row_count": 35723
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/foreshore/foreshore.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

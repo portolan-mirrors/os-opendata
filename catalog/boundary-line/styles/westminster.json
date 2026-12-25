@@ -1,0 +1,94 @@
+{
+  "version": 8,
+  "name": "Westminster constituencies over regions",
+  "metadata": {
+    "portolan:description": "Westminster parliamentary constituency outlines (westminster_const) over English regions and the countries of Scotland and Wales, filled by Area_Description. The fill gives a legend; the constituency outlines do not."
+  },
+  "sources": {
+    "boundary-line": {
+      "type": "vector",
+      "url": "pmtiles://../boundary-line.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "attribution": "Contains OS data © Crown Copyright and database rights 2026."
+    }
+  },
+  "layers": [
+    {
+      "id": "english-region-fill",
+      "type": "fill",
+      "source": "boundary-line",
+      "source-layer": "english_region",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "Area_Description"
+          ],
+          "English Region",
+          "#e5d8bd",
+          "#eeeeee"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "country-fill",
+      "type": "fill",
+      "source": "boundary-line",
+      "source-layer": "country_region",
+      "filter": [
+        "in",
+        [
+          "get",
+          "Name"
+        ],
+        [
+          "literal",
+          [
+            "Scotland",
+            "Wales"
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "Name"
+          ],
+          "Scotland",
+          "#cbd5e8",
+          "Wales",
+          "#f4cae4",
+          "#eeeeee"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "westminster-line",
+      "type": "line",
+      "source": "boundary-line",
+      "source-layer": "westminster_const",
+      "paint": {
+        "line-color": "#54278f",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.3,
+          10,
+          1.5
+        ]
+      }
+    }
+  ]
+}

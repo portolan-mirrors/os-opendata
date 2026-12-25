@@ -1,0 +1,112 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "historic_european_region",
+  "collection": "boundary-line",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -8.650007,
+          49.864637
+        ],
+        [
+          1.768912,
+          49.864637
+        ],
+        [
+          1.768912,
+          60.860846
+        ],
+        [
+          -8.650007,
+          60.860846
+        ],
+        [
+          -8.650007,
+          49.864637
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -8.650007,
+    49.864637,
+    1.768912,
+    60.860846
+  ],
+  "properties": {
+    "title": "Boundary-Line: Historic European region (historic_european_region)",
+    "description": "The `historic_european_region` table of OS's Boundary-Line GeoPackage, version 2026-10, as GeoParquet in EPSG:27700 (MultiPolygon).",
+    "datetime": "2026-10-01T09:47:18Z",
+    "os:version": "2026-10",
+    "proj:code": "EPSG:27700",
+    "proj:bbox": [
+      5512.9985,
+      5333.81,
+      655988.9963,
+      1220309.8808
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 2742,
+    "table:columns": [
+      {
+        "name": "Name",
+        "type": "string",
+        "description": "Name of the Ceremonial County, Historic County or Historic European Region. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/historical-and-ceremonial-boundaries-features))"
+      },
+      {
+        "name": "Area_Description",
+        "type": "string",
+        "description": "Classification set to Ceremonial County or Historic County or Historic European Region. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/historical-and-ceremonial-boundaries-features))"
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./historic_european_region.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Historic European region, GeoParquet (EPSG:27700)",
+      "description": "Every row and column of OS's `historic_european_region` table, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 15171031,
+      "file:checksum": "1220a4327100e176fe1e8132178cea72f66ee11b645f785f70db7ab50c3758b88a17",
+      "table:row_count": 2742
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/historic_european_region/historic_european_region.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

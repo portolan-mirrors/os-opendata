@@ -1,0 +1,107 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "land",
+  "collection": "open-zoomstack",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -8.649924,
+          49.863213
+        ],
+        [
+          1.763527,
+          49.863213
+        ],
+        [
+          1.763527,
+          60.860754
+        ],
+        [
+          -8.649924,
+          60.860754
+        ],
+        [
+          -8.649924,
+          49.863213
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -8.649924,
+    49.863213,
+    1.763527,
+    60.860754
+  ],
+  "properties": {
+    "title": "OS Open Zoomstack: Land (land)",
+    "description": "The `land` table of OS's OS Open Zoomstack GeoPackage, version 2026-12, as GeoParquet in EPSG:27700 (Polygon). OS: \"This layer depicts the shape of Great Britain. (GeoPackage only)\" ([source](https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/os-open-zoomstack/os-open-zoomstack-technical-specification/list-of-layers))",
+    "datetime": "2026-12-01T11:05:21Z",
+    "os:version": "2026-12",
+    "proj:code": "EPSG:27700",
+    "proj:bbox": [
+      5517.690932577878,
+      5184.801600813488,
+      655643.4411849558,
+      1220300.4199525
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 47699,
+    "table:columns": [
+      {
+        "name": "id",
+        "type": "int64",
+        "description": "Feature number in this layer of OS's GeoPackage. OS does not document it, so do not rely on it across releases."
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./land.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Land, GeoParquet (EPSG:27700)",
+      "description": "Every row and column of OS's `land` table, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 58924802,
+      "file:checksum": "12208d9bf7cc525d465403121e08a7eb54dc9e36df14ccee97f1ada29335fd72fa2c",
+      "table:row_count": 47699
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/land/land.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

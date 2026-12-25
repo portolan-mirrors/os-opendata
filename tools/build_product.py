@@ -66,11 +66,6 @@ def sha256_multihash(path: Path) -> str:
     return "1220" + h.hexdigest()
 
 
-def md5_multihash(hexdigest: str) -> str:
-    """The API's md5 as a multihash (0xd5 md5, 0x10 = 16 bytes)."""
-    return "d510" + hexdigest
-
-
 def extract_member(zpath: Path, suffix: str, dest: Path) -> Path:
     """Stream one member out of a zip. OS zips carry no permission bits, so
     `unzip` writes unreadable files; reading through zipfile avoids that."""

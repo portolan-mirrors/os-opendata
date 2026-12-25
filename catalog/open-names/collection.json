@@ -1,0 +1,422 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "open-names",
+  "title": "OS Open Names",
+  "description": "[Ordnance Survey](https://www.ordnancesurvey.co.uk/products/open-data) OS Open Names, version 2026-10: place names, road names and numbers, and postcodes of Great Britain as points, with the places that contain them. Mirrored from the [OS Downloads API](https://api.os.uk/downloads/v1/products/OpenNames) as GeoParquet with PMTiles, values unchanged, under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Read the [agent guide](AGENTS.md) before you query.",
+  "license": "OGL-UK-3.0",
+  "keywords": [
+    "Ordnance Survey",
+    "OS OpenData",
+    "Great Britain",
+    "United Kingdom",
+    "gazetteer",
+    "place names",
+    "geocoding",
+    "postcodes",
+    "roads"
+  ],
+  "providers": [
+    {
+      "name": "Ordnance Survey",
+      "description": "Great Britain's national mapping agency. Produces and publishes OS OpenData through the OS Data Hub and the OS Downloads API.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.ordnancesurvey.co.uk/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts the OS OpenData downloads to GeoParquet, PMTiles and COG, writes the documentation and map styles, and hosts the mirror on Source Cooperative. Values are copied unchanged; see the processing notes.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/os-opendata",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "Contains OS data © Crown Copyright and database rights 2026. Contains Royal Mail data © Royal Mail copyright and database right 2026. Contains National Statistics data © Crown copyright and database right 2026.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -8.647027,
+          49.862958,
+          1.763942,
+          60.860284
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-10-20T11:15:39Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T06:57:31Z",
+  "os:version": "2026-10",
+  "os:release_date": "2026-10-20T11:15:39Z",
+  "os:update_frequency": "This product is updated quarterly in January, April, July, October.",
+  "assets": {
+    "data": {
+      "href": "./open-names.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "OS Open Names, GeoParquet (EPSG:27700, every column)",
+      "description": "Every row and column OS supplies, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 94096341,
+      "file:checksum": "1220ae003f71fd3058684e634c42728fc9b58d32ff260f35eb3d118167200897562e",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 3050396,
+      "proj:code": "EPSG:27700"
+    },
+    "pmtiles": {
+      "href": "./open-names.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OS Open Names, PMTiles (zoom 0-14, 1 layer)",
+      "description": "Vector tiles for the styles. Tile layers and their columns: `open-names` (country, id, local_type, name1, type). Query the GeoParquet for the rest.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 287852895,
+      "file:checksum": "1220abc4b3b3f5b4cd72ca8ccdb9fc5b81625772dc2b5e021c1b84f177c5e2376dfa",
+      "pmtiles:layers": [
+        "open-names"
+      ]
+    },
+    "style-name-type": {
+      "href": "./styles/name-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Names by type",
+      "description": "Every named place coloured by its OS Open Names type. Points carry no legend in the data browser.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1382,
+      "file:checksum": "1220c6d369982f2074c14d74e8e131e1bcd81e8c31ae0b8180f4765c307676cba47c"
+    },
+    "style-settlements": {
+      "href": "./styles/settlements.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Settlements",
+      "description": "Only populated places (type populatedPlace), coloured by local_type from City to Hamlet, with their names from zoom 9.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2172,
+      "file:checksum": "1220e7450ef285e7d1dd2929ac9383f35ae9dc452844b4c5be5b843f997a358b69e5"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "OS Open Names: default style over a light basemap",
+      "description": "Render of the default style at the collection's full extent.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 245460,
+      "file:checksum": "1220657a0bded2a5d0e3d16ad644111c21177b21eabcfd3befc9407590465d037b9c"
+    },
+    "source": {
+      "href": "https://api.os.uk/downloads/v1/products/OpenNames/downloads?area=GB&format=GeoPackage&redirect",
+      "type": "application/zip",
+      "title": "OS Downloads API: opname_gpkg_gb.zip (GeoPackage, GB, version 2026-10)",
+      "description": "The file this collection was converted from. The API redirects to a short-lived signed URL on OS's file store. The checksum is the API's md5.",
+      "roles": [
+        "source"
+      ],
+      "file:size": 209544222,
+      "file:checksum": "d5011007d2f41ee34c6bef25802412650b01c7"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Ordnance Survey OpenData (Great Britain)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Ordnance Survey OpenData (Great Britain)"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-names/collection.json",
+      "type": "application/json",
+      "title": "OS Open Names"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names",
+      "type": "text/html",
+      "title": "OS Open Names documentation on docs.os.uk (original source)"
+    },
+    {
+      "rel": "via",
+      "href": "https://api.os.uk/downloads/v1/products/OpenNames",
+      "type": "application/json",
+      "title": "OS Downloads API product record for OpenNames"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "type": "text/html",
+      "title": "Open Government Licence v3.0"
+    },
+    {
+      "rel": "license",
+      "href": "https://docs.os.uk/os-downloads/resources/site-resources/terms-and-conditions",
+      "type": "text/html",
+      "title": "OS Downloads terms and conditions (OS OpenData under the OGL)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./open-names.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OS Open Names, PMTiles (zoom 0-14, 1 layer)",
+      "pmtiles:layers": [
+        "open-names"
+      ]
+    },
+    {
+      "rel": "related",
+      "href": "../code-point-open/collection.json",
+      "type": "application/json",
+      "title": "Code-Point Open"
+    },
+    {
+      "rel": "related",
+      "href": "../open-roads/collection.json",
+      "type": "application/json",
+      "title": "OS Open Roads"
+    },
+    {
+      "rel": "related",
+      "href": "../open-zoomstack/collection.json",
+      "type": "application/json",
+      "title": "OS Open Zoomstack"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/open-names/collection.json",
+      "type": "text/html",
+      "title": "OS Open Names in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/os-opendata",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/os-opendata/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/os-opendata",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 3050396,
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "A unique identifier that enables records to be identified easily. The identifier will be persistent for all LocalTypes, except Section of Named Road and Section of Numbered Road. Settlements will have a TOID range allocated. Postcodes will use the postcode without spaces as the identifier. Roads will reuse identifiers from OS MasterMap Highways Network. For Section of Named Road and Section of Numbered Road, a Fid is supplied as the Id. For example, ID_4e27cf36-1157-4748-a7ab-4c63283ba101. This Fid will not persist through product releases. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "names_uri",
+      "type": "string",
+      "description": "INSPIRE identifier for the Named Place which is maintained along with the version number and version date to reflect the life cycle of the feature. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "name1",
+      "type": "string",
+      "description": "The proper noun that applies to the real world entity. Names that are prefixed by the definite article are not formatted for alphabetical sorting, that is, ‘The Pennines’ not ‘Pennines, The’. This is likely to be the attribute most used when searching the product. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "name1_lang",
+      "type": "string",
+      "description": "The language type is only set where more than one name exists. See Language code list. Values: `NULL`: The language type is not set if there is only one name. This appears as \\<gn:language nilReason=\"inapplicable\" xsi:nil=\"true\"/> (that is, the concept of language is not applicable to ‘Accepted’ names). NULL is also used if there are two names, and the language of one or both of the names is not recorded as English, Welsh or Gaelic. This appears as \\<gn:sourceOfName nilReason=”unknown” xsi:nil=”true”/>.; `cym`: The name is in the Welsh language.; `eng`: The name is in the English language.; `gla`: The name is in the Scottish Gaelic language. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "name2",
+      "type": "string",
+      "description": "The proper noun that applies to the real world entity. Names that are prefixed by the definite article are not formatted for alphabetical sorting, that is, ‘The Pennines’ not ‘Pennines, The’. This is likely to be the attribute most used when searching the product. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "name2_lang",
+      "type": "string",
+      "description": "The language type is only set where more than one name exists. See Language code list. Values: `NULL`: The language type is not set if there is only one name. This appears as \\<gn:language nilReason=\"inapplicable\" xsi:nil=\"true\"/> (that is, the concept of language is not applicable to ‘Accepted’ names). NULL is also used if there are two names, and the language of one or both of the names is not recorded as English, Welsh or Gaelic. This appears as \\<gn:sourceOfName nilReason=”unknown” xsi:nil=”true”/>.; `cym`: The name is in the Welsh language.; `eng`: The name is in the English language.; `gla`: The name is in the Scottish Gaelic language. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "description": "The INSPIRE type of named place being represented by the specific feature. Values: `administrative unit`: Units of administration, dividing areas where Member States have and / or exercise jurisdictional rights, for local, regional and national governance, separated by administrative boundaries.; `building`: Geographical location of buildings.; `hydrography`: A name related to a water feature.; `landcover`: A name related to land cover, such as a Beach or Urban Greenspace.; `landform`: A name related to a land form, such as a hill, mountain or headland.; `other`: A spatial object not included in the other types of the code list. Data includes postcodes.; `populatedPlace`: A name for a place inhabited by people.; `protected site`: Area designated or managed within a framework of international, Community and Member States' legislation to achieve specific conservation objectives.; `transportNetwork`: A name for a feature related to road, rail, air or water transport. The data only includes named and numbered roads. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "local_type",
+      "type": "string",
+      "description": "The Ordnance Survey classification for the named place being represented by the specific feature. The LocalType will enable you to make your searches more efficient. Values: `Airfield`: A named area of ground where aircraft take off and land. It may have some permanent buildings, but it is smaller than an airport and may be for private use only.; `Airport`: A named site where aircraft land and take off and which provide facilities for handling passengers, air freight and servicing aircraft.; `Bay`: A named area of open water, which is largely surrounded by (and often sheltered by) land.; `Beach`: A named area of sand and / or shingle either adjacent to, or straddling, mean high water or the shore of an inland water feature such as a river or lake.; `Bus Station`: A named place where buses begin, break or end their journey and at which passengers may embark or disembark.; `Bus Station, Coach Station`: A named place where buses and coaches begin, break or end their journey and at which passengers may embark or disembark.; `Channel`: A named relatively narrow stretch of water, connecting two or more open bodies of water.; `Chemical Works`: A named site where the principles of chemistry are applied to materials to create different materials on a large scale.; `Cirque Or Hollow`: A named natural depression in the landscape.; `City`: A named centre of business and population, vested with City status by virtue of Royal Charter.; `Cliff Or Slope`: A named steep cliff or slope running from the clifftops down towards the sea.; `Coach Station`: A named place where coaches begin, break or end a journey and at which passengers may embark or disembark.; `Coastal Headland`: A named prominent mass of land raised above the surrounding tidal water on several sides.; `Electricity Distribution`: A named site used to handle electricity as part of the process of distributing electricity nationally.; `Electricity Production`: A named feature where electricity is generated on a large scale.; `Estuary`: A named partially enclosed area of sea, at the mouth of one or more rivers.; `Further Education`: An educational establishment for academic and vocational qualifications below degree level undertaken after age 16.; `Further Education, Higher or University Education`: An educational establishment providing Further Education and Higher or University Education.; `Further Education, Higher or University Education, Non State Secondary Education`: An educational establishment providing Further Education, Higher or University Education, and Non State Secondary Education.; `Further Education, Non State Primary Education`: An educational establishment providing Further Education and Non State Primary Education.; `Further Education, Non State Primary Education, Non State Secondary Education`: An educational establishment providing Further Education, Non State Primary Education, and Non State Secondary Education.; `Further Education, Non State Secondary Education`: An educational establishment providing Further Education and Non State Secondary Education.; `Further Education, Non State Secondary Education, Primary Education`: An educational establishment providing Further Education, Non State Secondary Education, and Primary Education.; `Further Education, Primary Education`: An educational establishment providing Further Education and Primary Education.; `Further Education, Primary Education, Secondary Education, Special Needs Education`: An educational establishment providing Further Education, Primary Education, Secondary Education, and Special Needs Education.; `Further Education, Primary Education, Special Needs Education`: An educational establishment providing Further Education, Primary Education, and Special Needs Education.; `Further Education, Secondary Education`: An educational establishment providing Further Education and Secondary Education.; `Further Education, Secondary Education, Special Needs Education`: An educational establishment providing Further Education, Secondary Education, and Special Needs Education.; `Further Education, Special Needs Education`: An educational establishment providing Further Education and Special Needs Education.; `Gas Distribution or Storage`: A named site associated with the storing or supply of gas to users.; `Group Of Islands`: A named set of islands in the sea.; `Hamlet`: A settlement smaller than a village.; `Harbour`: A named area of naturally or artificially protected water on a coast where boats can anchor or moor.; `Helicopter Station`: A named facility from where bodies such as the police or ambulance service operate helicopter operations.; `Heliport`: A named airport specifically designed for use by helicopters.; `Higher or University Education`: A named site where students study at National Qualifications Framework level 4 and above.; `Hill Or Mountain`: A named area of land that is higher than the surrounding land.; `Hill Or Mountain Ranges`: A named chain of mountains or hills bordered by highlands or separated from other mountains or hills by passes or valleys.; `Hospice`: A named medical facility to care for patients with terminal conditions.; `Hospital`: A named medical facility that provides second level care.; `Hospital, Medical Care Accommodation`: A named medical facility providing second level care and long-term medical accommodation.; `Inland Water`: A named area of permanent non-tidal water that cannot be given a more refined classification.; `Island`: A named area of land completely surrounded by water.; `Medical Care Accommodation`: A named site that provides both long-term medical accommodation and medical care.; `Named Road`: Distinctive name for a road.; `Non State Primary Education`: An educational establishment for children from the ages of seven to eleven that is not funded by the state.; `Non State Primary Education, Non State Secondary Education`: An educational establishment providing Non State Primary Education and Non State Secondary Education.; `Non State Primary Education, Secondary Education`: An educational establishment providing Non State Primary Education and Secondary Education.; `Non State Primary Education, Special Needs Education`: An educational establishment providing Non State Primary Education and Special Needs Education.; `Non State Secondary Education`: An educational establishment for children of eleven years and over, that is not funded by the state.; `Non State Secondary Education, Primary Education`: An educational establishment providing Non State Secondary Education and Primary Education.; `Numbered Road`: Department for Transport road number for Motorways, A Roads and B Roads.; `Oil Distribution or Storage`: A named depot where oil is stored.; `Oil Refining`: A named facility where crude oil is refined.; `Oil Terminal`: A named storage point and distribution centre at the head of an oil pipeline.; `Other Coastal Landform`: A named area of landform on the coast, for example, a stand-alone rock or a steep-sided gully.; `Other Landcover`: A named area of land in rural areas.; `Other Landform`: A named prominent mass of land raised above the surrounding terrain on several sides.; `Other Settlement`: London Borough, Urban Development, Rural Locality, Crofting Locality or Named Group of Buildings.; `Passenger Ferry Terminal`: A named site facilitating the embarkation and disembarkation of pedestrian ferry passengers.; `Passenger Ferry Terminal, Vehicular Ferry Terminal`: A named site facilitating the embarkation and disembarkation of pedestrian ferry passengers, and ferry passengers and their vehicles.; `Port Consisting of Docks and Nautical Berthing`: A named complex with extensive infrastructure where a ship’s cargo is loaded and unloaded, or vessels berthed.; `Postcode`: Royal Mail postcode, for example, SO16 0AS.; `Primary Education`: An educational establishment for children from the ages of seven to eleven that is funded principally by the state.; `Primary Education, Secondary Education`: An educational establishment providing Primary Education and Secondary Education.; `Primary Education, Secondary Education, Special Needs Education`: An educational establishment providing Primary Education, Secondary Education, and Special Needs Education.; `Primary Education, Special Needs Education`: An educational establishment providing Primary Education and Special Needs Education.; `Railway`: A named railway network.; `Railway Station`: A named site comprising a building and platforms by a light railway network or railway network where a light rail vehicle or train may stop to pick up goods or passengers. Excludes tram stations / stops.; `Road User Services`: A named area for supply of fuel, refreshments and so on near a road.; `Sea`: A named area of sea that cannot be given a more refined classification.; `Secondary Education`: An educational establishment for children over 11 years of age.; `Section Of Named Road`: Section of road name inside a settlement, where the road passes through multiple settlements.; `Section Of Numbered Road`: Section of road number inside a town / city, where the road passes through multiple towns / cities.; `Special Needs Education`: A specialist school for the teaching of those with disabilities.; `Spot Height`: A named spot height, the location is usually, but not always a summit; for example, it may represent the highest point in an administrative area.; `Suburban Area`: A separately named urban area within a larger town or city.; `Tidal Water`: A named area of water affected by normal tidal action that does not fall into a more defined category.; `Town`: A centre of business and population with an area in excess of 2.5 square kilometres. Some smaller places are also historically considered towns, for example, where they are market or former county towns.; `Tramway`: A named system of guided busway(s). Note: This is not for normal bus routes or a rapid transit system, running on rails (often incorporated into a road surface) and powered by electricity from overhead cables.; `Urban Greenspace`: A named open (non-built up) area for recreation within or on the perimeter of an urban area.; `Valley`: A named natural linear depression, following the alignment of a natural watercourse.; `Vehicular Ferry Terminal`: A named site facilitating the embarkation and disembarkation of ferry passengers and their vehicles.; `Vehicular Rail Terminal`: A named facility where freight vehicles may be transferred to or from the rail network.; `Village`: Settlement smaller than a town, but larger than a hamlet.; `Waterfall`: A named steep fall of river or stream water, where its course is markedly and suddenly interrupted.; `Wetland`: A named area of land subject to regular and seasonal flooding.; `Woodland Or Forest`: A named area of natural or semi-natural tree cover. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "most_detail_view_res",
+      "type": "int32",
+      "description": "The maximum recommended viewing resolution or scale at which the names should no longer be displayed in a viewing service such as a GIS. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "least_detail_view_res",
+      "type": "int32",
+      "description": "The minimum recommended viewing resolution or scale at which the names should no longer be displayed in a viewing service such as a GIS. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "mbr_xmin",
+      "type": "float64",
+      "description": "Bounding box or Minimum Bounding Rectangle (MBR) for roads and settlements. For Settlements and Sections of Named and Numbered Roads, the MBR gives a representation of the extent of these features and is not snapped to the real world extent. Postcodes do not have an MBR; the Most and Least Detailed View Resolutions can be used as a substitute in this instance. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "mbr_ymin",
+      "type": "float64",
+      "description": "Bounding box or Minimum Bounding Rectangle (MBR) for roads and settlements. For Settlements and Sections of Named and Numbered Roads, the MBR gives a representation of the extent of these features and is not snapped to the real world extent. Postcodes do not have an MBR; the Most and Least Detailed View Resolutions can be used as a substitute in this instance. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "mbr_xmax",
+      "type": "float64",
+      "description": "Bounding box or Minimum Bounding Rectangle (MBR) for roads and settlements. For Settlements and Sections of Named and Numbered Roads, the MBR gives a representation of the extent of these features and is not snapped to the real world extent. Postcodes do not have an MBR; the Most and Least Detailed View Resolutions can be used as a substitute in this instance. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "mbr_ymax",
+      "type": "float64",
+      "description": "Bounding box or Minimum Bounding Rectangle (MBR) for roads and settlements. For Settlements and Sections of Named and Numbered Roads, the MBR gives a representation of the extent of these features and is not snapped to the real world extent. Postcodes do not have an MBR; the Most and Least Detailed View Resolutions can be used as a substitute in this instance. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "postcode_district",
+      "type": "string",
+      "description": "The postcode district (for example, SO15) is supplied for all features, except where LocalType is Postcode. This helps to distinguish between features that have the same name, which makes it particularly useful when creating a search function. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "postcode_district_uri",
+      "type": "string",
+      "description": "The Linked Data identifier for Code-Point Open. Linked Data is a useful way of looking at or utilising data associated with the feature. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "populated_place",
+      "type": "string",
+      "description": "The name of the settlement that the point geometry given for the road or postcode is within, to distinguish between roads with the same name, to improve searches, and to improve identification of postcodes. Where the settlement has more than one name, the name is concatenated with a space, a forward slash and a space. This can be used to assist with identifying a specific road within the data. For example, High Street, Southampton or High Street, Portsmouth or to extract all roads within a settlement. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "populated_place_uri",
+      "type": "string",
+      "description": "This is the Linked Data identifier for the settlement. Linked Data is a useful way of looking at or utilising data associated with the feature. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "populated_place_type",
+      "type": "string",
+      "description": "URI to the code list which classifies the types of settlement that the feature is within. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "district_borough",
+      "type": "string",
+      "description": "The name of the District, Metropolitan District or London Borough administrative unit that the point geometry for the feature is within. Note: These areas do not cover the whole of GB so some values will be blank. This gives additional context to the location of the feature and enables all features with the same value to be easily identified. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "district_borough_uri",
+      "type": "string",
+      "description": "The Linked Data reference to the District. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "district_borough_type",
+      "type": "string",
+      "description": "The URI to the code list which classifies the type of administrative unit. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "county_unitary",
+      "type": "string",
+      "description": "The name of the County (non-metropolitan or Metropolitan), Unitary Authority or Greater London Authority administrative area that the point geometry for the feature is within or nearest to. This assists with the identification of specific features within searches and enables all features with the same value to be easily identified. There are some rules applied: If within COUNTY_UNITARY, select COUNTY_UNITARY. If not within COUNTY_UNITARY but is within DISTRICT_BOROUGH, then do not populate. If not within COUNTY_UNITARY and not within DISTRICT_BOROUGH, then select the nearest COUNTY_UNITARY. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "county_unitary_uri",
+      "type": "string",
+      "description": "The Linked Data reference to the County, Unitary Authority or Greater London Authority. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "county_unitary_type",
+      "type": "string",
+      "description": "The URI to the code list which classifies the type of administrative unit. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "description": "The name of the European Region (was Government Office Region) that the point geometry for the feature is within or nearest to. This gives additional context to the location of the feature and enables all features with the same value to be easily identified. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "region_uri",
+      "type": "string",
+      "description": "The Linked Data reference to the European region. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "description": "The name of the country that the point geometry for the feature is within or nearest to. This gives additional context to the location of the feature and enables all features with the same value to be easily identified. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "country_uri",
+      "type": "string",
+      "description": "The Linked Data reference to the country. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "related_spatial_object",
+      "type": "string",
+      "description": "When a feature (for example, a section of Named Road) is a section of another feature (for example, a Settlement), this attribute references the inspireId attribute of the whole feature. Examples are given in Section 1.3. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "same_as_dbpedia",
+      "type": "string",
+      "description": "References DBpedia for settlements. The reference to DBpedia, for example, Bournemouth = <http://DBpedia.org/resource/Bournemouth>. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "same_as_geonames",
+      "type": "string",
+      "description": "References GeoNames for settlements. The reference to GeoNames, for example, Bournemouth = <http://sws.GeoNames.org/2655095>. ([OS definition](https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names/os-open-names-technical-specification/feature-type/namedplace))"
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+    }
+  ]
+}

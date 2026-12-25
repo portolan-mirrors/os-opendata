@@ -1,0 +1,39 @@
+{
+  "version": 8,
+  "name": "Names in Welsh or Gaelic",
+  "metadata": {
+    "portolan:description": "Built up areas whose first name (name1_language) is Welsh (cym) or Scottish Gaelic (gla); areas with an English-only name, which have no language code, are grey. OS reports wrong Welsh labels on some names in this release (see the collection README)."
+  },
+  "sources": {
+    "open-built-up-areas": {
+      "type": "vector",
+      "url": "pmtiles://../open-built-up-areas.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "attribution": "Contains Ordnance Survey data © Crown copyright and database right 2026."
+    }
+  },
+  "layers": [
+    {
+      "id": "bua-lang",
+      "type": "fill",
+      "source": "open-built-up-areas",
+      "source-layer": "os_open_built_up_areas",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "name1_language"
+          ],
+          "cym",
+          "#00843d",
+          "gla",
+          "#005eb8",
+          "#d0d0d0"
+        ],
+        "fill-opacity": 0.85
+      }
+    }
+  ]
+}

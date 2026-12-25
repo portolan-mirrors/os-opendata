@@ -1,0 +1,302 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "code-point-open",
+  "title": "Code-Point Open",
+  "description": "[Ordnance Survey](https://www.ordnancesurvey.co.uk/products/open-data) Code-Point Open, version 2026-11: a point for every current postcode unit in Great Britain, with the administrative and NHS codes it falls in. Mirrored from the [OS Downloads API](https://api.os.uk/downloads/v1/products/CodePointOpen) as GeoParquet with PMTiles, values unchanged, under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Read the [agent guide](AGENTS.md) before you query.",
+  "license": "OGL-UK-3.0",
+  "keywords": [
+    "Ordnance Survey",
+    "OS OpenData",
+    "Great Britain",
+    "United Kingdom",
+    "postcodes",
+    "Royal Mail",
+    "addresses",
+    "GSS codes",
+    "NHS"
+  ],
+  "providers": [
+    {
+      "name": "Ordnance Survey",
+      "description": "Great Britain's national mapping agency. Produces and publishes OS OpenData through the OS Data Hub and the OS Downloads API.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.ordnancesurvey.co.uk/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts the OS OpenData downloads to GeoParquet, PMTiles and COG, writes the documentation and map styles, and hosts the mirror on Source Cooperative. Values are copied unchanged; see the processing notes.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/os-opendata",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "Contains Ordnance Survey data © Crown copyright and database right 2026. Contains Royal Mail data © Royal Mail copyright and database right 2026. Contains National Statistics data © Crown copyright and database right 2026.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -7.540997,
+          49.895171,
+          1.760443,
+          60.800694
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-11-06T10:45:32Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T08:10:17Z",
+  "os:version": "2026-11",
+  "os:release_date": "2026-11-06T10:45:32Z",
+  "os:update_frequency": "This product is updated quarterly in February, May, August and November.",
+  "assets": {
+    "data": {
+      "href": "./code-point-open.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Code-Point Open, GeoParquet (EPSG:27700, every column)",
+      "description": "Every row and column OS supplies, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 25538555,
+      "file:checksum": "12204111ef097e2e4488a8bedc9854c0e955da9a36d69f3eafd75957c6ef6f712825",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 1749385,
+      "proj:code": "EPSG:27700"
+    },
+    "pmtiles": {
+      "href": "./code-point-open.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Code-Point Open, PMTiles (zoom 0-14, 1 layer)",
+      "description": "Vector tiles for the styles. Tile layers and their columns: `code-point-open` (admin_district_code, country_code, positional_quality_indicator, postcode). Query the GeoParquet for the rest.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 93700030,
+      "file:checksum": "1220104e088c8505ad4c9e4af05b681426ae76f93178070f2601d99271beee4ee7df",
+      "pmtiles:layers": [
+        "code-point-open"
+      ]
+    },
+    "style-positional-quality": {
+      "href": "./styles/positional-quality.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Postcodes by positional quality",
+      "description": "Postcode unit points coloured by positional_quality_indicator: 10 green (within a building of a matched address) through 60 red. PQI 90 postcodes have no coordinates and are not drawn. Points carry no legend in the data browser.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1486,
+      "file:checksum": "1220092f0f64b5d159b91c4f0534a64da833d4aec08f740a1a7437353736d118d98c"
+    },
+    "style-country": {
+      "href": "./styles/country.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Postcodes by country",
+      "description": "Postcode unit points coloured by country_code (GSS codes for England, Scotland and Wales).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1278,
+      "file:checksum": "122018e1f7c3ab17ff7e06d71576898404abc68ded2f26a2ba6be803a8c928cd01bd"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Code-Point Open: default style over a light basemap",
+      "description": "Render of the default style at the collection's full extent.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 215476,
+      "file:checksum": "12200cb656e340416a2c6e043a4ae1a1c8f7aba0a2c319ed03cbf6117b084ae20c87"
+    },
+    "source": {
+      "href": "https://api.os.uk/downloads/v1/products/CodePointOpen/downloads?area=GB&format=GeoPackage&redirect",
+      "type": "application/zip",
+      "title": "OS Downloads API: codepo_gpkg_gb.zip (GeoPackage, GB, version 2026-11)",
+      "description": "The file this collection was converted from. The API redirects to a short-lived signed URL on OS's file store. The checksum is the API's md5.",
+      "roles": [
+        "source"
+      ],
+      "file:size": 55394382,
+      "file:checksum": "d501102981e0b8108e30f0e6aae49e9c72620f"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Ordnance Survey OpenData (Great Britain)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Ordnance Survey OpenData (Great Britain)"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/code-point-open/collection.json",
+      "type": "application/json",
+      "title": "Code-Point Open"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/code-point-open",
+      "type": "text/html",
+      "title": "Code-Point Open documentation on docs.os.uk (original source)"
+    },
+    {
+      "rel": "via",
+      "href": "https://api.os.uk/downloads/v1/products/CodePointOpen",
+      "type": "application/json",
+      "title": "OS Downloads API product record for CodePointOpen"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "type": "text/html",
+      "title": "Open Government Licence v3.0"
+    },
+    {
+      "rel": "license",
+      "href": "https://docs.os.uk/os-downloads/resources/site-resources/terms-and-conditions",
+      "type": "text/html",
+      "title": "OS Downloads terms and conditions (OS OpenData under the OGL)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./code-point-open.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Code-Point Open, PMTiles (zoom 0-14, 1 layer)",
+      "pmtiles:layers": [
+        "code-point-open"
+      ]
+    },
+    {
+      "rel": "related",
+      "href": "../boundary-line/collection.json",
+      "type": "application/json",
+      "title": "Boundary-Line"
+    },
+    {
+      "rel": "related",
+      "href": "../open-uprn/collection.json",
+      "type": "application/json",
+      "title": "OS Open UPRN"
+    },
+    {
+      "rel": "related",
+      "href": "../open-names/collection.json",
+      "type": "application/json",
+      "title": "OS Open Names"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/code-point-open/collection.json",
+      "type": "text/html",
+      "title": "Code-Point Open in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/os-opendata",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/os-opendata/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/os-opendata",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 1749385,
+  "table:columns": [
+    {
+      "name": "postcode",
+      "type": "string",
+      "description": "Contains elements for postal area, district, sector, and unit. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/code-point-open/code-point-open-technical-specification/product-structure))"
+    },
+    {
+      "name": "positional_quality_indicator",
+      "type": "int32",
+      "description": "A flag used to indicate the positional accuracy of the coordinates allocated to each postcode record. Values: `10`: Within the building of the matched address closest to the postcode mean determined automatically by Ordnance Survey.; `20`: As above but determined by visual inspection by National Records of Scotland (NRS).; `30`: Approximate to within 50m of the true position (postcodes relating to developing sites may be within 100m of true position).; `40`: The mean of the positions of addresses previously matched in PALF but which have subsequently been deleted or recoded (very rarely used).; `50`: Estimated position based on surrounding postcode coordinates, usually to 100m resolution, but 10m in Scotland.; `60`: Postcode sector mean.; `90`: No coordinates available. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/code-point-open/code-point-open-technical-specification/product-structure))"
+    },
+    {
+      "name": "country_code",
+      "type": "string",
+      "description": "Code used by the Office for National Statistics (ONS) to identify the country in which the Code-Point Open georeferenced coordinates lies. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/code-point-open/code-point-open-technical-specification/product-structure))"
+    },
+    {
+      "name": "nhs_regional_ha_code",
+      "type": "string",
+      "description": "English Pan Strategic Health Authority in which Code-Point Location Coordinate (CPLC) falls. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/code-point-open/code-point-open-technical-specification/product-structure))"
+    },
+    {
+      "name": "nhs_ha_code",
+      "type": "string",
+      "description": "English Strategic Health Authority or Scottish Health Board in which CPLC falls. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/code-point-open/code-point-open-technical-specification/product-structure))"
+    },
+    {
+      "name": "admin_county_code",
+      "type": "string",
+      "description": "County in which CPLC falls. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/code-point-open/code-point-open-technical-specification/product-structure))"
+    },
+    {
+      "name": "admin_district_code",
+      "type": "string",
+      "description": "Unitary Authority, Metropolitan and Non-Metropolitan District, London Borough, or Scottish Council Area in which CPLC falls. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/code-point-open/code-point-open-technical-specification/product-structure))"
+    },
+    {
+      "name": "admin_ward_code",
+      "type": "string",
+      "description": "Electoral Ward or Division in which CPLC falls. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/code-point-open/code-point-open-technical-specification/product-structure))"
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+    }
+  ]
+}

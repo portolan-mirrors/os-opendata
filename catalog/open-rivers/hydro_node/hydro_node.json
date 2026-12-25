@@ -1,0 +1,112 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "hydro_node",
+  "collection": "open-rivers",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -7.524879,
+          49.974616
+        ],
+        [
+          1.756276,
+          49.974616
+        ],
+        [
+          1.756276,
+          60.825228
+        ],
+        [
+          -7.524879,
+          60.825228
+        ],
+        [
+          -7.524879,
+          49.974616
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -7.524879,
+    49.974616,
+    1.756276,
+    60.825228
+  ],
+  "properties": {
+    "title": "OS Open Rivers: Hydro node (hydro_node)",
+    "description": "The `hydro_node` table of OS's OS Open Rivers GeoPackage, version 2026-10, as GeoParquet in EPSG:27700 (Point).",
+    "datetime": "2026-10-27T13:43:29Z",
+    "os:version": "2026-10",
+    "proj:code": "EPSG:27700",
+    "proj:bbox": [
+      64424.5,
+      13274.99,
+      655208.45,
+      1216427.5
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 198460,
+    "table:columns": [
+      {
+        "name": "id",
+        "type": "string",
+        "description": "Unique identifier. For HydroNode this is a GUID, which is not persistent. ([OS definition](https://docs.os.uk/os-downloads/products/water-portfolio/os-open-rivers/os-open-rivers-technical-specification/feature-types/hydronode))"
+      },
+      {
+        "name": "hydro_node_category",
+        "type": "string",
+        "description": "Nature of the HydroNode. Values: `junction`: A split in the network to indicate where three or more watercourses meet at the same level, for example, confluences or bifurcations.; `outlet`: The end terminal of a set of one or more interconnected links that does not have any downstream flow, for example, sinks or the point where a river enters the sea.; `source`: The start terminal of a set of one or more interconnected links that has downstream flow, for example, springs or collects. ([OS definition](https://docs.os.uk/os-downloads/products/water-portfolio/os-open-rivers/os-open-rivers-technical-specification/feature-types/hydronode))"
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./hydro_node.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Hydro node, GeoParquet (EPSG:27700)",
+      "description": "Every row and column of OS's `hydro_node` table, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 8481252,
+      "file:checksum": "12208cedcecf254c4b3edbc2f88c8caac97bcd6567e9927ff5dee7ba10def68e8037",
+      "table:row_count": 198460
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-rivers/hydro_node/hydro_node.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

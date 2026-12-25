@@ -1,0 +1,81 @@
+{
+ "built": "2026-12-25T08:10:17Z",
+ "collection": "open-uprn",
+ "layers": {
+  "open-uprn": {
+   "bbox": [
+    -8.596588,
+    49.872879,
+    1.762748,
+    60.855283
+   ],
+   "bbox_27700": [
+    8560.2,
+    6442.0,
+    655593.0,
+    1219680.0
+   ],
+   "columns": [
+    {
+     "name": "UPRN",
+     "type": "BIGINT"
+    },
+    {
+     "name": "X_COORDINATE",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "Y_COORDINATE",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "LATITUDE",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "LONGITUDE",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "122067839e5f51540aae3d25e79c8823211f4790a6c0e257f9c80f90051f3d871df7",
+    "path": "open-uprn/open-uprn.parquet",
+    "size": 1186799174
+   },
+   "geometry_types": [
+    "POINT"
+   ],
+   "profiles": {},
+   "rows": 41756118
+  }
+ },
+ "licence_txt": "ORDNANCE SURVEY DATA LICENCE\nYour use of OS OpenData is subject to the terms at http://os.uk/opendata/licence.\nContains Ordnance Survey data \u00a9 Crown copyright and database right 2026.",
+ "pmtiles": {
+  "checksum": "122024dd0a44627b54a23660929cffb2303fac02a3f96ed33b9a3fa018754ecb59a1",
+  "fields": {
+   "open-uprn": [
+    "UPRN"
+   ]
+  },
+  "layers": [
+   "open-uprn"
+  ],
+  "maxzoom": 14,
+  "minzoom": 0,
+  "path": "open-uprn/open-uprn.pmtiles",
+  "size": 1014917402
+ },
+ "product": "OpenUPRN",
+ "published": "2026-12-10T11:20:07Z",
+ "source": {
+  "file": "osopenuprn_202612_csv.zip",
+  "md5": "3289e7fdc073c99eaf8681d63e17e8c7",
+  "size": 620560706,
+  "url": "https://api.os.uk/downloads/v1/products/OpenUPRN/downloads?area=GB&format=CSV&redirect"
+ },
+ "version": "2026-12"
+}

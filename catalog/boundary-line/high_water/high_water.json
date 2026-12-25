@@ -1,0 +1,127 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "high_water",
+  "collection": "boundary-line",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -8.650007,
+          49.864674
+        ],
+        [
+          1.76368,
+          49.864674
+        ],
+        [
+          1.76368,
+          60.860766
+        ],
+        [
+          -8.650007,
+          60.860766
+        ],
+        [
+          -8.650007,
+          49.864674
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -8.650007,
+    49.864674,
+    1.76368,
+    60.860766
+  ],
+  "properties": {
+    "title": "Boundary-Line: High water (high_water)",
+    "description": "The `high_water` table of OS's Boundary-Line GeoPackage, version 2026-10, as GeoParquet in EPSG:27700 (MultiLineString).",
+    "datetime": "2026-10-01T09:47:18Z",
+    "os:version": "2026-10",
+    "proj:code": "EPSG:27700",
+    "proj:bbox": [
+      5512.9985,
+      5336.966,
+      655653.85,
+      1220301.502
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 32850,
+    "table:columns": [
+      {
+        "name": "Feature_Code",
+        "type": "string",
+        "description": "Code value assigned to the Mean High Water Line polyline. This value will always be set to `– 0071` as this is the feature code applicable to a Mean High Water Line feature. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/link-feature-type))"
+      },
+      {
+        "name": "Feature_Description",
+        "type": "string",
+        "description": "Description of the boundary feature. Set to ‘High Water Mark’ (HWM) ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/link-feature-type))"
+      },
+      {
+        "name": "File_Name",
+        "type": "string",
+        "description": "Name of the boundary polygon that the line is contained by; written in UPPERCASE with underscores. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/link-feature-type))"
+      },
+      {
+        "name": "Feature_Serial_Number",
+        "type": "int32",
+        "description": "Serial number applied to the polyline feature during the production of the product. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/link-feature-type))"
+      },
+      {
+        "name": "Global_Link_ID",
+        "type": "int32",
+        "description": "A maintained sequential integer identifier that is unique, except for records with duplicate geometry referencing multiple boundary polygons. ([OS definition](https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-technical-specification/shapefile-tab-and-gkpg/features-shapefile-tab-and-gpkg/link-feature-type))"
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS supplies it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./high_water.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "High water, GeoParquet (EPSG:27700)",
+      "description": "Every row and column of OS's `high_water` table, Hilbert-sorted, with a bbox covering column, in British National Grid.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 29380577,
+      "file:checksum": "12207027605cba56f6ddd432367d2b021f3f7a11cae227a21abb3a76bc4dcdb3d687",
+      "table:row_count": 32850
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/high_water/high_water.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

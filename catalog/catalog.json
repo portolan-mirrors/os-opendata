@@ -2,16 +2,24 @@
   "type": "Catalog",
   "stac_version": "1.1.0",
   "stac_extensions": [
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json"
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
   ],
-  "id": "example-catalog",
-  "title": "Example Catalog",
-  "description": "TODO(setup): one or two sentences saying what this catalog holds, who produced the data, and who it is for. A person and an agent both read this first.",
+  "id": "os-opendata",
+  "title": "Ordnance Survey OpenData (Great Britain)",
+  "description": "Mirror of [Ordnance Survey OpenData](https://www.ordnancesurvey.co.uk/products/open-data), Great Britain's national open base map: OS Open Zoomstack, Open Roads, Boundary-Line, Open UPRN, Open USRN, Terrain 50, Open Rivers, Code-Point Open, Open Names, Open Built Up Areas and Open Greenspace, converted from the OS Downloads API to GeoParquet (in British National Grid), PMTiles and COG with OS's column names and values unchanged, under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Each collection records the OS version it holds and is refreshed when OS publishes a new one. Start with the [agent guide](AGENTS.md).",
+  "updated": "2026-12-25T08:41:56Z",
   "links": [
     {
       "rel": "root",
       "href": "./catalog.json",
-      "type": "application/json"
+      "type": "application/json",
+      "title": "Ordnance Survey OpenData (Great Britain)"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/catalog.json",
+      "type": "application/json",
+      "title": "Ordnance Survey OpenData (Great Britain)"
     },
     {
       "rel": "describedby",
@@ -26,14 +34,130 @@
       "title": "Catalog agent guide"
     },
     {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Grid square with contours and a road (not an Ordnance Survey logo)"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.ordnancesurvey.co.uk/products/open-data",
+      "type": "text/html",
+      "title": "OS OpenData on the Ordnance Survey website (original source)"
+    },
+    {
+      "rel": "via",
+      "href": "https://api.os.uk/downloads/v1/products",
+      "type": "application/json",
+      "title": "OS Downloads API product list"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "type": "text/html",
+      "title": "Open Government Licence v3.0"
+    },
+    {
+      "rel": "child",
+      "href": "./open-zoomstack/collection.json",
+      "type": "application/json",
+      "title": "OS Open Zoomstack"
+    },
+    {
+      "rel": "child",
+      "href": "./open-roads/collection.json",
+      "type": "application/json",
+      "title": "OS Open Roads"
+    },
+    {
+      "rel": "child",
+      "href": "./boundary-line/collection.json",
+      "type": "application/json",
+      "title": "Boundary-Line"
+    },
+    {
+      "rel": "child",
+      "href": "./open-uprn/collection.json",
+      "type": "application/json",
+      "title": "OS Open UPRN"
+    },
+    {
+      "rel": "child",
+      "href": "./terrain-50/collection.json",
+      "type": "application/json",
+      "title": "OS Terrain 50"
+    },
+    {
+      "rel": "child",
+      "href": "./open-rivers/collection.json",
+      "type": "application/json",
+      "title": "OS Open Rivers"
+    },
+    {
+      "rel": "child",
+      "href": "./open-usrn/collection.json",
+      "type": "application/json",
+      "title": "OS Open USRN"
+    },
+    {
+      "rel": "child",
+      "href": "./code-point-open/collection.json",
+      "type": "application/json",
+      "title": "Code-Point Open"
+    },
+    {
+      "rel": "child",
+      "href": "./open-names/collection.json",
+      "type": "application/json",
+      "title": "OS Open Names"
+    },
+    {
+      "rel": "child",
+      "href": "./open-built-up-areas/collection.json",
+      "type": "application/json",
+      "title": "OS Open Built Up Areas"
+    },
+    {
+      "rel": "child",
+      "href": "./open-greenspace/collection.json",
+      "type": "application/json",
+      "title": "OS Open Greenspace"
+    },
+    {
+      "rel": "related",
+      "href": "https://storage.googleapis.com/carto-open-catalogs/scotland-sdi/main/catalog.json",
+      "type": "application/json",
+      "title": "Scotland SDI catalog (Portolan registry)"
+    },
+    {
+      "rel": "related",
+      "href": "https://storage.googleapis.com/carto-open-catalogs/wales-datamapwales/main/catalog.json",
+      "type": "application/json",
+      "title": "DataMapWales catalog (Portolan registry)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/catalog.json",
+      "type": "text/html",
+      "title": "Ordnance Survey OpenData (Great Britain) in the Portolan data browser"
+    },
+    {
       "rel": "vcs",
-      "href": "https://github.com/TODO(setup)",
+      "href": "https://github.com/portolan-mirrors/os-opendata",
+      "type": "text/html",
       "title": "Source repository"
     },
     {
       "rel": "issues",
-      "href": "https://github.com/TODO(setup)/issues",
+      "href": "https://github.com/portolan-mirrors/os-opendata/issues",
+      "type": "text/html",
       "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/os-opendata",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ]
 }

@@ -1,0 +1,99 @@
+{
+  "version": 8,
+  "name": "Settlements",
+  "metadata": {
+    "portolan:description": "Only populated places (type populatedPlace), coloured by local_type from City to Hamlet, with their names from zoom 9."
+  },
+  "sources": {
+    "open-names": {
+      "type": "vector",
+      "url": "pmtiles://../open-names.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 14,
+      "attribution": "Contains OS data © Crown Copyright and database rights 2026. Contains Royal Mail data © Royal Mail copyright and database right 2026. Contains National Statistics data © Crown copyright and database right 2026."
+    }
+  },
+  "layers": [
+    {
+      "id": "settlement",
+      "type": "circle",
+      "source": "open-names",
+      "source-layer": "open-names",
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "populatedPlace"
+      ],
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "local_type"
+          ],
+          "City",
+          "#67000d",
+          "Town",
+          "#cb181d",
+          "Village",
+          "#fb6a4a",
+          "Hamlet",
+          "#fcbba1",
+          "Suburban Area",
+          "#6a51a3",
+          "Other Settlement",
+          "#bcbddc",
+          "#999999"
+        ],
+        "circle-radius": [
+          "match",
+          [
+            "get",
+            "local_type"
+          ],
+          "City",
+          6,
+          "Town",
+          4,
+          2.5
+        ],
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": 0.5
+      }
+    },
+    {
+      "id": "settlement-label",
+      "type": "symbol",
+      "source": "open-names",
+      "source-layer": "open-names",
+      "minzoom": 9,
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "populatedPlace"
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name1"
+        ],
+        "text-size": 11,
+        "text-offset": [
+          0,
+          0.8
+        ]
+      },
+      "paint": {
+        "text-color": "#333333",
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 1
+      }
+    }
+  ]
+}

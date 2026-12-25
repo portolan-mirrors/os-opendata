@@ -1,0 +1,193 @@
+{
+ "built": "2026-12-25T08:05:41Z",
+ "collection": "open-greenspace",
+ "layers": {
+  "access_point": {
+   "bbox": [
+    -8.566909,
+    49.893298,
+    1.760894,
+    60.804307
+   ],
+   "bbox_27700": [
+    10268.06,
+    8304.74,
+    655439.27,
+    1214081.12
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "access_type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "ref_to_greenspace_site",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220eec08ed715afa244f7e4f8701f6a4bf6f63d5383f3ba7bf5537f1e0fef126fd0",
+    "path": "open-greenspace/access_point/access_point.parquet",
+    "size": 15840110
+   },
+   "geometry_types": [
+    "POINT"
+   ],
+   "profiles": {
+    "access_type": [
+     [
+      "Pedestrian",
+      284474
+     ],
+     [
+      "Motor Vehicle And Pedestrian",
+      71475
+     ],
+     [
+      "Motor Vehicle",
+      578
+     ]
+    ]
+   },
+   "rows": 356527
+  },
+  "greenspace_site": {
+   "bbox": [
+    -8.574607,
+    49.893017,
+    1.761148,
+    60.804777
+   ],
+   "bbox_27700": [
+    9819.84,
+    8274.57,
+    655461.6,
+    1214133.19
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "function",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "distinctive_name_1",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "distinctive_name_2",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "distinctive_name_3",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "distinctive_name_4",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:27700')"
+    }
+   ],
+   "file": {
+    "checksum": "1220827838321445d6c9d6b89f17be2c57522dcfd85e7f2c637988edb4c3c60ae9ef",
+    "path": "open-greenspace/greenspace_site/greenspace_site.parquet",
+    "size": 20443919
+   },
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "profiles": {
+    "function": [
+     [
+      "Play Space",
+      45260
+     ],
+     [
+      "Religious Grounds",
+      22425
+     ],
+     [
+      "Public Park Or Garden",
+      22176
+     ],
+     [
+      "Playing Field",
+      21844
+     ],
+     [
+      "Other Sports Facility",
+      16480
+     ],
+     [
+      "Allotments Or Community Growing Spaces",
+      13799
+     ],
+     [
+      "Cemetery",
+      7762
+     ],
+     [
+      "Tennis Court",
+      7201
+     ],
+     [
+      "Bowling Green",
+      6522
+     ],
+     [
+      "Golf Course",
+      2979
+     ]
+    ]
+   },
+   "rows": 166448
+  }
+ },
+ "licence_txt": "ORDNANCE SURVEY DATA LICENCE\nYour use of OS OpenData is subject to the terms at http://os.uk/opendata/licence.\nThe copyright acknowledgements to use for the attribution statement are:\nContains OS data \u00a9 Crown Copyright and database rights 2026.",
+ "pmtiles": {
+  "checksum": "1220c2660ffd431256b55431d40e61e3a169e4c68c0117327a29fa035e1c8626fd69",
+  "fields": {
+   "access_point": [
+    "access_type",
+    "id",
+    "ref_to_greenspace_site"
+   ],
+   "greenspace_site": [
+    "distinctive_name_1",
+    "function",
+    "id"
+   ]
+  },
+  "layers": [
+   "access_point",
+   "greenspace_site"
+  ],
+  "maxzoom": 14,
+  "minzoom": 0,
+  "path": "open-greenspace/open-greenspace.pmtiles",
+  "size": 112916632
+ },
+ "product": "OpenGreenspace",
+ "published": "2026-11-04T12:19:58Z",
+ "source": {
+  "file": "opgrsp_gpkg_gb.zip",
+  "md5": "3d0c0c5e92c5dbf1d23d71b18530c962",
+  "size": 58957224,
+  "url": "https://api.os.uk/downloads/v1/products/OpenGreenspace/downloads?area=GB&format=GeoPackage&redirect"
+ },
+ "version": "2026-10"
+}

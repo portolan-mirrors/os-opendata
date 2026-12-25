@@ -1,0 +1,59 @@
+{
+  "version": 8,
+  "name": "UPRN density",
+  "metadata": {
+    "portolan:description": "A heatmap of UPRN points: where addressable objects cluster. Density, not a count: the tiles thin points at low zoom."
+  },
+  "sources": {
+    "open-uprn": {
+      "type": "vector",
+      "url": "pmtiles://../open-uprn.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 14,
+      "attribution": "Contains Ordnance Survey data © Crown copyright and database right 2026."
+    }
+  },
+  "layers": [
+    {
+      "id": "uprn-heat",
+      "type": "heatmap",
+      "source": "open-uprn",
+      "source-layer": "open-uprn",
+      "paint": {
+        "heatmap-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          4,
+          12,
+          12
+        ],
+        "heatmap-intensity": 0.6,
+        "heatmap-color": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "heatmap-density"
+          ],
+          0,
+          "rgba(255,255,204,0)",
+          0.2,
+          "#fed976",
+          0.4,
+          "#fd8d3c",
+          0.7,
+          "#e31a1c",
+          1,
+          "#800026"
+        ]
+      }
+    }
+  ]
+}

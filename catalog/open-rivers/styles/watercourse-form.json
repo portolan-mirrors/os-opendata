@@ -1,0 +1,55 @@
+{
+  "version": 8,
+  "name": "Watercourses by form",
+  "metadata": {
+    "portolan:description": "Watercourse links coloured by form (inlandRiver, tidalRiver, lake, canal). Lines carry no legend in the data browser."
+  },
+  "sources": {
+    "open-rivers": {
+      "type": "vector",
+      "url": "pmtiles://../open-rivers.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 13,
+      "attribution": "Contains OS data © Crown Copyright and database rights 2026."
+    }
+  },
+  "layers": [
+    {
+      "id": "watercourse",
+      "type": "line",
+      "source": "open-rivers",
+      "source-layer": "watercourse_link",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "form"
+          ],
+          "inlandRiver",
+          "#2c7fb8",
+          "tidalRiver",
+          "#41b6c4",
+          "lake",
+          "#253494",
+          "canal",
+          "#d95f0e",
+          "#999999"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0.4,
+          12,
+          2
+        ]
+      }
+    }
+  ]
+}

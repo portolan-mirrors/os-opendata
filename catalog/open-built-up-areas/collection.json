@@ -1,0 +1,277 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "open-built-up-areas",
+  "title": "OS Open Built Up Areas",
+  "description": "[Ordnance Survey](https://www.ordnancesurvey.co.uk/products/open-data) OS Open Built Up Areas, version 2026-04: built-up areas of Great Britain of 20 hectares or more, with names and GSS codes. Mirrored from the [OS Downloads API](https://api.os.uk/downloads/v1/products/BuiltUpAreas) as one GeoParquet item per GeoPackage layer, with PMTiles, values unchanged, under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Read the [agent guide](AGENTS.md) before you query.",
+  "license": "OGL-UK-3.0",
+  "keywords": [
+    "Ordnance Survey",
+    "OS OpenData",
+    "Great Britain",
+    "United Kingdom",
+    "built-up areas",
+    "settlements",
+    "urban",
+    "GSS codes"
+  ],
+  "providers": [
+    {
+      "name": "Ordnance Survey",
+      "description": "Great Britain's national mapping agency. Produces and publishes OS OpenData through the OS Data Hub and the OS Downloads API.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.ordnancesurvey.co.uk/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts the OS OpenData downloads to GeoParquet, PMTiles and COG, writes the documentation and map styles, and hosts the mirror on Source Cooperative. Values are copied unchanged; see the processing notes.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/os-opendata",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "Contains Ordnance Survey data © Crown copyright and database right 2026.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -7.5095,
+          49.910214,
+          1.763227,
+          60.480482
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-07-22T07:18:17Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T08:02:03Z",
+  "os:version": "2026-04",
+  "os:release_date": "2026-07-22T07:18:17Z",
+  "os:update_frequency": "This product is updated every two years.",
+  "assets": {
+    "items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Item index (stac-geoparquet), one row per layer",
+      "description": "A derived copy of the item JSON, for querying the layer list with DuckDB; the item JSON is normative.",
+      "roles": [
+        "collection-mirror"
+      ],
+      "file:size": 11919,
+      "file:checksum": "1220821eb4d9143f3c63833caa48738979b87c5ca96d80a038859328f7dc2b90bcef"
+    },
+    "pmtiles": {
+      "href": "./open-built-up-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OS Open Built Up Areas, PMTiles (zoom 0-12, 3 layers)",
+      "description": "Vector tiles for the styles. Tile layers and their columns: `os_open_built_up_areas` (areahectares, gsscode, name1_language, name1_text); `os_open_built_up_extents` (areahectares, name1_language, name1_text, relatedtogsscode); `os_open_non_built_up_extents` (areahectares, name1_language, name1_text, relatedtogsscode). Query the GeoParquet for the rest.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 45525236,
+      "file:checksum": "1220f61e2b7808ac158178c1b8e4920a1efdc0f8da1addbd2d0624c3697715efbe74",
+      "pmtiles:layers": [
+        "os_open_built_up_areas",
+        "os_open_built_up_extents",
+        "os_open_non_built_up_extents"
+      ]
+    },
+    "style-area-size": {
+      "href": "./styles/area-size.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Built up areas by size",
+      "description": "Built up areas filled by areahectares in five bands: under 100, 100-500, 500-2,000, 2,000-10,000 and 10,000 hectares or more.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1256,
+      "file:checksum": "1220594d0e6a67178cce30344fa3fc94c80509b53bc0f3419e20e8a9b4cbdf4e0fe1"
+    },
+    "style-name-language": {
+      "href": "./styles/name-language.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Names in Welsh or Gaelic",
+      "description": "Built up areas whose first name (name1_language) is Welsh (cym) or Scottish Gaelic (gla); areas with an English-only name, which have no language code, are grey. OS reports wrong Welsh labels on some names in this release (see the collection README).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1074,
+      "file:checksum": "12209fc06d1514fd8a3bd8d33f4415def49d1473335e96d4497845617c21d815d19f"
+    },
+    "style-extents": {
+      "href": "./styles/extents.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Built up and non-built-up extents",
+      "description": "The extents layers, from zoom 8: built up extents in brown and the non-built-up extents inside them in green.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 994,
+      "file:checksum": "1220d1a93c55464269d9939fcd54c4553574f163146c589ed0d32ae7285a47ed61b1"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "OS Open Built Up Areas: default style over a light basemap",
+      "description": "Render of the default style at the collection's full extent.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 256248,
+      "file:checksum": "1220f2696ee9b2686a1df61fe10461773869b93eb6ab2354b5d87edffd6f0e280a91"
+    },
+    "source": {
+      "href": "https://api.os.uk/downloads/v1/products/BuiltUpAreas/downloads?area=GB&format=GeoPackage&redirect",
+      "type": "application/zip",
+      "title": "OS Downloads API: OS_Open_Built_Up_Areas_GeoPackage.zip (GeoPackage, GB, version 2026-04)",
+      "description": "The file this collection was converted from. The API redirects to a short-lived signed URL on OS's file store. The checksum is the API's md5.",
+      "roles": [
+        "source"
+      ],
+      "file:size": 43627925,
+      "file:checksum": "d50110d3620702aa841625b3b557c676e295a5"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Ordnance Survey OpenData (Great Britain)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Ordnance Survey OpenData (Great Britain)"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-built-up-areas/collection.json",
+      "type": "application/json",
+      "title": "OS Open Built Up Areas"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/os-open-built-up-areas",
+      "type": "text/html",
+      "title": "OS Open Built Up Areas documentation on docs.os.uk (original source)"
+    },
+    {
+      "rel": "via",
+      "href": "https://api.os.uk/downloads/v1/products/BuiltUpAreas",
+      "type": "application/json",
+      "title": "OS Downloads API product record for BuiltUpAreas"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "type": "text/html",
+      "title": "Open Government Licence v3.0"
+    },
+    {
+      "rel": "license",
+      "href": "https://docs.os.uk/os-downloads/resources/site-resources/terms-and-conditions",
+      "type": "text/html",
+      "title": "OS Downloads terms and conditions (OS OpenData under the OGL)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./open-built-up-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OS Open Built Up Areas, PMTiles (zoom 0-12, 3 layers)",
+      "pmtiles:layers": [
+        "os_open_built_up_areas",
+        "os_open_built_up_extents",
+        "os_open_non_built_up_extents"
+      ]
+    },
+    {
+      "rel": "item",
+      "href": "./os_open_built_up_areas/os_open_built_up_areas.json",
+      "type": "application/geo+json",
+      "title": "Built up areas (os_open_built_up_areas)"
+    },
+    {
+      "rel": "item",
+      "href": "./os_open_built_up_extents/os_open_built_up_extents.json",
+      "type": "application/geo+json",
+      "title": "Built up extents (os_open_built_up_extents)"
+    },
+    {
+      "rel": "item",
+      "href": "./os_open_non_built_up_extents/os_open_non_built_up_extents.json",
+      "type": "application/geo+json",
+      "title": "Non built up extents (os_open_non_built_up_extents)"
+    },
+    {
+      "rel": "related",
+      "href": "../boundary-line/collection.json",
+      "type": "application/json",
+      "title": "Boundary-Line"
+    },
+    {
+      "rel": "related",
+      "href": "../open-greenspace/collection.json",
+      "type": "application/json",
+      "title": "OS Open Greenspace"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/open-built-up-areas/collection.json",
+      "type": "text/html",
+      "title": "OS Open Built Up Areas in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/os-opendata",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/os-opendata/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/os-opendata",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ]
+}

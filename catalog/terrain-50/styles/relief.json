@@ -1,0 +1,29 @@
+{
+  "version": 8,
+  "name": "Elevation colour relief",
+  "metadata": {
+    "portolan:description": "Colour relief of OS Terrain 50 from the RGBA overview COG (overview-relief.tif, about 76 m in Web Mercator): blue at or below 0 m, greens to browns up to 900 m, greys and white to 1,345 m. Needs maplibre-cog-protocol for cog:// sources."
+  },
+  "sources": {
+    "terrain-50": {
+      "type": "raster",
+      "url": "cog://https://data.source.coop/portolan-mirrors/os-opendata/terrain-50/overview-relief.tif",
+      "tileSize": 256,
+      "attribution": "Contains OS data © Crown copyright and database right 2026."
+    }
+  },
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#ffffff"
+      }
+    },
+    {
+      "id": "terrain-50",
+      "type": "raster",
+      "source": "terrain-50"
+    }
+  ]
+}
