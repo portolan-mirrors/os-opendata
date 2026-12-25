@@ -30,4 +30,4 @@ Pass-1 findings F1 to F3 and F6 are fixed: the Terrain 50 low-cell claim now giv
 
 ## Not checked
 
-Graded on the local tree with the data files symlinked in; facts in [facts.json](facts.json).
+The three Terrain 50 shell blocks are not run by the collector; I ran them by hand and they print the stated values (1345.09997558594 and -134.899993896484). Graded on the local tree with the data files symlinked in; facts in [facts.json](facts.json).
