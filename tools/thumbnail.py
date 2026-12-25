@@ -2,8 +2,8 @@
 """Render catalog/<collection>/thumbnail.png with a running chiitiler server.
 
 Adapted from the portolan-thumbnails skill (render_one.sh, buildstyle.py and
-frame.py), by way of portolan-mirrors/wri-aqueduct-4. It frames the
-collection bbox to 3:2 in Web Mercator, draws the default style over the
+frame.py), by way of portolan-mirrors/wri-aqueduct-4. It frames a fixed
+region (REGION_BBOX, or a THUMB_BBOX override) to 3:2 in Web Mercator, draws the default style over the
 local PMTiles on the Esri World Light Gray canvas, and runs the skill's
 Gate 1: a probe with no basemap must differ from a blank render and be at
 least 15% larger. Only a render that passes replaces the thumbnail;
@@ -101,14 +101,14 @@ def clip(port: int, style: dict, bbox: tuple, size: int) -> bytes:
         return r.read()
 
 
-# OS's Zoomstack tiles hold only the sea polygon below zoom 6, so a frame of
-# all of Great Britain shows a blue rectangle. Frame London instead.
 # Great Britain is tall in Web Mercator, so a 3:2 frame of its whole bbox
 # capped by max_context came out near 1.2:1 to 1.33:1, with the island in
 # the middle third and point layers too small to read. The vector layers
-# frame England, Wales and southern Scotland instead, which fills a 3:2
-# card; Zoomstack frames London (its tiles below zoom 6 hold only the sea).
+# frame England, Wales and southern Scotland instead, a 3:2 frame whose
+# height the region fills; the rest of Scotland is left out of the image.
 REGION_BBOX = (-5.8, 50.0, 1.8, 55.8)
+# Per-collection overrides. OS's Zoomstack tiles hold only the sea polygon
+# below zoom 6, so a frame of Great Britain shows a blue rectangle: London.
 THUMB_BBOX = {"open-zoomstack": (-0.45, 51.38, 0.25, 51.62)}
 
 

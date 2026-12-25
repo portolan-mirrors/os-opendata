@@ -134,7 +134,7 @@
       "href": "./thumbnail.png",
       "type": "image/png",
       "title": "OS Open Roads: default style over a light basemap",
-      "description": "Render of the default style over England, Wales and southern Scotland, the part of the collection that fills a 3:2 card.",
+      "description": "Render of the default style over England, Wales and southern Scotland. The collection also covers the rest of Scotland, which is outside this frame.",
       "roles": [
         "thumbnail"
       ],
