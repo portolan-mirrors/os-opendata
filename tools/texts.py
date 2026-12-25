@@ -160,8 +160,12 @@ TEXTS = {
         "mirror_notes": [
             "Cells outside every OS tile (open sea) are nodata, -9999. Sea cells inside a tile "
             "keep the value OS gives them; they are not nodata.",
-            "The OS Terrain 50 contours (a separate GeoPackage download) are not part of this "
-            "mirror; the `source-contours` asset links them.",
+            "The OS Terrain 50 contours, a separate GeoPackage download, are not part of this "
+            "mirror; get them from the [OS Downloads API](https://api.os.uk/downloads/v1/products/"
+            "Terrain50/downloads).",
+            "The `licence.txt` in this product's zip reads only \"© Crown copyright and database "
+            "right 2026.\"; the attribution here prefixes \"Contains OS data\", the wording of "
+            "OS's general statement.",
         ],
         "keywords": ["elevation", "DTM", "terrain", "height", "COG"],
         "related": ["open-rivers", "open-zoomstack"],

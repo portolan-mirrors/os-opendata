@@ -15,10 +15,13 @@
 3. Each vector collection has one PMTiles link with layers; every collection
    has exactly one default style and a thumbnail.
 4. The style assets are exactly the styles in tools/styles.py, with the
-   default role where it says so. For every `match` / `step` the style
-   colours by, each label is a value the build measured in that column, and
-   (for a categorical `match`) every populated value has a colour.
-5. Each style's vector source is the collection's own PMTiles.
+   default role where it says so. For every `match` a style layer colours
+   by, each label is a value the build measured in that column, and, unless
+   the layer is filtered to a subset, every populated value has a colour
+   (bar the values tools/styles.py marks `undrawn`).
+5. Each style's vector source is the collection's own PMTiles, and every
+   source carries the collection's attribution.
+6. No file under catalog/ holds the template's TODO(setup) placeholder.
 
     python3 tests/test_layout.py
 """
@@ -43,23 +46,25 @@ def fail(msg: str) -> None:
     print(f"FAIL  {msg}")
 
 
-def match_labels(style: dict, layer_id: str | None, column: str) -> list:
-    """Every label a `match` on `column` lists, in any paint property."""
+def match_labels(layer: dict, column: str) -> list:
+    """Every label a `match` on `column` lists in one style layer's paint."""
     out = []
 
     def walk(expr):
         if isinstance(expr, list):
             if expr and expr[0] == "match" and expr[1] == ["get", column]:
-                body = expr[2:-1]
-                for lab in body[0::2]:
+                for lab in expr[2:-1][0::2]:
                     out.extend(lab if isinstance(lab, list) else [lab])
             for x in expr:
                 walk(x)
-    for layer in style["layers"]:
-        walk(layer.get("paint", {}))
-        walk(layer.get("filter"))
+    walk(layer.get("paint", {}))
     return out
 
+
+# The template's placeholders never publish.
+for f in sorted((ROOT / "catalog").rglob("*")):
+    if f.is_file() and f.suffix in (".md", ".json") and "TODO(setup)" in f.read_text():
+        fail(f"{f.relative_to(ROOT)}: still holds a TODO(setup) placeholder")
 
 root = json.loads((ROOT / "catalog" / "catalog.json").read_text())
 children = [(ROOT / "catalog" / link["href"]).resolve()
@@ -157,7 +162,10 @@ for pid, spec in PRODUCTS.items():
         for name, src in style["sources"].items():
             if src["type"] == "vector" and src.get("url") != f"pmtiles://../{cid}.pmtiles":
                 fail(f"{cid}/{st['id']}: source {name} is {src.get('url')}")
-        for layer, column, labels in st.get("checks", []):
+        for name, src in style["sources"].items():
+            if src.get("attribution") != coll["attribution"]:
+                fail(f"{cid}/{st['id']}: source {name} attribution is not the collection's")
+        for layer, column, labels, style_layer in st.get("checks", []):
             # Zoomstack's three road layers are one `roads` tile layer.
             layers = ([n for n in profiles if n.startswith("roads_")]
                       if layer == "roads_*" else [layer])
@@ -168,19 +176,21 @@ for pid, spec in PRODUCTS.items():
                     fail(f"{cid}/{st['id']}: the build did not profile {n}.{column}")
                     continue
                 present |= {v for v, _count in prof if v is not None}
-            used = set(match_labels(style, None, column))
+            target = [lay for lay in style["layers"] if lay["id"] == style_layer]
+            if len(target) != 1:
+                fail(f"{cid}/{st['id']}: no style layer {style_layer!r}")
+                continue
+            used = set(match_labels(target[0], column))
+            if set(labels) != used:
+                fail(f"{cid}/{st['id']}: {style_layer} colours {column} by {sorted(used, key=str)}, "
+                     f"not the checked list in tools/styles.py")
             for lb in sorted(set(labels) - present, key=str):
                 fail(f"{cid}/{st['id']}: legend lists {lb!r}, which {column} does not have")
-            if used and set(labels) != used:
-                fail(f"{cid}/{st['id']}: the style's labels on {column} are not the checked "
-                     f"list in tools/styles.py")
-            # A style that filters on the column draws a chosen subset (for
-            # example only settlements); only one that colours every feature
-            # by it must give every populated value a colour.
-            filtered = any(column in json.dumps(lay.get("filter", []))
-                           for lay in style["layers"])
-            if used and not filtered:
-                for lb in sorted(present - set(labels), key=str):
+            # A filtered style layer draws a chosen subset (for example only
+            # settlements); one that colours every feature must give every
+            # populated value a colour, except values it never draws.
+            if "filter" not in target[0]:
+                for lb in sorted(present - set(labels) - set(st.get("undrawn", [])), key=str):
                     fail(f"{cid}/{st['id']}: populated {column} value {lb!r} has no colour")
     print(f"ok    {cid}")
 

@@ -133,12 +133,19 @@ def write_text(path: Path, text: str) -> None:
 
 
 def attribution(report: dict) -> str:
-    """The copyright lines of the licence.txt in OS's zip, verbatim."""
-    lines = [ln for ln in report["licence_txt"].splitlines()
-             if ln.startswith(("Contains", "©", "\u00a9"))]
+    """The copyright lines of the licence.txt in OS's zip, verbatim.
+
+    Terrain 50's file has only "© Crown copyright and database right 2026.";
+    OS's general statement, "Contains OS data © Crown copyright and database
+    right (year)" (OS product support FAQ), is used there by prefixing
+    "Contains OS data".
+    """
+    lines = [ln.strip() for ln in report["licence_txt"].splitlines()
+             if ln.strip().startswith(("Contains", "\u00a9"))]
     if not lines:
         raise SystemExit(f"{report['collection']}: no attribution line in licence.txt")
-    return " ".join(lines)
+    lines = [("Contains OS data " + ln) if ln.startswith("\u00a9") else ln for ln in lines]
+    return " ".join(ln if ln.endswith(".") else ln + "." for ln in lines)
 
 
 def col_type(t: str) -> str:
@@ -189,6 +196,23 @@ ZOOMSTACK_COLS = {
 }
 
 
+# Columns the OS pages do not define on their own: the GeoPackage splits an
+# attribute OS documents (a name with its language, a measure with its unit)
+# into two columns. Written by this mirror from the OS definition it points to
+# and the values measured in version 2026-10.
+DERIVED_COLS = {
+    ("OpenRoads", "road_link", "name_1_lang"):
+        "Language of `name_1` as a three-digit ISO 639-2 code (`cym` or `gla`); NULL when the "
+        "road has one name. OS's definition of `name_1` explains the language codes.",
+    ("OpenRoads", "road_link", "name_2_lang"):
+        "Language of `name_2` as a three-digit ISO 639-2 code (`eng`); NULL when the road has "
+        "one name.",
+    ("OpenRoads", "road_link", "length_uom"):
+        "Unit of `length`: `m` (metres) on every link. OS: \"The calculated length of the "
+        "RoadLink in metres.\"",
+}
+
+
 def describe(pid: str, layer: str, col: str, rtype: str) -> str:
     if col == "geometry":
         return ("Geometry in EPSG:27700 (OSGB36 / British National Grid), metres, as OS "
@@ -202,6 +226,8 @@ def describe(pid: str, layer: str, col: str, rtype: str) -> str:
         if codes:
             text += " Values: " + "; ".join(f"`{k}`: {v}" for k, v in codes.items())
         return text + f" ([OS definition]({entry['url']}))"
+    if (pid, layer, col) in DERIVED_COLS:
+        return DERIVED_COLS[(pid, layer, col)]
     if pid == "OpenZoomstack" and col in ZOOMSTACK_COLS:
         return ZOOMSTACK_COLS[col]
     raise SystemExit(f"{pid}/{layer}: no description for column {col}")
@@ -237,11 +263,14 @@ def write_items_parquet(item_paths: list[Path], out: Path) -> None:
 
 # ------------------------------------------------------------------ collections
 
-def style_assets(cid: str, cdir: Path) -> dict:
+def style_assets(cid: str, cdir: Path, attrib: str) -> dict:
     out = {}
     for st in STYLES[cid]:
         spath = cdir / "styles" / f"{st['id']}.json"
         obj = st["build"]()
+        # Every map drawn from a style credits what licence.txt requires.
+        for src in obj["sources"].values():
+            src["attribution"] = attrib
         dump(spath, obj)
         out[f"style-{st['id']}"] = {
             "href": f"./styles/{st['id']}.json",
@@ -336,14 +365,15 @@ def build_collection(pid: str, spec: dict, rep: dict, data_dir: Path | None) -> 
                        "statistics": stats, "raster:spatial_resolution": 50,
                        "raster:sampling": "point"}],
         }
-        for kind, label in (("relief", "colour relief"), ("hillshade", "hillshade")):
+        for kind, label, form in (
+                ("relief", "colour relief", "An RGBA (four-band, 8-bit) colour relief image"),
+                ("hillshade", "hillshade", "A single-band 8-bit greyscale hillshade image")):
             assets[f"overview-{kind}"] = {
                 "href": f"./overview-{kind}.tif",
                 "type": "image/tiff; application=geotiff; profile=cloud-optimized",
                 "title": f"{title} {label}, about 76 m, Web Mercator (built by this mirror)",
-                "description": f"An RGBA {label} image of the grid for maps; the styles draw it. "
-                               "Its pixels are colours, not heights: use the data COG for "
-                               "analysis.",
+                "description": f"{form} of the grid for maps; the styles draw it. Its pixels "
+                               "are display values, not heights: use the data COG for analysis.",
                 "roles": ["overview", "visual"],
                 **rinfo(rep["overviews"][kind]),
                 "proj:code": "EPSG:3857",
@@ -465,7 +495,7 @@ def build_collection(pid: str, spec: dict, rep: dict, data_dir: Path | None) -> 
                                "unchanged when a newer release replaced it.",
                 "roles": ["archive"],
                 "file:size": f["size"], "file:checksum": f["checksum"]}
-    assets.update(style_assets(cid, cdir))
+    assets.update(style_assets(cid, cdir, attrib))
     if (cdir / "thumbnail.png").exists():
         assets["thumbnail"] = {
             "href": "./thumbnail.png", "type": "image/png",
@@ -629,7 +659,7 @@ def collection_readme(pid: str, spec: dict, coll: dict, rep: dict) -> str:
 
 {nav_line(url)}
 
-License: [{OGL_TITLE}]({OGL}). Attribution, as OS's `licence.txt` in the download gives it: **{coll['attribution']}**
+License: [{OGL_TITLE}]({OGL}). Attribution, from OS's `licence.txt` in the download: **{coll['attribution']}**
 
 {coll['description']}
 
@@ -725,11 +755,14 @@ def root(colls: list[dict]) -> None:
         f"[README]({c['id']}/README.md) · [AGENTS.md]({c['id']}/AGENTS.md) |"
         for c in colls)
     related = "\n".join(f"- [{ti}]({browser(h)})" for h, ti in RELATED_CATALOGS)
+    third = [c["title"] for c in colls if "Royal Mail" in c["attribution"]]
+    extra_rights = (" and ".join(third) if len(third) <= 2
+                    else ", ".join(third[:-1]) + " and " + third[-1])
     write_text(CAT / "README.md", f"""# {ROOT_TITLE}
 
 {nav_line(url)}
 
-License: [{OGL_TITLE}]({OGL}). OS: "The terms and conditions on which the OS OpenData Download products are made available are contained within the Open Government Licence" ([terms]({OS_TERMS})). Attribution: **Contains OS data © Crown copyright and database right 2026.** Code-Point Open adds Royal Mail and National Statistics lines; each collection carries the exact statement from OS's `licence.txt`.
+License: [{OGL_TITLE}]({OGL}). OS: "The terms and conditions on which the OS OpenData Download products are made available are contained within the Open Government Licence" ([terms]({OS_TERMS})). Attribution: **Contains OS data © Crown copyright and database right**, with the year of the release. {extra_rights} carry Royal Mail and National Statistics lines as well. Each collection's `attribution` is the statement from OS's `licence.txt` for that product.
 
 {desc}
 

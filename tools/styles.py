@@ -2,8 +2,9 @@
 
 Each style is a function of nothing but the constants here, so a rebuild
 writes the same bytes. `STYLES[cid]` lists, per style: id, title,
-description, whether it is the default, and the `match` / `step` labels it
-colours by (`checks`: layer, column, labels). tests/test_layout.py holds each
+description, whether it is the default, and the `match` labels it
+colours by (`checks`: data layer, column, labels, style layer id), and values
+the data holds but the style never draws (`undrawn`). tests/test_layout.py holds each
 `checks` label list to the values tools/build_product.py measured, so a
 legend never lists a category the data does not have.
 
@@ -14,15 +15,13 @@ the descriptions say.
 
 from __future__ import annotations
 
-ATTRIB = "Contains OS data © Crown copyright and database right 2026"
-ATTRIB_CPO = ("Contains OS data © Crown copyright and database right 2026; "
-              "Contains Royal Mail data © Royal Mail copyright and database right 2026; "
-              "Contains National Statistics data © Crown copyright and database right 2026")
+# Sources carry no attribution here: tools/make_catalog.py sets each to the
+# statement in the product's licence.txt.
 
 
-def _src(cid: str, maxzoom: int, attribution: str = ATTRIB) -> dict:
+def _src(cid: str, maxzoom: int) -> dict:
     return {cid: {"type": "vector", "url": f"pmtiles://../{cid}.pmtiles",
-                  "minzoom": 0, "maxzoom": maxzoom, "attribution": attribution}}
+                  "minzoom": 0, "maxzoom": maxzoom}}
 
 
 def _match(col: str, pairs: list[tuple], fallback: str) -> list:
@@ -197,7 +196,7 @@ COUNTRY = [("E92000001", "#c0392b"), ("S92000003", "#2471a3"), ("W92000004", "#2
 
 def _cpo(col, pairs, name, desc):
     cid = "code-point-open"
-    return _style(name, desc, _src(cid, 14, ATTRIB_CPO), [
+    return _style(name, desc, _src(cid, 14), [
         {"id": "postcode", "type": "circle", "source": cid, "source-layer": cid,
          "paint": {"circle-color": _match(col, pairs, "#999999"),
                    "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 0.8, 14, 4]}}])
@@ -279,8 +278,8 @@ def _bua_language():
 def _bua_extents():
     cid = "open-built-up-areas"
     return _style("Built up and non-built-up extents",
-                  "The extents layers: built up extents in brown and the non-built-up extents "
-                  "inside them in green.", _src(cid, 12), [
+                  "The extents layers, from zoom 8: built up extents in brown and the "
+                  "non-built-up extents inside them in green.", _src(cid, 12), [
                       {"id": "bu-extent", "type": "fill", "source": cid,
                        "source-layer": "os_open_built_up_extents",
                        "paint": {"fill-color": "#8c510a", "fill-opacity": 0.7}},
@@ -414,8 +413,7 @@ def _terrain(kind: str):
                       "maplibre-cog-protocol for cog:// sources.",
             "hillshade": "Multidirectional hillshade of OS Terrain 50 from the overview COG "
                          "(overview-hillshade.tif). Needs maplibre-cog-protocol for cog:// sources."}[kind]
-    return _style(title, desc, {cid: {"type": "raster", "url": url, "tileSize": 256,
-                                      "attribution": ATTRIB}},
+    return _style(title, desc, {cid: {"type": "raster", "url": url, "tileSize": 256}},
                   [{"id": "background", "type": "background",
                     "paint": {"background-color": "#ffffff"}},
                    {"id": cid, "type": "raster", "source": cid}])
@@ -435,17 +433,17 @@ STYLES = {
                                  "A roads green, B roads orange, then the unnumbered classes. Main "
                                  "roads draw from zoom 0, B roads from 8, the rest from 11. Lines "
                                  "carry no legend in the data browser."),
-         "checks": [("road_link", "road_classification", _labels(ROAD_CLASS))]},
+         "checks": [("road_link", "road_classification", _labels(ROAD_CLASS), "road-link")]},
         {"id": "road-function", "default": False, "title": "Roads by function",
          "build": lambda: _roads("road_function", ROAD_FUNCTION, "Roads by function",
                                  "Road links coloured by road_function, OS's description of the "
                                  "road's role in the network."),
-         "checks": [("road_link", "road_function", _labels(ROAD_FUNCTION))]},
+         "checks": [("road_link", "road_function", _labels(ROAD_FUNCTION), "road-link")]},
         {"id": "form-of-way", "default": False, "title": "Roads by form of way",
          "build": lambda: _roads("form_of_way", FORM_OF_WAY, "Roads by form of way",
                                  "Road links coloured by form_of_way: carriageway type, slip roads "
                                  "and roundabouts."),
-         "checks": [("road_link", "form_of_way", _labels(FORM_OF_WAY))]},
+         "checks": [("road_link", "form_of_way", _labels(FORM_OF_WAY), "road-link")]},
     ],
     "boundary-line": [
         {"id": "local-authorities", "default": True, "title": "Local authorities by type",
@@ -453,22 +451,22 @@ STYLES = {
                                       "Local authorities by type",
                                       "District, borough and unitary authority areas filled by "
                                       "Area_Description, with the high water mark.", "#555555"),
-         "checks": [("district_borough_unitary", "Area_Description", _labels(LA_TYPES))]},
+         "checks": [("district_borough_unitary", "Area_Description", _labels(LA_TYPES), "district_borough_unitary-fill")]},
         {"id": "parishes", "default": False, "title": "Parishes and communities",
          "build": lambda: _bline_fill("parish", PARISH_TYPES, "Parishes and communities",
                                       "Parish and community areas filled by whether they are "
                                       "civil (Area_Description).", "#4d4d4d"),
-         "checks": [("parish", "Area_Description", _labels(PARISH_TYPES))]},
+         "checks": [("parish", "Area_Description", _labels(PARISH_TYPES), "parish-fill")]},
         {"id": "westminster", "default": False, "title": "Westminster constituencies",
          "build": _bline_westminster,
-         "checks": [("country_region", "Name", ["Scotland", "Wales"])]},
+         "checks": [("country_region", "Name", ["Scotland", "Wales"], "country-fill")]},
     ],
     "open-rivers": [
         {"id": "watercourse-form", "default": True, "title": "Watercourses by form",
-         "build": _rivers_form, "checks": [("watercourse_link", "form", _labels(RIVER_FORM))]},
+         "build": _rivers_form, "checks": [("watercourse_link", "form", _labels(RIVER_FORM), "watercourse")]},
         {"id": "hydro-nodes", "default": False, "title": "Hydro nodes by category",
          "build": _rivers_nodes,
-         "checks": [("hydro_node", "hydro_node_category", _labels(NODE_CATEGORY))]},
+         "checks": [("hydro_node", "hydro_node_category", _labels(NODE_CATEGORY), "hydro-node")]},
     ],
     "open-uprn": [
         {"id": "uprn-points", "default": True, "title": "UPRN locations", "build": _uprn_points,
@@ -478,7 +476,7 @@ STYLES = {
     ],
     "open-usrn": [
         {"id": "street-type", "default": True, "title": "Streets by street type", "build": _usrn,
-         "checks": [("openUSRN", "street_type", _labels(STREET_TYPE))]},
+         "checks": [("openUSRN", "street_type", _labels(STREET_TYPE), "usrn")]},
     ],
     "code-point-open": [
         {"id": "positional-quality", "default": True, "title": "Postcodes by positional quality",
@@ -487,39 +485,41 @@ STYLES = {
                                "10 green (within a building of a matched address) through 60 red. "
                                "PQI 90 postcodes have no coordinates and are not drawn. Points "
                                "carry no legend in the data browser."),
-         "checks": [("codepoint", "positional_quality_indicator", _labels(PQI))]},
+         "checks": [("codepoint", "positional_quality_indicator", _labels(PQI), "postcode")],
+         # PQI 90 rows have no coordinates (NULL geometry), so they are never drawn.
+         "undrawn": [90]},
         {"id": "country", "default": False, "title": "Postcodes by country",
          "build": lambda: _cpo("country_code", COUNTRY, "Postcodes by country",
                                "Postcode unit points coloured by country_code (GSS codes for "
                                "England, Scotland and Wales)."),
-         "checks": [("codepoint", "country_code", _labels(COUNTRY))]},
+         "checks": [("codepoint", "country_code", _labels(COUNTRY), "postcode")]},
     ],
     "open-names": [
         {"id": "name-type", "default": True, "title": "Names by type", "build": _names_type,
-         "checks": [("named_place", "type", _labels(NAME_TYPE))]},
+         "checks": [("named_place", "type", _labels(NAME_TYPE), "named-place")]},
         {"id": "settlements", "default": False, "title": "Settlements", "build": _names_settlements,
-         "checks": [("named_place", "local_type", _labels(SETTLEMENT))]},
+         "checks": [("named_place", "local_type", _labels(SETTLEMENT), "settlement")]},
     ],
     "open-built-up-areas": [
         {"id": "area-size", "default": True, "title": "Built up areas by size", "build": _bua_size,
          "checks": []},
         {"id": "name-language", "default": False, "title": "Names in Welsh or Gaelic",
          "build": _bua_language,
-         "checks": [("os_open_built_up_areas", "name1_language", _labels(LANG))]},
+         "checks": [("os_open_built_up_areas", "name1_language", _labels(LANG), "bua-lang")]},
         {"id": "extents", "default": False, "title": "Built up and non-built-up extents",
          "build": _bua_extents, "checks": []},
     ],
     "open-greenspace": [
         {"id": "function", "default": True, "title": "Greenspace by function",
-         "build": _green_function, "checks": [("greenspace_site", "function", _labels(GREEN))]},
+         "build": _green_function, "checks": [("greenspace_site", "function", _labels(GREEN), "site-fill")]},
         {"id": "access-points", "default": False, "title": "Access points by type",
-         "build": _green_access, "checks": [("access_point", "access_type", _labels(ACCESS))]},
+         "build": _green_access, "checks": [("access_point", "access_type", _labels(ACCESS), "access")]},
     ],
     "open-zoomstack": [
         {"id": "basemap", "default": True, "title": "OS Open Zoomstack basemap",
-         "build": _zs_basemap, "checks": [("greenspace", "type", _labels(ZS_GREEN))]},
+         "build": _zs_basemap, "checks": [("greenspace", "type", _labels(ZS_GREEN), "greenspaces")]},
         {"id": "roads", "default": False, "title": "Road network emphasis", "build": _zs_roads,
-         "checks": [("roads_*", "type", _labels(ZS_ROADS))]},
+         "checks": [("roads_*", "type", _labels(ZS_ROADS), "roads")]},
     ],
     "terrain-50": [
         {"id": "relief", "default": True, "title": "Elevation colour relief",
